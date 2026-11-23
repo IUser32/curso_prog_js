@@ -123,6 +123,70 @@ visibility      tooltips que aparecen y desaparecen
 opacity         animaciones de entrada y salida</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Tres formas de ocultar un elemento&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .cajas {
+            margin-bottom: 16px;
+        }
+
+        .cajas div {
+            display: inline-block;
+            width: 90px;
+            margin: 0 6px 6px 0;
+            padding: 16px 0;
+            border-radius: 8px;
+            background: #4f46e5;
+            color: #ffffff;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .cajas .b {
+            background: #ec4899;
+        }
+
+        .con-display .b {
+            display: none;
+        }
+
+        .con-visibility .b {
+            visibility: hidden;
+        }
+
+        .con-opacity .b {
+            opacity: 0;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;p&gt;&lt;code&gt;display: none&lt;/code&gt;&lt;/p&gt;
+    &lt;div class="cajas con-display"&gt;&lt;div class="a"&gt;A&lt;/div&gt;&lt;div class="b"&gt;B&lt;/div&gt;&lt;div class="c"&gt;C&lt;/div&gt;&lt;/div&gt;
+    &lt;p&gt;&lt;code&gt;visibility: hidden&lt;/code&gt;&lt;/p&gt;
+    &lt;div class="cajas con-visibility"&gt;&lt;div class="a"&gt;A&lt;/div&gt;&lt;div class="b"&gt;B&lt;/div&gt;&lt;div class="c"&gt;C&lt;/div&gt;&lt;/div&gt;
+    &lt;p&gt;&lt;code&gt;opacity: 0&lt;/code&gt;&lt;/p&gt;
+    &lt;div class="cajas con-opacity"&gt;&lt;div class="a"&gt;A&lt;/div&gt;&lt;div class="b"&gt;B&lt;/div&gt;&lt;div class="c"&gt;C&lt;/div&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-relative" class="ejemplo">
@@ -150,6 +214,55 @@ Para subir:  top: -20px
              o bottom: 20px</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;position: relative: moverse sin molestar&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .caja {
+            display: inline-block;
+            width: 100px;
+            margin-right: 8px;
+            padding: 20px 0;
+            border: 2px dashed #a5b4fc;
+            border-radius: 8px;
+            background: #e0e7ff;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .movida {
+            position: relative;
+            top: 20px;
+            left: 20px;
+            border-style: solid;
+            border-color: #4f46e5;
+            background: #4f46e5;
+            color: #ffffff;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="caja"&gt;1&lt;/div&gt;&lt;div class="caja movida"&gt;2&lt;/div&gt;&lt;div class="caja"&gt;3&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-insignias" class="ejemplo">
@@ -199,6 +312,113 @@ Para subir:  top: -20px
 }</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Insignias sobre una tarjeta de producto&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .producto {
+            position: relative;
+            display: inline-block;
+            width: 240px;
+            margin: 0 12px 12px 0;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            background: #ffffff;
+            vertical-align: top;
+        }
+
+        .producto img {
+            display: block;
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .info {
+            padding: 12px 16px;
+        }
+
+        .info h3 {
+            margin: 0 0 4px;
+            font-size: 1rem;
+        }
+
+        .info p {
+            margin: 0;
+            color: #4f46e5;
+            font-weight: 800;
+        }
+
+        .descuento,
+        .nuevo {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .descuento {
+            background: #dc2626;
+        }
+
+        .nuevo {
+            background: #16a34a;
+        }
+
+        .favorito {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            border: none;
+            border-radius: 50%;
+            background: #ffffff;
+            color: #dc2626;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 8px rgb(0 0 0 / 0.2);
+            cursor: pointer;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;article class="producto"&gt;
+        &lt;img src="https://picsum.photos/id/26/480/320" alt="Accesorios de viaje sobre una mesa"&gt;
+        &lt;span class="descuento"&gt;-20 %&lt;/span&gt;
+        &lt;button type="button" class="favorito" aria-label="Agregar a favoritos"&gt;♥&lt;/button&gt;
+        &lt;div class="info"&gt;&lt;h3&gt;Kit de viaje&lt;/h3&gt;&lt;p&gt;$48.00&lt;/p&gt;&lt;/div&gt;
+    &lt;/article&gt;
+    &lt;article class="producto"&gt;
+        &lt;img src="assets/imgs/pic_trulli.jpg" alt="Casas trulli"&gt;
+        &lt;span class="nuevo"&gt;Nuevo&lt;/span&gt;
+        &lt;button type="button" class="favorito" aria-label="Agregar a favoritos"&gt;♡&lt;/button&gt;
+        &lt;div class="info"&gt;&lt;h3&gt;Tour por Alberobello&lt;/h3&gt;&lt;p&gt;$120.00&lt;/p&gt;&lt;/div&gt;
+    &lt;/article&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-notificaciones" class="ejemplo">
@@ -258,6 +478,111 @@ y el ícono. Sin él, los dos colores
 se mezclan y se ve sucio.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Contadores de notificaciones y estado de conexión&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .fila {
+            margin-bottom: 24px;
+        }
+
+        .icono {
+            position: relative;
+            display: inline-grid;
+            place-items: center;
+            width: 52px;
+            height: 52px;
+            margin-right: 20px;
+            border-radius: 12px;
+            background: #f1f5f9;
+            font-size: 1.5rem;
+        }
+
+        .contador {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            min-width: 22px;
+            height: 22px;
+            padding: 0 6px;
+            border: 2px solid #ffffff;
+            border-radius: 999px;
+            background: #dc2626;
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            line-height: 18px;
+            text-align: center;
+        }
+
+        .avatar {
+            position: relative;
+            display: inline-block;
+            margin-right: 20px;
+        }
+
+        .avatar img {
+            display: block;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .estado {
+            position: absolute;
+            right: 2px;
+            bottom: 2px;
+            width: 14px;
+            height: 14px;
+            border: 3px solid #ffffff;
+            border-radius: 50%;
+        }
+
+        .en-linea {
+            background: #22c55e;
+        }
+
+        .ausente {
+            background: #f59e0b;
+        }
+
+        .desconectado {
+            background: #94a3b8;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="fila"&gt;
+        &lt;span class="icono" aria-label="Notificaciones"&gt;🔔&lt;span class="contador"&gt;3&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="icono" aria-label="Carrito"&gt;🛒&lt;span class="contador"&gt;12&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="icono" aria-label="Mensajes"&gt;✉️&lt;span class="contador"&gt;99+&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="fila"&gt;
+        &lt;span class="avatar"&gt;&lt;img src="https://picsum.photos/id/64/120/120" alt="Laura"&gt;&lt;span class="estado en-linea"&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="avatar"&gt;&lt;img src="https://picsum.photos/id/91/120/120" alt="Mario"&gt;&lt;span class="estado ausente"&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="avatar"&gt;&lt;img src="https://picsum.photos/id/177/120/120" alt="Sofía"&gt;&lt;span class="estado desconectado"&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-tooltip" class="ejemplo">
@@ -309,6 +634,93 @@ se mezclan y se ve sucio.</pre>
 }</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Tooltips solo con CSS&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .con-tooltip {
+            position: relative;
+            display: inline-block;
+            margin: 48px 16px 48px 0;
+            padding: 8px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: #ffffff;
+            cursor: help;
+        }
+
+        .tooltip {
+            position: absolute;
+            bottom: calc(100% + 10px);
+            left: 50%;
+            z-index: 5;
+            width: max-content;
+            max-width: 220px;
+            padding: 6px 10px;
+            border-radius: 6px;
+            background: #0f172a;
+            color: #ffffff;
+            font-size: 0.8rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(-50%);
+            transition: opacity 0.2s;
+            pointer-events: none;
+        }
+
+        .tooltip::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -6px;
+            border: 6px solid transparent;
+            border-top-color: #0f172a;
+        }
+
+        .con-tooltip:hover .tooltip,
+        .con-tooltip:focus .tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .abajo .tooltip {
+            top: calc(100% + 10px);
+            bottom: auto;
+        }
+
+        .abajo .tooltip::after {
+            top: auto;
+            bottom: 100%;
+            border-top-color: transparent;
+            border-bottom-color: #0f172a;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;span class="con-tooltip" tabindex="0"&gt;IVA&lt;span class="tooltip"&gt;Impuesto al valor agregado&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="con-tooltip" tabindex="0"&gt;API&lt;span class="tooltip"&gt;Interfaz de programación de aplicaciones&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="con-tooltip abajo" tabindex="0"&gt;Tooltip abajo&lt;span class="tooltip"&gt;También puede aparecer debajo&lt;/span&gt;&lt;/span&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-dropdown" class="ejemplo">
@@ -376,6 +788,111 @@ se mezclan y se ve sucio.</pre>
                 </figure>
             </div>
             <p><code>top: 100%</code> coloca el submenú justo donde termina su opción. <code>:focus-within</code> permite abrirlo también con el teclado.</p>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Menú desplegable de una tienda&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .resultado {
+            min-height: 260px;
+        }
+
+        .menu {
+            margin: 0;
+            padding: 0;
+            border-radius: 8px;
+            background: #1e293b;
+            list-style: none;
+        }
+
+        .menu &gt; li {
+            position: relative;
+            display: inline-block;
+        }
+
+        .menu a {
+            display: block;
+            padding: 12px 18px;
+            color: #e2e8f0;
+            text-decoration: none;
+        }
+
+        .menu a:hover {
+            background: #334155;
+        }
+
+        .submenu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            z-index: 10;
+            display: none;
+            min-width: 200px;
+            margin: 0;
+            padding: 6px 0;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #ffffff;
+            box-shadow: 0 12px 28px rgb(0 0 0 / 0.15);
+            list-style: none;
+        }
+
+        .submenu a {
+            color: #1e293b;
+        }
+
+        .submenu a:hover {
+            background: #f1f5f9;
+        }
+
+        .menu &gt; li:hover .submenu,
+        .menu &gt; li:focus-within .submenu {
+            display: block;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;nav aria-label="Menú de la tienda"&gt;
+        &lt;ul class="menu"&gt;
+            &lt;li&gt;&lt;a href="#ej-dropdown"&gt;Inicio&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;
+                &lt;a href="#ej-dropdown"&gt;Productos ▾&lt;/a&gt;
+                &lt;ul class="submenu"&gt;
+                    &lt;li&gt;&lt;a href="#ej-dropdown"&gt;Computadoras&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href="#ej-dropdown"&gt;Celulares&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href="#ej-dropdown"&gt;Audífonos&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href="#ej-dropdown"&gt;Accesorios&lt;/a&gt;&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/li&gt;
+            &lt;li&gt;
+                &lt;a href="#ej-dropdown"&gt;Ayuda ▾&lt;/a&gt;
+                &lt;ul class="submenu"&gt;
+                    &lt;li&gt;&lt;a href="#ej-dropdown"&gt;Envíos&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href="#ej-dropdown"&gt;Devoluciones&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href="#ej-dropdown"&gt;Contacto&lt;/a&gt;&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/nav&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-centrar" class="ejemplo">
@@ -419,6 +936,77 @@ la mitad de su propio ancho y alto, así
 el CENTRO del botón queda en el centro.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Centrar con absolute: miniatura de video&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .miniatura {
+            position: relative;
+            max-width: 480px;
+        }
+
+        .miniatura img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+        }
+
+        .play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 72px;
+            height: 72px;
+            border: none;
+            border-radius: 50%;
+            background: rgb(255 255 255 / 0.9);
+            color: #dc2626;
+            font-size: 1.8rem;
+            box-shadow: 0 6px 20px rgb(0 0 0 / 0.3);
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+        }
+
+        .duracion {
+            position: absolute;
+            right: 10px;
+            bottom: 10px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: rgb(0 0 0 / 0.8);
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="miniatura"&gt;
+        &lt;img src="assets/imgs/pic_trulli.jpg" alt="Miniatura del video: recorrido por Alberobello" width="500" height="333"&gt;
+        &lt;button type="button" class="play" aria-label="Reproducir"&gt;▶&lt;/button&gt;
+        &lt;span class="duracion"&gt;12:34&lt;/span&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-galeria" class="ejemplo">
@@ -466,6 +1054,74 @@ toda su altura: queda fuera de la foto.
 overflow: hidden en el padre la esconde.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Galería con descripción al pasar el mouse&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .foto {
+            position: relative;
+            margin: 0;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .foto img {
+            display: block;
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .foto figcaption {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            padding: 28px 12px 10px;
+            background: linear-gradient(transparent, rgb(0 0 0 / 0.8));
+            color: #ffffff;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .foto:hover figcaption {
+            transform: translateY(0);
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="galeria"&gt;
+        &lt;figure class="foto"&gt;&lt;img src="https://picsum.photos/id/1015/400/300" alt="Río entre montañas"&gt;&lt;figcaption&gt;&lt;strong&gt;Valle del río&lt;/strong&gt;&lt;br&gt;Noruega&lt;/figcaption&gt;&lt;/figure&gt;
+        &lt;figure class="foto"&gt;&lt;img src="https://picsum.photos/id/1016/400/300" alt="Cañón rocoso"&gt;&lt;figcaption&gt;&lt;strong&gt;Cañón&lt;/strong&gt;&lt;br&gt;Estados Unidos&lt;/figcaption&gt;&lt;/figure&gt;
+        &lt;figure class="foto"&gt;&lt;img src="https://picsum.photos/id/1036/400/300" alt="Bosque nevado"&gt;&lt;figcaption&gt;&lt;strong&gt;Bosque nevado&lt;/strong&gt;&lt;br&gt;Canadá&lt;/figcaption&gt;&lt;/figure&gt;
+        &lt;figure class="foto"&gt;&lt;img src="https://picsum.photos/id/1039/400/300" alt="Cascada"&gt;&lt;figcaption&gt;&lt;strong&gt;Cascada&lt;/strong&gt;&lt;br&gt;Islandia&lt;/figcaption&gt;&lt;/figure&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-cintas" class="ejemplo">
@@ -516,6 +1172,93 @@ overflow: hidden en el padre la esconde.</pre>
    las puntas que se salen.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Cintas, sellos y etiquetas de esquina&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .tarjeta {
+            position: relative;
+            display: inline-block;
+            width: 220px;
+            height: 150px;
+            margin: 0 12px 12px 0;
+            padding: 36px 20px 20px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background: #ffffff;
+            vertical-align: top;
+        }
+
+        .tarjeta h3 {
+            margin: 0;
+            font-size: 1.05rem;
+        }
+
+        .cinta {
+            position: absolute;
+            top: 22px;
+            right: -38px;
+            width: 150px;
+            padding: 4px 0;
+            background: #dc2626;
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-align: center;
+            transform: rotate(45deg);
+        }
+
+        .sello {
+            position: absolute;
+            right: 16px;
+            bottom: 16px;
+            padding: 4px 10px;
+            border: 3px solid #64748b;
+            border-radius: 6px;
+            color: #64748b;
+            font-weight: 800;
+            text-transform: uppercase;
+            transform: rotate(-12deg);
+        }
+
+        .esquina {
+            position: absolute;
+            top: 0;
+            left: 0;
+            padding: 4px 12px;
+            border-bottom-right-radius: 12px;
+            background: #16a34a;
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="tarjeta"&gt;&lt;h3&gt;Curso de HTML&lt;/h3&gt;&lt;p&gt;40 horas&lt;/p&gt;&lt;span class="cinta"&gt;OFERTA&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="tarjeta"&gt;&lt;h3&gt;Curso de Python&lt;/h3&gt;&lt;p&gt;60 horas&lt;/p&gt;&lt;span class="sello"&gt;Agotado&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="tarjeta"&gt;&lt;h3&gt;Curso de CSS&lt;/h3&gt;&lt;p&gt;30 horas&lt;/p&gt;&lt;span class="esquina"&gt;Gratis&lt;/span&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-zindex" class="ejemplo">
@@ -566,6 +1309,91 @@ Usa saltos amplios (1, 10, 100) para tener
 espacio si luego necesitas una capa intermedia.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;z-index: un abanico de cartas&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .mazo {
+            position: relative;
+            max-width: 420px;
+            height: 240px;
+            margin: 0 auto;
+        }
+
+        .carta {
+            position: absolute;
+            top: 30px;
+            width: 140px;
+            height: 180px;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgb(0 0 0 / 0.15);
+            font-size: 1.6rem;
+            font-weight: 800;
+            transition: transform 0.2s;
+        }
+
+        .c1 {
+            left: 0;
+            z-index: 1;
+            color: #dc2626;
+            transform: rotate(-10deg);
+        }
+
+        .c2 {
+            left: 90px;
+            z-index: 2;
+            transform: rotate(-3deg);
+        }
+
+        .c3 {
+            left: 180px;
+            z-index: 3;
+            color: #dc2626;
+            transform: rotate(4deg);
+        }
+
+        .c4 {
+            left: 270px;
+            z-index: 4;
+            transform: rotate(10deg);
+        }
+
+        .carta:hover {
+            z-index: 10;
+            transform: translateY(-20px);
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="mazo"&gt;
+        &lt;div class="carta c1"&gt;A ♥&lt;/div&gt;
+        &lt;div class="carta c2"&gt;K ♠&lt;/div&gt;
+        &lt;div class="carta c3"&gt;Q ♦&lt;/div&gt;
+        &lt;div class="carta c4"&gt;J ♣&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-modal" class="ejemplo">
@@ -629,6 +1457,110 @@ ventana, y se abre con JavaScript
 quedarse dentro del ejemplo.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Ventana modal con fondo oscuro&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .pantalla {
+            position: relative;
+            height: 320px;
+            padding: 20px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background: #f8fafc;
+        }
+
+        #m-abrir {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .boton-abrir {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 8px;
+            background: #4f46e5;
+            color: #ffffff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .fondo-modal {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            display: none;
+            background: rgb(15 23 42 / 0.6);
+            cursor: pointer;
+        }
+
+        .modal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            z-index: 20;
+            display: none;
+            width: min(320px, 90%);
+            padding: 24px;
+            border-radius: 12px;
+            background: #ffffff;
+            box-shadow: 0 20px 48px rgb(0 0 0 / 0.3);
+            transform: translate(-50%, -50%);
+        }
+
+        .modal h3 {
+            margin-top: 0;
+        }
+
+        .cerrar {
+            position: absolute;
+            top: 8px;
+            right: 14px;
+            color: #64748b;
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        #m-abrir:checked ~ .fondo-modal,
+        #m-abrir:checked ~ .modal {
+            display: block;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="pantalla"&gt;
+        &lt;input type="checkbox" id="m-abrir"&gt;
+        &lt;h3&gt;Mi cuenta&lt;/h3&gt;
+        &lt;p&gt;Desde aquí puedes administrar tu suscripción y tus datos personales.&lt;/p&gt;
+        &lt;label for="m-abrir" class="boton-abrir"&gt;Cancelar suscripción&lt;/label&gt;
+        &lt;label for="m-abrir" class="fondo-modal" aria-label="Cerrar"&gt;&lt;/label&gt;
+        &lt;div class="modal" role="dialog" aria-labelledby="m-titulo"&gt;
+            &lt;label for="m-abrir" class="cerrar" aria-label="Cerrar"&gt;✕&lt;/label&gt;
+            &lt;h3 id="m-titulo"&gt;¿Estás seguro?&lt;/h3&gt;
+            &lt;p&gt;Perderás el acceso a todos los cursos al final del mes.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-sticky-tabla" class="ejemplo">
@@ -696,6 +1628,99 @@ Necesita:
      por debajo</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;sticky: tabla con encabezado y primera columna fijos&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .scroll {
+            max-height: 260px;
+            overflow: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+
+        table {
+            min-width: 680px;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        th,
+        td {
+            padding: 8px 14px;
+            border-bottom: 1px solid #e2e8f0;
+            background: #ffffff;
+            white-space: nowrap;
+        }
+
+        td {
+            text-align: right;
+        }
+
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background: #1e293b;
+            color: #ffffff;
+        }
+
+        tbody th {
+            position: sticky;
+            left: 0;
+            z-index: 1;
+            background: #f1f5f9;
+            text-align: left;
+        }
+
+        thead th:first-child {
+            left: 0;
+            z-index: 3;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="scroll"&gt;
+        &lt;table&gt;
+            &lt;thead&gt;
+                &lt;tr&gt;&lt;th&gt;Producto&lt;/th&gt;&lt;th&gt;Ene&lt;/th&gt;&lt;th&gt;Feb&lt;/th&gt;&lt;th&gt;Mar&lt;/th&gt;&lt;th&gt;Abr&lt;/th&gt;&lt;th&gt;May&lt;/th&gt;&lt;th&gt;Jun&lt;/th&gt;&lt;th&gt;Jul&lt;/th&gt;&lt;th&gt;Ago&lt;/th&gt;&lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+                &lt;tr&gt;&lt;th&gt;Laptop&lt;/th&gt;&lt;td&gt;42&lt;/td&gt;&lt;td&gt;38&lt;/td&gt;&lt;td&gt;51&lt;/td&gt;&lt;td&gt;47&lt;/td&gt;&lt;td&gt;55&lt;/td&gt;&lt;td&gt;60&lt;/td&gt;&lt;td&gt;58&lt;/td&gt;&lt;td&gt;63&lt;/td&gt;&lt;/tr&gt;
+                &lt;tr&gt;&lt;th&gt;Celular&lt;/th&gt;&lt;td&gt;120&lt;/td&gt;&lt;td&gt;110&lt;/td&gt;&lt;td&gt;135&lt;/td&gt;&lt;td&gt;128&lt;/td&gt;&lt;td&gt;140&lt;/td&gt;&lt;td&gt;152&lt;/td&gt;&lt;td&gt;149&lt;/td&gt;&lt;td&gt;160&lt;/td&gt;&lt;/tr&gt;
+                &lt;tr&gt;&lt;th&gt;Tableta&lt;/th&gt;&lt;td&gt;30&lt;/td&gt;&lt;td&gt;28&lt;/td&gt;&lt;td&gt;33&lt;/td&gt;&lt;td&gt;35&lt;/td&gt;&lt;td&gt;31&lt;/td&gt;&lt;td&gt;29&lt;/td&gt;&lt;td&gt;36&lt;/td&gt;&lt;td&gt;40&lt;/td&gt;&lt;/tr&gt;
+                &lt;tr&gt;&lt;th&gt;Audífonos&lt;/th&gt;&lt;td&gt;85&lt;/td&gt;&lt;td&gt;90&lt;/td&gt;&lt;td&gt;88&lt;/td&gt;&lt;td&gt;95&lt;/td&gt;&lt;td&gt;102&lt;/td&gt;&lt;td&gt;110&lt;/td&gt;&lt;td&gt;108&lt;/td&gt;&lt;td&gt;115&lt;/td&gt;&lt;/tr&gt;
+                &lt;tr&gt;&lt;th&gt;Monitor&lt;/th&gt;&lt;td&gt;22&lt;/td&gt;&lt;td&gt;25&lt;/td&gt;&lt;td&gt;24&lt;/td&gt;&lt;td&gt;27&lt;/td&gt;&lt;td&gt;30&lt;/td&gt;&lt;td&gt;28&lt;/td&gt;&lt;td&gt;32&lt;/td&gt;&lt;td&gt;35&lt;/td&gt;&lt;/tr&gt;
+                &lt;tr&gt;&lt;th&gt;Teclado&lt;/th&gt;&lt;td&gt;64&lt;/td&gt;&lt;td&gt;60&lt;/td&gt;&lt;td&gt;70&lt;/td&gt;&lt;td&gt;72&lt;/td&gt;&lt;td&gt;68&lt;/td&gt;&lt;td&gt;75&lt;/td&gt;&lt;td&gt;80&lt;/td&gt;&lt;td&gt;78&lt;/td&gt;&lt;/tr&gt;
+                &lt;tr&gt;&lt;th&gt;Mouse&lt;/th&gt;&lt;td&gt;95&lt;/td&gt;&lt;td&gt;98&lt;/td&gt;&lt;td&gt;101&lt;/td&gt;&lt;td&gt;99&lt;/td&gt;&lt;td&gt;110&lt;/td&gt;&lt;td&gt;115&lt;/td&gt;&lt;td&gt;112&lt;/td&gt;&lt;td&gt;120&lt;/td&gt;&lt;/tr&gt;
+                &lt;tr&gt;&lt;th&gt;Impresora&lt;/th&gt;&lt;td&gt;12&lt;/td&gt;&lt;td&gt;10&lt;/td&gt;&lt;td&gt;14&lt;/td&gt;&lt;td&gt;13&lt;/td&gt;&lt;td&gt;15&lt;/td&gt;&lt;td&gt;11&lt;/td&gt;&lt;td&gt;16&lt;/td&gt;&lt;td&gt;18&lt;/td&gt;&lt;/tr&gt;
+                &lt;tr&gt;&lt;th&gt;Parlante&lt;/th&gt;&lt;td&gt;40&lt;/td&gt;&lt;td&gt;44&lt;/td&gt;&lt;td&gt;39&lt;/td&gt;&lt;td&gt;48&lt;/td&gt;&lt;td&gt;50&lt;/td&gt;&lt;td&gt;53&lt;/td&gt;&lt;td&gt;49&lt;/td&gt;&lt;td&gt;57&lt;/td&gt;&lt;/tr&gt;
+                &lt;tr&gt;&lt;th&gt;Cámara web&lt;/th&gt;&lt;td&gt;18&lt;/td&gt;&lt;td&gt;20&lt;/td&gt;&lt;td&gt;22&lt;/td&gt;&lt;td&gt;19&lt;/td&gt;&lt;td&gt;24&lt;/td&gt;&lt;td&gt;26&lt;/td&gt;&lt;td&gt;25&lt;/td&gt;&lt;td&gt;28&lt;/td&gt;&lt;/tr&gt;
+                &lt;tr&gt;&lt;th&gt;Disco externo&lt;/th&gt;&lt;td&gt;33&lt;/td&gt;&lt;td&gt;35&lt;/td&gt;&lt;td&gt;31&lt;/td&gt;&lt;td&gt;38&lt;/td&gt;&lt;td&gt;40&lt;/td&gt;&lt;td&gt;37&lt;/td&gt;&lt;td&gt;42&lt;/td&gt;&lt;td&gt;45&lt;/td&gt;&lt;/tr&gt;
+                &lt;tr&gt;&lt;th&gt;Cargador&lt;/th&gt;&lt;td&gt;150&lt;/td&gt;&lt;td&gt;145&lt;/td&gt;&lt;td&gt;160&lt;/td&gt;&lt;td&gt;158&lt;/td&gt;&lt;td&gt;170&lt;/td&gt;&lt;td&gt;175&lt;/td&gt;&lt;td&gt;168&lt;/td&gt;&lt;td&gt;180&lt;/td&gt;&lt;/tr&gt;
+            &lt;/tbody&gt;
+        &lt;/table&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-contactos" class="ejemplo">
@@ -743,6 +1768,75 @@ Necesita:
 }</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Agenda de contactos con letras pegadas&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .agenda {
+            max-width: 360px;
+            max-height: 280px;
+            overflow-y: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        .letra {
+            position: sticky;
+            top: 0;
+            margin: 0;
+            padding: 4px 16px;
+            background: #e0e7ff;
+            color: #3730a3;
+            font-size: 0.85rem;
+            font-weight: 800;
+        }
+
+        .agenda ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .agenda li {
+            padding: 10px 16px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="agenda"&gt;
+        &lt;h3 class="letra"&gt;A&lt;/h3&gt;
+        &lt;ul&gt;&lt;li&gt;Ana Castillo&lt;/li&gt;&lt;li&gt;Andrés Molina&lt;/li&gt;&lt;li&gt;Antonia Reyes&lt;/li&gt;&lt;/ul&gt;
+        &lt;h3 class="letra"&gt;B&lt;/h3&gt;
+        &lt;ul&gt;&lt;li&gt;Beatriz Luna&lt;/li&gt;&lt;li&gt;Bruno Herrera&lt;/li&gt;&lt;/ul&gt;
+        &lt;h3 class="letra"&gt;C&lt;/h3&gt;
+        &lt;ul&gt;&lt;li&gt;Camila Torres&lt;/li&gt;&lt;li&gt;Carlos Vega&lt;/li&gt;&lt;li&gt;Cecilia Paz&lt;/li&gt;&lt;li&gt;Cristian Soto&lt;/li&gt;&lt;/ul&gt;
+        &lt;h3 class="letra"&gt;D&lt;/h3&gt;
+        &lt;ul&gt;&lt;li&gt;Daniela Ríos&lt;/li&gt;&lt;li&gt;Diego Navarro&lt;/li&gt;&lt;/ul&gt;
+        &lt;h3 class="letra"&gt;E&lt;/h3&gt;
+        &lt;ul&gt;&lt;li&gt;Elena Campos&lt;/li&gt;&lt;li&gt;Esteban Mora&lt;/li&gt;&lt;li&gt;Eva Quintero&lt;/li&gt;&lt;/ul&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-app" class="ejemplo">
@@ -812,6 +1906,118 @@ Necesita:
                 </figure>
             </div>
             <p>La clave: el botón y las pestañas están <strong>fuera</strong> del elemento que hace scroll, pero <strong>dentro</strong> del teléfono.</p>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Pantalla de una app móvil&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .telefono {
+            position: relative;
+            width: 300px;
+            max-width: 100%;
+            height: 520px;
+            margin: 0 auto;
+            overflow: hidden;
+            border: 10px solid #0f172a;
+            border-radius: 36px;
+            background: #f1f5f9;
+        }
+
+        .contenido-app {
+            height: 100%;
+            padding-bottom: 64px;
+            overflow-y: auto;
+        }
+
+        .barra-app {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            padding: 14px 16px;
+            background: #4f46e5;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .publicacion {
+            margin: 12px;
+            padding: 12px;
+            border-radius: 12px;
+            background: #ffffff;
+            box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+            font-size: 0.9rem;
+        }
+
+        .publicacion strong {
+            display: block;
+        }
+
+        .fab {
+            position: absolute;
+            right: 16px;
+            bottom: 76px;
+            z-index: 3;
+            width: 52px;
+            height: 52px;
+            border: none;
+            border-radius: 50%;
+            background: #ec4899;
+            color: #ffffff;
+            font-size: 1.6rem;
+            box-shadow: 0 6px 16px rgb(236 72 153 / 0.5);
+            cursor: pointer;
+        }
+
+        .pestanas-app {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 3;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            border-top: 1px solid #e2e8f0;
+            background: #ffffff;
+            font-size: 1.3rem;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="telefono"&gt;
+        &lt;div class="contenido-app"&gt;
+            &lt;div class="barra-app"&gt;Comunidad&lt;/div&gt;
+            &lt;div class="publicacion"&gt;&lt;strong&gt;Ana&lt;/strong&gt;Terminé mi primera página con CSS 🎉&lt;/div&gt;
+            &lt;div class="publicacion"&gt;&lt;strong&gt;Bruno&lt;/strong&gt;¿Alguien entiende z-index? 😅&lt;/div&gt;
+            &lt;div class="publicacion"&gt;&lt;strong&gt;Carla&lt;/strong&gt;El truco del margen negativo para el avatar es genial.&lt;/div&gt;
+            &lt;div class="publicacion"&gt;&lt;strong&gt;Diego&lt;/strong&gt;Compartiendo mi galería con hover.&lt;/div&gt;
+            &lt;div class="publicacion"&gt;&lt;strong&gt;Elena&lt;/strong&gt;Ya casi termino el menú desplegable.&lt;/div&gt;
+            &lt;div class="publicacion"&gt;&lt;strong&gt;Fabián&lt;/strong&gt;sticky salvó mi tabla de 200 filas.&lt;/div&gt;
+            &lt;div class="publicacion"&gt;&lt;strong&gt;Gabriela&lt;/strong&gt;¿Qué ven mejor, absolute o fixed para un chat?&lt;/div&gt;
+            &lt;div class="publicacion"&gt;&lt;strong&gt;Hugo&lt;/strong&gt;Mañana empezamos Flexbox.&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;button type="button" class="fab" aria-label="Nueva publicación"&gt;+&lt;/button&gt;
+        &lt;nav class="pestanas-app" aria-label="Pestañas de la app"&gt;&lt;span&gt;🏠&lt;/span&gt;&lt;span&gt;🔍&lt;/span&gt;&lt;span&gt;💬&lt;/span&gt;&lt;span&gt;👤&lt;/span&gt;&lt;/nav&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-posiciones" class="ejemplo">
@@ -850,6 +2056,57 @@ Necesita:
                 </figure>
             </div>
             <p>Otros usos de <code>fixed</code>: el botón de WhatsApp de una tienda, el aviso de cookies, la barra de navegación de muchos sitios.</p>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;position: fixed: el botón de esta página&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .comparar {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparar th,
+        .comparar td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .comparar code {
+            font-weight: 700;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;table class="comparar"&gt;
+        &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Valor&lt;/th&gt;&lt;th&gt;Al hacer scroll…&lt;/th&gt;&lt;th&gt;Ejemplo en esta página&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;&lt;td&gt;&lt;code&gt;absolute&lt;/code&gt;&lt;/td&gt;&lt;td&gt;se mueve junto con su padre&lt;/td&gt;&lt;td&gt;insignias, contadores, cintas&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;&lt;code&gt;sticky&lt;/code&gt;&lt;/td&gt;&lt;td&gt;se mueve hasta tocar el borde y ahí se queda&lt;/td&gt;&lt;td&gt;tabla, agenda, barra de la app&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;&lt;code&gt;fixed&lt;/code&gt;&lt;/td&gt;&lt;td&gt;nunca se mueve, está pegado a la ventana&lt;/td&gt;&lt;td&gt;el botón ↑&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-pasos" class="ejemplo">
@@ -909,6 +2166,98 @@ left: 40px    centro del primer paso
 z-index: 1    los círculos tapan las líneas</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Indicador de pasos de una compra&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .pasos {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            max-width: 560px;
+            margin: 0 auto;
+            padding: 0;
+            list-style: none;
+        }
+
+        .pasos::before,
+        .pasos::after {
+            content: "";
+            position: absolute;
+            top: 18px;
+            left: 40px;
+            height: 4px;
+        }
+
+        .pasos::before {
+            right: 40px;
+            background: #e2e8f0;
+        }
+
+        .pasos::after {
+            width: calc((100% - 80px) * 2 / 3);
+            background: #4f46e5;
+        }
+
+        .pasos li {
+            position: relative;
+            z-index: 1;
+            width: 80px;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .pasos span {
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 6px;
+            border: 4px solid #e2e8f0;
+            border-radius: 50%;
+            background: #ffffff;
+            font-weight: 700;
+        }
+
+        .hecho span {
+            border-color: #4f46e5;
+            background: #4f46e5;
+            color: #ffffff;
+        }
+
+        .actual span {
+            border-color: #4f46e5;
+            color: #4f46e5;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;ol class="pasos"&gt;
+        &lt;li class="hecho"&gt;&lt;span&gt;✓&lt;/span&gt;Carrito&lt;/li&gt;
+        &lt;li class="hecho"&gt;&lt;span&gt;✓&lt;/span&gt;Envío&lt;/li&gt;
+        &lt;li class="actual"&gt;&lt;span&gt;3&lt;/span&gt;Pago&lt;/li&gt;
+        &lt;li&gt;&lt;span&gt;4&lt;/span&gt;Confirmar&lt;/li&gt;
+    &lt;/ol&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-globos" class="ejemplo">
@@ -965,6 +2314,83 @@ Se pinta el borde OPUESTO a la dirección
 de la flecha.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Globos de diálogo con flecha&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .globo {
+            position: relative;
+            display: inline-block;
+            max-width: 260px;
+            margin: 16px 24px 24px 16px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            background: #4f46e5;
+            color: #ffffff;
+            vertical-align: top;
+        }
+
+        .globo::after {
+            content: "";
+            position: absolute;
+            border: 10px solid transparent;
+        }
+
+        .abajo::after {
+            top: 100%;
+            left: 24px;
+            border-top-color: #4f46e5;
+        }
+
+        .izquierda::after {
+            top: 16px;
+            right: 100%;
+            border-right-color: #4f46e5;
+        }
+
+        .arriba::after {
+            bottom: 100%;
+            right: 24px;
+            border-bottom-color: #4f46e5;
+        }
+
+        .triangulo {
+            display: inline-block;
+            width: 0;
+            height: 0;
+            margin: 8px 24px 0 0;
+            border: 40px solid;
+            border-color: #ef4444 #f59e0b #22c55e #3b82f6;
+            vertical-align: middle;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;span class="globo abajo"&gt;¡Hola! Soy un globo con la flecha abajo.&lt;/span&gt;
+    &lt;span class="globo izquierda"&gt;Yo apunto a la izquierda.&lt;/span&gt;
+    &lt;span class="globo arriba"&gt;Y yo, hacia arriba.&lt;/span&gt;
+    &lt;p&gt;El truco del triángulo: una caja de 0 × 0 con cuatro bordes de colores.&lt;/p&gt;
+    &lt;span class="triangulo"&gt;&lt;/span&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-hero" class="ejemplo">
@@ -1028,6 +2454,97 @@ de la flecha.</pre>
   left: 16/24px         right: 16/24px</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Portada de una guía de viaje&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .hero {
+            position: relative;
+            height: 320px;
+            overflow: hidden;
+            border-radius: 16px;
+            background: url("assets/imgs/pic_trulli.jpg") center / cover;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgb(0 0 0 / 0.8), transparent 60%);
+        }
+
+        .texto {
+            position: absolute;
+            right: 24px;
+            bottom: 24px;
+            left: 24px;
+            color: #ffffff;
+        }
+
+        .texto h3 {
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        .texto p {
+            margin: 4px 0 0;
+            color: rgb(255 255 255 / 0.85);
+        }
+
+        .categoria {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgb(255 255 255 / 0.9);
+            color: #1f2937;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .valoracion {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: #f59e0b;
+            color: #1f2937;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="hero"&gt;
+        &lt;span class="categoria"&gt;Europa&lt;/span&gt;
+        &lt;span class="valoracion"&gt;★ 4.8&lt;/span&gt;
+        &lt;div class="texto"&gt;
+            &lt;h3&gt;Alberobello, Italia&lt;/h3&gt;
+            &lt;p&gt;El pueblo de las casas con techo de cono.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
     </main>
 

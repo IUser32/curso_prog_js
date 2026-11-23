@@ -103,6 +103,57 @@ h4 {
 }</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Elemento, clase, ID y grupo&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        p {
+            color: #334155;
+        }
+
+        .destacado {
+            background: #fef08a;
+            font-weight: 700;
+        }
+
+        #aviso {
+            padding-left: 8px;
+            border-left: 4px solid #dc2626;
+            color: #dc2626;
+        }
+
+        h3,
+        h4 {
+            color: #4f46e5;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h3&gt;Nuevo horario de la biblioteca&lt;/h3&gt;
+    &lt;p&gt;A partir del lunes, la biblioteca abrirá de &lt;span class="destacado"&gt;8:00 a 20:00&lt;/span&gt;.&lt;/p&gt;
+    &lt;p&gt;Los sábados se mantiene el horario &lt;span class="destacado"&gt;de 9:00 a 13:00&lt;/span&gt;.&lt;/p&gt;
+    &lt;h4&gt;Importante&lt;/h4&gt;
+    &lt;p id="aviso"&gt;El préstamo de libros se suspende durante la primera semana.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-menu" class="ejemplo">
@@ -164,6 +215,74 @@ h4 {
 }</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Combinadores: menú de navegación&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .menu {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            background: #1e293b;
+            border-radius: 8px;
+        }
+
+        .menu &gt; li {
+            display: inline-block;
+        }
+
+        .menu &gt; li + li {
+            border-left: 1px solid #475569;
+        }
+
+        .menu a {
+            display: inline-block;
+            padding: 12px 20px;
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        .menu a:hover {
+            background: #334155;
+            color: #ffffff;
+        }
+
+        .menu a.activo {
+            background: #4f46e5;
+            color: #ffffff;
+            font-weight: 700;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;nav aria-label="Menú de ejemplo"&gt;
+        &lt;ul class="menu"&gt;
+            &lt;li&gt;&lt;a href="#ej-menu"&gt;Inicio&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#ej-menu" class="activo"&gt;Productos&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#ej-menu"&gt;Nosotros&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#ej-menu"&gt;Contacto&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/nav&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-tabla" class="ejemplo">
@@ -219,6 +338,85 @@ p:first-of-type       el primer párrafo
 li:not(.activo)       todos menos .activo</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Pseudo-clases estructurales: tabla de calificaciones&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            padding: 10px;
+            background: #4f46e5;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        td {
+            padding: 10px;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f1f5f9;
+        }
+
+        tbody tr:hover {
+            background: #e0e7ff;
+        }
+
+        td:first-child {
+            font-weight: 700;
+        }
+
+        td:last-child,
+        th:last-child {
+            text-align: right;
+        }
+
+        tfoot td {
+            border-top: 2px solid #1e293b;
+            font-weight: 700;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;table&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;&lt;th&gt;Estudiante&lt;/th&gt;&lt;th&gt;Materia&lt;/th&gt;&lt;th&gt;Nota&lt;/th&gt;&lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;&lt;td&gt;Ana&lt;/td&gt;&lt;td&gt;Matemática&lt;/td&gt;&lt;td&gt;95&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;Bruno&lt;/td&gt;&lt;td&gt;Historia&lt;/td&gt;&lt;td&gt;78&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;Carla&lt;/td&gt;&lt;td&gt;Física&lt;/td&gt;&lt;td&gt;88&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;Diego&lt;/td&gt;&lt;td&gt;Química&lt;/td&gt;&lt;td&gt;91&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;Elena&lt;/td&gt;&lt;td&gt;Inglés&lt;/td&gt;&lt;td&gt;84&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tbody&gt;
+        &lt;tfoot&gt;
+            &lt;tr&gt;&lt;td&gt;Promedio&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;87.2&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tfoot&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-tareas" class="ejemplo">
@@ -262,6 +460,64 @@ li:not(:has(input:checked)) {
                 </figure>
             </div>
             <p><code>:has()</code> selecciona un elemento según lo que contiene: aquí, el <code>li</code> que tiene una casilla marcada.</p>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Pseudo-clases de estado: lista de tareas&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        ul {
+            padding: 0;
+            list-style: none;
+        }
+
+        li {
+            margin-bottom: 6px;
+            padding: 10px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+        }
+
+        input:checked + label {
+            color: #94a3b8;
+            text-decoration: line-through;
+        }
+
+        li:has(input:checked) {
+            background: #ecfdf5;
+            border-color: #6ee7b7;
+        }
+
+        li:not(:has(input:checked)) {
+            border-left: 4px solid #f59e0b;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;ul&gt;
+        &lt;li&gt;&lt;input type="checkbox" id="t1" checked&gt; &lt;label for="t1"&gt;Instalar Visual Studio Code&lt;/label&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;input type="checkbox" id="t2" checked&gt; &lt;label for="t2"&gt;Crear la estructura HTML&lt;/label&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;input type="checkbox" id="t3"&gt; &lt;label for="t3"&gt;Enlazar la hoja de estilos&lt;/label&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;input type="checkbox" id="t4"&gt; &lt;label for="t4"&gt;Practicar los selectores&lt;/label&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-formulario" class="ejemplo">
@@ -319,6 +575,89 @@ color solo aparece cuando el usuario
 ya escribió algo.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Formulario que se valida con CSS&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            max-width: 360px;
+            padding: 10px;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px #c7d2fe;
+        }
+
+        input:valid:not(:placeholder-shown) {
+            border-color: #16a34a;
+        }
+
+        input:invalid:not(:placeholder-shown) {
+            border-color: #dc2626;
+        }
+
+        .ayuda {
+            display: none;
+            margin: 4px 0 0;
+            color: #dc2626;
+            font-size: 0.85rem;
+        }
+
+        input:invalid:not(:placeholder-shown) + .ayuda {
+            display: block;
+        }
+
+        input:disabled {
+            background: #f1f5f9;
+            cursor: not-allowed;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;form action="#" onsubmit="return false"&gt;
+        &lt;label for="f-correo"&gt;Correo electrónico&lt;/label&gt;
+        &lt;input type="email" id="f-correo" placeholder="nombre@correo.com" required&gt;
+        &lt;p class="ayuda"&gt;Escribe un correo válido, por ejemplo ana@correo.com&lt;/p&gt;
+
+        &lt;label for="f-clave"&gt;Contraseña&lt;/label&gt;
+        &lt;input type="password" id="f-clave" placeholder="Mínimo 8 caracteres" minlength="8" required&gt;
+        &lt;p class="ayuda"&gt;La contraseña necesita al menos 8 caracteres.&lt;/p&gt;
+
+        &lt;label for="f-usuario"&gt;Usuario asignado&lt;/label&gt;
+        &lt;input type="text" id="f-usuario" value="estudiante_2026" disabled&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-atributos" class="ejemplo">
@@ -368,6 +707,72 @@ input[type="password"] {
 [attr~="v"]     contiene la palabra v</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Selectores de atributo: enlaces con icono automático&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        a {
+            color: #1d4ed8;
+        }
+
+        a[href^="http"]::after {
+            content: " ↗";
+        }
+
+        a[href$=".pdf"]::before {
+            content: "📄 ";
+        }
+
+        a[href^="mailto:"]::before {
+            content: "✉️ ";
+        }
+
+        a[href^="tel:"]::before {
+            content: "📞 ";
+        }
+
+        a[target="_blank"] {
+            font-style: italic;
+        }
+
+        input[type="text"] {
+            border: 2px solid #4f46e5;
+        }
+
+        input[type="password"] {
+            border: 2px solid #dc2626;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;ul&gt;
+        &lt;li&gt;&lt;a href="https://developer.mozilla.org/es/" target="_blank" rel="noopener noreferrer"&gt;Documentación de MDN&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="programa-del-curso.pdf"&gt;Programa del curso&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="mailto:profesor@ejemplo.com"&gt;Escribir al profesor&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="tel:+50760000000"&gt;Llamar a la oficina&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="index.html"&gt;Volver al índice&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;p&gt;&lt;input type="text" placeholder="type=&amp;quot;text&amp;quot;"&gt; &lt;input type="password" placeholder="type=&amp;quot;password&amp;quot;"&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-revista" class="ejemplo">
@@ -427,6 +832,82 @@ que no está en el HTML; necesitan
 la propiedad content.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Pseudo-elementos: artículo de revista&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        p:first-of-type::first-letter {
+            float: left;
+            margin-right: 8px;
+            color: #b45309;
+            font-family: Georgia, serif;
+            font-size: 3.5rem;
+            line-height: 1;
+        }
+
+        p:first-of-type::first-line {
+            font-variant: small-caps;
+            letter-spacing: 0.05em;
+        }
+
+        blockquote {
+            position: relative;
+            margin: 24px 0;
+            padding-left: 48px;
+            color: #475569;
+            font-style: italic;
+        }
+
+        blockquote::before {
+            content: "“";
+            position: absolute;
+            top: -16px;
+            left: 0;
+            color: #b45309;
+            font-family: Georgia, serif;
+            font-size: 4rem;
+        }
+
+        li::marker {
+            color: #b45309;
+            content: "★ ";
+        }
+
+        ::selection {
+            background: #b45309;
+            color: #ffffff;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;p&gt;Hace más de treinta años, Tim Berners-Lee publicó la primera página web. Era un documento sencillo, con texto y enlaces, que explicaba cómo funcionaba el proyecto World Wide Web. Hoy existen miles de millones de páginas, pero todas siguen la misma idea: documentos conectados entre sí.&lt;/p&gt;
+    &lt;blockquote&gt;La web es más una creación social que técnica.&lt;/blockquote&gt;
+    &lt;p&gt;Las tres tecnologías que hacen posible la web moderna son:&lt;/p&gt;
+    &lt;ul&gt;
+        &lt;li&gt;HTML, para el contenido&lt;/li&gt;
+        &lt;li&gt;CSS, para la presentación&lt;/li&gt;
+        &lt;li&gt;JavaScript, para el comportamiento&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-especificidad" class="ejemplo">
@@ -466,6 +947,62 @@ resuelve por separado.
 Úsalo como último recurso.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Especificidad: ¿qué regla gana?&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .esp p {
+            color: #64748b;
+        }
+
+        .esp .nota {
+            color: #16a34a;
+        }
+
+        .esp #nota-final {
+            color: #dc2626;
+        }
+
+        .esp p {
+            font-weight: 700;
+        }
+
+        .esp .forzado {
+            color: #7c3aed !important;
+        }
+
+        .forzado {
+            color: #0891b2;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="esp"&gt;
+        &lt;p&gt;Solo coincide con &lt;code&gt;.esp p&lt;/code&gt;: gris.&lt;/p&gt;
+        &lt;p class="nota"&gt;También tiene &lt;code&gt;class="nota"&lt;/code&gt;: verde.&lt;/p&gt;
+        &lt;p class="nota" id="nota-final"&gt;Además tiene &lt;code&gt;id="nota-final"&lt;/code&gt;: rojo.&lt;/p&gt;
+        &lt;p class="nota forzado"&gt;Usa &lt;code&gt;!important&lt;/code&gt;: morado, aunque haya un selector con ID.&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-faq" class="ejemplo">
@@ -502,6 +1039,65 @@ resuelve por separado.
 }</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;:target: preguntas frecuentes&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .preguntas a {
+            display: inline-block;
+            margin: 0 8px 8px 0;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: #e0e7ff;
+            color: #3730a3;
+            text-decoration: none;
+        }
+
+        .respuesta {
+            margin-bottom: 8px;
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            opacity: 0.5;
+        }
+
+        .respuesta:target {
+            border-color: #4f46e5;
+            background: #eef2ff;
+            box-shadow: 0 0 0 3px #c7d2fe;
+            opacity: 1;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;p class="preguntas"&gt;
+        &lt;a href="#faq-envio"&gt;¿Cuánto tarda el envío?&lt;/a&gt;
+        &lt;a href="#faq-pago"&gt;¿Qué formas de pago aceptan?&lt;/a&gt;
+        &lt;a href="#faq-devolucion"&gt;¿Puedo devolver un producto?&lt;/a&gt;
+    &lt;/p&gt;
+    &lt;div class="respuesta" id="faq-envio"&gt;&lt;strong&gt;Envío:&lt;/strong&gt; entre 2 y 5 días hábiles dentro del país.&lt;/div&gt;
+    &lt;div class="respuesta" id="faq-pago"&gt;&lt;strong&gt;Pago:&lt;/strong&gt; tarjeta, transferencia y pago contra entrega.&lt;/div&gt;
+    &lt;div class="respuesta" id="faq-devolucion"&gt;&lt;strong&gt;Devoluciones:&lt;/strong&gt; tienes 30 días con el producto sin usar.&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-tabs" class="ejemplo">
@@ -558,6 +1154,76 @@ resuelve por separado.
 }</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Hermanos generales ~: pestañas solo con CSS&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .pestanas label {
+            display: inline-block;
+            padding: 10px 18px;
+            border-bottom: 3px solid transparent;
+            color: #64748b;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .panel {
+            display: none;
+            padding: 16px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        #tab-desc:checked ~ .pestanas label[for="tab-desc"],
+        #tab-spec:checked ~ .pestanas label[for="tab-spec"],
+        #tab-opin:checked ~ .pestanas label[for="tab-opin"] {
+            border-color: #4f46e5;
+            color: #4f46e5;
+        }
+
+        #tab-desc:checked ~ #panel-desc,
+        #tab-spec:checked ~ #panel-spec,
+        #tab-opin:checked ~ #panel-opin {
+            display: block;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;input type="radio" name="tabs" id="tab-desc" checked&gt;
+    &lt;input type="radio" name="tabs" id="tab-spec"&gt;
+    &lt;input type="radio" name="tabs" id="tab-opin"&gt;
+    &lt;div class="pestanas"&gt;
+        &lt;label for="tab-desc"&gt;Descripción&lt;/label&gt;
+        &lt;label for="tab-spec"&gt;Características&lt;/label&gt;
+        &lt;label for="tab-opin"&gt;Opiniones&lt;/label&gt;
+    &lt;/div&gt;
+    &lt;div class="panel" id="panel-desc"&gt;Audífonos inalámbricos con cancelación de ruido y 30 horas de batería.&lt;/div&gt;
+    &lt;div class="panel" id="panel-spec"&gt;Bluetooth 5.3 · Carga USB-C · Peso 250 g · Micrófono integrado.&lt;/div&gt;
+    &lt;div class="panel" id="panel-opin"&gt;★★★★☆ "Muy cómodos y el sonido es excelente." — María&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-precios" class="ejemplo">
@@ -624,6 +1290,106 @@ Así la línea divisoria no aparece
 arriba del primer elemento.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Tabla de precios: :nth-child, :hover y :not()&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .planes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+        }
+
+        .plan {
+            padding: 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            text-align: center;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .plan:nth-child(2) {
+            border-color: #4f46e5;
+            background: #eef2ff;
+        }
+
+        .plan:nth-child(2)::before {
+            content: "Más popular";
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 999px;
+            background: #4f46e5;
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .planes:hover .plan:not(:hover) {
+            opacity: 0.45;
+        }
+
+        .plan:hover {
+            transform: translateY(-4px);
+        }
+
+        .precio {
+            margin: 8px 0;
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .plan ul {
+            padding: 0;
+            list-style: none;
+        }
+
+        .plan li {
+            padding: 6px 0;
+        }
+
+        .plan li + li {
+            border-top: 1px solid #e2e8f0;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="planes"&gt;
+        &lt;div class="plan"&gt;
+            &lt;h3&gt;Básico&lt;/h3&gt;
+            &lt;p class="precio"&gt;$5&lt;/p&gt;
+            &lt;ul&gt;&lt;li&gt;1 sitio web&lt;/li&gt;&lt;li&gt;10 GB&lt;/li&gt;&lt;li&gt;Soporte por correo&lt;/li&gt;&lt;/ul&gt;
+        &lt;/div&gt;
+        &lt;div class="plan"&gt;
+            &lt;h3&gt;Profesional&lt;/h3&gt;
+            &lt;p class="precio"&gt;$12&lt;/p&gt;
+            &lt;ul&gt;&lt;li&gt;5 sitios web&lt;/li&gt;&lt;li&gt;50 GB&lt;/li&gt;&lt;li&gt;Soporte por chat&lt;/li&gt;&lt;/ul&gt;
+        &lt;/div&gt;
+        &lt;div class="plan"&gt;
+            &lt;h3&gt;Empresa&lt;/h3&gt;
+            &lt;p class="precio"&gt;$30&lt;/p&gt;
+            &lt;ul&gt;&lt;li&gt;Sitios ilimitados&lt;/li&gt;&lt;li&gt;200 GB&lt;/li&gt;&lt;li&gt;Soporte 24/7&lt;/li&gt;&lt;/ul&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-buscador" class="ejemplo">
@@ -673,6 +1439,91 @@ arriba del primer elemento.</pre>
 }</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;:focus-within: buscador con sugerencias&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .caja {
+            max-width: 420px;
+            padding: 8px 16px;
+            border: 2px solid #cbd5e1;
+            border-radius: 999px;
+        }
+
+        .caja input {
+            width: 85%;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 1rem;
+        }
+
+        .caja:focus-within {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 4px #c7d2fe;
+        }
+
+        .caja:focus-within .icono {
+            color: #4f46e5;
+        }
+
+        .icono {
+            color: #94a3b8;
+        }
+
+        .sugerencias {
+            display: none;
+            max-width: 420px;
+            margin: 8px 0 0;
+            padding: 8px 0;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            list-style: none;
+        }
+
+        .sugerencias li {
+            padding: 6px 16px;
+        }
+
+        .sugerencias li:hover {
+            background: #f1f5f9;
+        }
+
+        .caja:focus-within + .sugerencias {
+            display: block;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="caja"&gt;
+        &lt;span class="icono"&gt;🔍︎&lt;/span&gt;
+        &lt;input type="search" placeholder="Buscar cursos..." aria-label="Buscar cursos"&gt;
+    &lt;/div&gt;
+    &lt;ul class="sugerencias"&gt;
+        &lt;li&gt;Curso de HTML desde cero&lt;/li&gt;
+        &lt;li&gt;Diseño responsive con CSS&lt;/li&gt;
+        &lt;li&gt;JavaScript para principiantes&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-opciones" class="ejemplo">
@@ -727,6 +1578,81 @@ form:has(input:checked) .sin-eleccion {
 }</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;:has(): tarjetas de opción en un checkout&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        label:hover {
+            border-color: #a5b4fc;
+        }
+
+        label:has(input:checked) {
+            border-color: #4f46e5;
+            background: #eef2ff;
+        }
+
+        label:has(input:checked)::after {
+            content: "✔";
+            float: right;
+            color: #4f46e5;
+            font-weight: 800;
+        }
+
+        .aviso {
+            display: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+            background: #fef3c7;
+        }
+
+        form:has(input[value="express"]:checked) .aviso-express,
+        form:has(input[value="tienda"]:checked) .aviso-tienda {
+            display: block;
+        }
+
+        form:has(input:checked) .sin-eleccion {
+            display: none;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;form action="#" onsubmit="return false"&gt;
+        &lt;label&gt;&lt;input type="radio" name="envio" value="estandar"&gt; &lt;strong&gt;Estándar&lt;/strong&gt; · 5 días · Gratis&lt;/label&gt;
+        &lt;label&gt;&lt;input type="radio" name="envio" value="express"&gt; &lt;strong&gt;Express&lt;/strong&gt; · 24 horas · $8&lt;/label&gt;
+        &lt;label&gt;&lt;input type="radio" name="envio" value="tienda"&gt; &lt;strong&gt;Recoger en tienda&lt;/strong&gt; · Hoy · Gratis&lt;/label&gt;
+        &lt;p class="aviso sin-eleccion"&gt;Selecciona un método de envío para continuar.&lt;/p&gt;
+        &lt;p class="aviso aviso-express"&gt;Los pedidos express hechos después de las 3:00 p. m. salen al día siguiente.&lt;/p&gt;
+        &lt;p class="aviso aviso-tienda"&gt;Te avisaremos por correo cuando tu pedido esté listo para retirar.&lt;/p&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-vacio" class="ejemplo">
@@ -777,6 +1703,88 @@ Un salto de línea o un espacio
 cuentan como contenido.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;:empty: notificaciones, carrito y horario&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .badge {
+            display: inline-block;
+            min-width: 22px;
+            padding: 2px 6px;
+            border-radius: 999px;
+            background: #dc2626;
+            color: #ffffff;
+            font-size: 0.75rem;
+            text-align: center;
+        }
+
+        .badge:empty {
+            display: none;
+        }
+
+        .carrito {
+            min-height: 48px;
+            padding: 12px 16px;
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+            list-style: none;
+        }
+
+        .carrito:empty::before {
+            content: "Tu carrito está vacío 🛒";
+            color: #94a3b8;
+            font-style: italic;
+        }
+
+        td:empty {
+            background: repeating-linear-gradient(45deg, #f1f5f9, #f1f5f9 6px, #ffffff 6px, #ffffff 12px);
+        }
+
+        table {
+            border-collapse: collapse;
+        }
+
+        td,
+        th {
+            padding: 8px 14px;
+            border: 1px solid #e2e8f0;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;p&gt;Mensajes &lt;span class="badge"&gt;3&lt;/span&gt; · Alertas &lt;span class="badge"&gt;&lt;/span&gt; · Pedidos &lt;span class="badge"&gt;12&lt;/span&gt;&lt;/p&gt;
+    &lt;h3&gt;Carrito de Ana&lt;/h3&gt;
+    &lt;ul class="carrito"&gt;&lt;li&gt;Camiseta azul · $15&lt;/li&gt;&lt;li&gt;Gorra negra · $9&lt;/li&gt;&lt;/ul&gt;
+    &lt;h3&gt;Carrito de Luis&lt;/h3&gt;
+    &lt;ul class="carrito"&gt;&lt;/ul&gt;
+    &lt;h3&gt;Horario&lt;/h3&gt;
+    &lt;table&gt;
+        &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Hora&lt;/th&gt;&lt;th&gt;Lunes&lt;/th&gt;&lt;th&gt;Martes&lt;/th&gt;&lt;th&gt;Miércoles&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;&lt;td&gt;8:00&lt;/td&gt;&lt;td&gt;HTML&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;CSS&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;10:00&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;JavaScript&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-nth" class="ejemplo">
@@ -822,6 +1830,72 @@ Cambiar el color cada 4 fotos
 Mostrar solo los 5 primeros comentarios</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Laboratorio de :nth-child&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .fila {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 4px;
+            margin: 4px 0 16px;
+        }
+
+        .fila span {
+            padding: 6px 0;
+            border-radius: 4px;
+            background: #e2e8f0;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        .f1 span:nth-child(odd),
+        .f2 span:nth-child(3n),
+        .f3 span:nth-child(-n + 3),
+        .f4 span:nth-child(n + 6),
+        .f5 span:nth-child(n + 3):nth-child(-n + 7),
+        .f6 span:nth-last-child(-n + 2),
+        .f7 span:not(:nth-child(5)) {
+            background: #4f46e5;
+            color: #ffffff;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;code&gt;:nth-child(odd)&lt;/code&gt;
+    &lt;div class="fila f1"&gt;&lt;span&gt;1&lt;/span&gt;&lt;span&gt;2&lt;/span&gt;&lt;span&gt;3&lt;/span&gt;&lt;span&gt;4&lt;/span&gt;&lt;span&gt;5&lt;/span&gt;&lt;span&gt;6&lt;/span&gt;&lt;span&gt;7&lt;/span&gt;&lt;span&gt;8&lt;/span&gt;&lt;span&gt;9&lt;/span&gt;&lt;span&gt;10&lt;/span&gt;&lt;/div&gt;
+    &lt;code&gt;:nth-child(3n)&lt;/code&gt;
+    &lt;div class="fila f2"&gt;&lt;span&gt;1&lt;/span&gt;&lt;span&gt;2&lt;/span&gt;&lt;span&gt;3&lt;/span&gt;&lt;span&gt;4&lt;/span&gt;&lt;span&gt;5&lt;/span&gt;&lt;span&gt;6&lt;/span&gt;&lt;span&gt;7&lt;/span&gt;&lt;span&gt;8&lt;/span&gt;&lt;span&gt;9&lt;/span&gt;&lt;span&gt;10&lt;/span&gt;&lt;/div&gt;
+    &lt;code&gt;:nth-child(-n + 3)&lt;/code&gt;
+    &lt;div class="fila f3"&gt;&lt;span&gt;1&lt;/span&gt;&lt;span&gt;2&lt;/span&gt;&lt;span&gt;3&lt;/span&gt;&lt;span&gt;4&lt;/span&gt;&lt;span&gt;5&lt;/span&gt;&lt;span&gt;6&lt;/span&gt;&lt;span&gt;7&lt;/span&gt;&lt;span&gt;8&lt;/span&gt;&lt;span&gt;9&lt;/span&gt;&lt;span&gt;10&lt;/span&gt;&lt;/div&gt;
+    &lt;code&gt;:nth-child(n + 6)&lt;/code&gt;
+    &lt;div class="fila f4"&gt;&lt;span&gt;1&lt;/span&gt;&lt;span&gt;2&lt;/span&gt;&lt;span&gt;3&lt;/span&gt;&lt;span&gt;4&lt;/span&gt;&lt;span&gt;5&lt;/span&gt;&lt;span&gt;6&lt;/span&gt;&lt;span&gt;7&lt;/span&gt;&lt;span&gt;8&lt;/span&gt;&lt;span&gt;9&lt;/span&gt;&lt;span&gt;10&lt;/span&gt;&lt;/div&gt;
+    &lt;code&gt;:nth-child(n + 3):nth-child(-n + 7)&lt;/code&gt;
+    &lt;div class="fila f5"&gt;&lt;span&gt;1&lt;/span&gt;&lt;span&gt;2&lt;/span&gt;&lt;span&gt;3&lt;/span&gt;&lt;span&gt;4&lt;/span&gt;&lt;span&gt;5&lt;/span&gt;&lt;span&gt;6&lt;/span&gt;&lt;span&gt;7&lt;/span&gt;&lt;span&gt;8&lt;/span&gt;&lt;span&gt;9&lt;/span&gt;&lt;span&gt;10&lt;/span&gt;&lt;/div&gt;
+    &lt;code&gt;:nth-last-child(-n + 2)&lt;/code&gt;
+    &lt;div class="fila f6"&gt;&lt;span&gt;1&lt;/span&gt;&lt;span&gt;2&lt;/span&gt;&lt;span&gt;3&lt;/span&gt;&lt;span&gt;4&lt;/span&gt;&lt;span&gt;5&lt;/span&gt;&lt;span&gt;6&lt;/span&gt;&lt;span&gt;7&lt;/span&gt;&lt;span&gt;8&lt;/span&gt;&lt;span&gt;9&lt;/span&gt;&lt;span&gt;10&lt;/span&gt;&lt;/div&gt;
+    &lt;code&gt;:not(:nth-child(5))&lt;/code&gt;
+    &lt;div class="fila f7"&gt;&lt;span&gt;1&lt;/span&gt;&lt;span&gt;2&lt;/span&gt;&lt;span&gt;3&lt;/span&gt;&lt;span&gt;4&lt;/span&gt;&lt;span&gt;5&lt;/span&gt;&lt;span&gt;6&lt;/span&gt;&lt;span&gt;7&lt;/span&gt;&lt;span&gt;8&lt;/span&gt;&lt;span&gt;9&lt;/span&gt;&lt;span&gt;10&lt;/span&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-is" class="ejemplo">
@@ -868,6 +1942,69 @@ p {
 }</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;:is() y :where(): agrupar selectores&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        :is(h3, h4) {
+            margin: 8px 0 4px;
+            color: #0f766e;
+        }
+
+        :is(article, aside) :is(h3, h4)::before {
+            content: "▸ ";
+        }
+
+        :is(article, aside) {
+            margin-bottom: 12px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            background: #f0fdfa;
+        }
+
+        :is(.caja-is) p {
+            color: #dc2626;
+        }
+
+        :where(.caja-where) p {
+            color: #dc2626;
+        }
+
+        p {
+            color: #334155;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;article&gt;
+        &lt;h3&gt;Artículo principal&lt;/h3&gt;
+        &lt;h4&gt;Subtítulo del artículo&lt;/h4&gt;
+    &lt;/article&gt;
+    &lt;aside&gt;
+        &lt;h4&gt;Nota al margen&lt;/h4&gt;
+    &lt;/aside&gt;
+    &lt;div class="caja-is"&gt;&lt;p&gt;Dentro de &lt;code&gt;:is(.caja-is)&lt;/code&gt;: rojo, porque &lt;code&gt;:is()&lt;/code&gt; suma el peso de la clase y gana a &lt;code&gt;p&lt;/code&gt;.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class="caja-where"&gt;&lt;p&gt;Dentro de &lt;code&gt;:where(.caja-where)&lt;/code&gt;: gris, porque &lt;code&gt;:where()&lt;/code&gt; pesa cero y empata con &lt;code&gt;p&lt;/code&gt;, que va después y gana.&lt;/p&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-botones" class="ejemplo">
@@ -917,6 +2054,82 @@ se navega con teclado, no al hacer
 clic con el mouse.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Estados de botones y enlaces&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .boton {
+            display: inline-block;
+            margin: 0 8px 8px 0;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 8px;
+            background: #4f46e5;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .boton:hover {
+            background: #4338ca;
+        }
+
+        .boton:active {
+            background: #3730a3;
+            transform: translateY(2px) scale(0.98);
+        }
+
+        .boton:focus-visible {
+            outline: 3px solid #f59e0b;
+            outline-offset: 3px;
+        }
+
+        .boton:disabled {
+            background: #cbd5e1;
+            color: #64748b;
+            cursor: not-allowed;
+        }
+
+        a.enlace:link {
+            color: #1d4ed8;
+        }
+
+        a.enlace:visited {
+            color: #7c3aed;
+        }
+
+        a.enlace:hover {
+            text-decoration-thickness: 3px;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;a href="#ej-botones" class="boton"&gt;Enlace con forma de botón&lt;/a&gt;
+    &lt;button type="button" class="boton"&gt;Botón normal&lt;/button&gt;
+    &lt;button type="button" class="boton" disabled&gt;Botón deshabilitado&lt;/button&gt;
+    &lt;p&gt;&lt;a class="enlace" href="index.html"&gt;Enlace ya visitado&lt;/a&gt; · &lt;a class="enlace" href="pagina-que-no-has-visitado.html"&gt;Enlace sin visitar&lt;/a&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-requerido" class="ejemplo">
@@ -969,6 +2182,76 @@ input:read-only {
 }</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Formulario de registro: asterisco automático&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            max-width: 360px;
+            padding: 8px 10px;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        label:has(+ input:required)::after {
+            content: " *";
+            color: #dc2626;
+        }
+
+        input:optional {
+            border-style: dashed;
+        }
+
+        input::placeholder {
+            color: #94a3b8;
+            font-style: italic;
+        }
+
+        input:read-only {
+            background: #f8fafc;
+            color: #64748b;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;form action="#" onsubmit="return false"&gt;
+        &lt;label for="r-nombre"&gt;Nombre completo&lt;/label&gt;
+        &lt;input type="text" id="r-nombre" placeholder="Ej. Ana Pérez" required&gt;
+        &lt;label for="r-correo"&gt;Correo&lt;/label&gt;
+        &lt;input type="email" id="r-correo" placeholder="ana@correo.com" required&gt;
+        &lt;label for="r-telefono"&gt;Teléfono&lt;/label&gt;
+        &lt;input type="tel" id="r-telefono" placeholder="Opcional"&gt;
+        &lt;label for="r-codigo"&gt;Código de estudiante&lt;/label&gt;
+        &lt;input type="text" id="r-codigo" value="EST-2026-0142" readonly&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
     </main>
 

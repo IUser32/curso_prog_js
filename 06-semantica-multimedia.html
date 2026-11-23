@@ -142,6 +142,56 @@ porque solo puede haber un main por
 página: esta lección ya tiene el suyo.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Estructura de un blog completo&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;h3&gt;La Cuchara Curiosa&lt;/h3&gt;
+        &lt;p&gt;Recetas caseras para todos los días&lt;/p&gt;
+        &lt;nav aria-label="Menú del blog"&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="#ej-blog"&gt;Inicio&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#ej-blog"&gt;Recetas&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#ej-blog"&gt;Postres&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#ej-blog"&gt;Contacto&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+    &lt;article&gt;
+        &lt;h4&gt;Pan de molde sin amasar&lt;/h4&gt;
+        &lt;p&gt;Publicado el &lt;time datetime="2026-10-12"&gt;12 de octubre de 2026&lt;/time&gt; por Marta Ibarra.&lt;/p&gt;
+        &lt;p&gt;Solo necesitas harina, agua, sal y levadura. Mezcla todo, deja reposar 12 horas y hornea a 220 °C durante 40 minutos.&lt;/p&gt;
+    &lt;/article&gt;
+    &lt;aside&gt;
+        &lt;h4&gt;Sobre el blog&lt;/h4&gt;
+        &lt;p&gt;Recetas probadas en una cocina pequeña con un horno viejo.&lt;/p&gt;
+    &lt;/aside&gt;
+    &lt;footer&gt;
+        &lt;p&gt;&amp;copy; 2026 La Cuchara Curiosa. Todos los derechos reservados.&lt;/p&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-divitis" class="ejemplo">
@@ -199,6 +249,53 @@ página: esta lección ya tiene el suyo.</pre>
 &lt;/footer&gt;</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;"Div-itis" frente a HTML semántico&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div&gt;
+        &lt;div&gt;
+            &lt;p&gt;Gimnasio Fuerza Total&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+            &lt;p&gt;Clase de spinning: martes y jueves, 19:00.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+            &lt;p&gt;Av. Central 1500&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;hr&gt;
+    &lt;header&gt;
+        &lt;p&gt;Gimnasio Fuerza Total&lt;/p&gt;
+    &lt;/header&gt;
+    &lt;article&gt;
+        &lt;p&gt;Clase de spinning: martes y jueves, 19:00.&lt;/p&gt;
+    &lt;/article&gt;
+    &lt;footer&gt;
+        &lt;p&gt;Av. Central 1500&lt;/p&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-noticia" class="ejemplo">
@@ -254,6 +351,46 @@ p con el subtítulo. El subtítulo no
 crea un nuevo nivel de título.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Noticia con header, hgroup y footer propios&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;article&gt;
+        &lt;header&gt;
+            &lt;hgroup&gt;
+                &lt;h3&gt;El tren eléctrico llega a Villa Serena&lt;/h3&gt;
+                &lt;p&gt;La nueva línea unirá el centro con el puerto en solo 18 minutos.&lt;/p&gt;
+            &lt;/hgroup&gt;
+            &lt;p&gt;Por Andrés Molina &amp;middot; &lt;time datetime="2026-11-18T08:30"&gt;18 de noviembre de 2026, 8:30&lt;/time&gt;&lt;/p&gt;
+        &lt;/header&gt;
+        &lt;p&gt;Después de tres años de obras, la línea Centro–Puerto comenzará a funcionar el próximo lunes. El servicio tendrá frecuencias de 10 minutos en horas punta.&lt;/p&gt;
+        &lt;p&gt;El boleto costará lo mismo que el autobús urbano y se podrá pagar con la misma tarjeta.&lt;/p&gt;
+        &lt;footer&gt;
+            &lt;p&gt;Sección: Ciudad &amp;middot; Actualizado el &lt;time datetime="2026-11-18T12:05"&gt;18/11, 12:05&lt;/time&gt;&lt;/p&gt;
+        &lt;/footer&gt;
+    &lt;/article&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-tienda" class="ejemplo">
@@ -316,6 +453,52 @@ con su título para los lectores
 de pantalla.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;section frente a article: tienda online&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;section aria-labelledby="titulo-ofertas"&gt;
+        &lt;h3 id="titulo-ofertas"&gt;Ofertas de la semana&lt;/h3&gt;
+        &lt;article&gt;
+            &lt;h4&gt;Auriculares inalámbricos Sonix&lt;/h4&gt;
+            &lt;p&gt;Cancelación de ruido y 30 horas de batería.&lt;/p&gt;
+            &lt;p&gt;&lt;del&gt;$89,90&lt;/del&gt; &lt;strong&gt;$59,90&lt;/strong&gt;&lt;/p&gt;
+        &lt;/article&gt;
+        &lt;article&gt;
+            &lt;h4&gt;Mochila urbana Nómada 20 L&lt;/h4&gt;
+            &lt;p&gt;Compartimento acolchado para portátil de 15".&lt;/p&gt;
+            &lt;p&gt;&lt;del&gt;$45,00&lt;/del&gt; &lt;strong&gt;$32,00&lt;/strong&gt;&lt;/p&gt;
+        &lt;/article&gt;
+    &lt;/section&gt;
+    &lt;section aria-labelledby="titulo-opiniones"&gt;
+        &lt;h3 id="titulo-opiniones"&gt;Opiniones de clientes&lt;/h3&gt;
+        &lt;article&gt;
+            &lt;h4&gt;"Llegó en dos días"&lt;/h4&gt;
+            &lt;p&gt;Los auriculares suenan muy bien y la batería dura lo prometido. &amp;mdash; Lucía R.&lt;/p&gt;
+        &lt;/article&gt;
+    &lt;/section&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-lateral" class="ejemplo">
@@ -366,6 +549,47 @@ mailto: abre el programa de correo.
 tel: marca el número en un celular.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Barra lateral: artículos relacionados y contacto del autor&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;aside&gt;
+        &lt;h3&gt;Artículos relacionados&lt;/h3&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href="#ej-lateral"&gt;Cinco errores al hacer masa madre&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#ej-lateral"&gt;Qué harina elegir para cada pan&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#ej-lateral"&gt;Cómo guardar el pan para que dure&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+        &lt;h3&gt;Sobre la autora&lt;/h3&gt;
+        &lt;p&gt;Marta Ibarra es panadera aficionada y escribe en este blog desde 2019.&lt;/p&gt;
+        &lt;address&gt;
+            Escríbele a &lt;a href="mailto:marta@cucharacuriosa.example"&gt;marta@cucharacuriosa.example&lt;/a&gt;&lt;br&gt;
+            o llámala al &lt;a href="tel:+56911112222"&gt;+56 9 1111 2222&lt;/a&gt;.&lt;br&gt;
+            Calle Los Olivos 245, Valle Verde.
+        &lt;/address&gt;
+    &lt;/aside&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-migas" class="ejemplo">
@@ -403,6 +627,40 @@ Cuando hay varios nav en una página,
 aria-label los distingue.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Migas de pan (breadcrumb)&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;nav aria-label="Migas de pan"&gt;
+        &lt;ol&gt;
+            &lt;li&gt;&lt;a href="#ej-migas"&gt;Inicio&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#ej-migas"&gt;Deportes&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#ej-migas"&gt;Calzado&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#ej-migas" aria-current="page"&gt;Zapatillas Runner X&lt;/a&gt;&lt;/li&gt;
+        &lt;/ol&gt;
+    &lt;/nav&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-figuras" class="ejemplo">
@@ -462,6 +720,54 @@ Para mostrar etiquetas como texto
 se escriben &amp;lt; y &amp;gt;.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;figure no es solo para fotos&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+                    &lt;figure&gt;
+    &lt;pre&gt;&lt;code&gt;&amp;lt;p&amp;gt;Hola, mundo&amp;lt;/p&amp;gt;&lt;/code&gt;&lt;/pre&gt;
+                        &lt;figcaption&gt;Figura 1. El primer párrafo de cualquier curso de HTML.&lt;/figcaption&gt;
+                    &lt;/figure&gt;
+                    &lt;figure&gt;
+                        &lt;blockquote&gt;
+                            &lt;p&gt;La web es para todos, sin importar el dispositivo, el idioma o la capacidad de quien la usa.&lt;/p&gt;
+                        &lt;/blockquote&gt;
+                        &lt;figcaption&gt;&amp;mdash; Elena Prado, en &lt;cite&gt;Diseñar para todos&lt;/cite&gt;&lt;/figcaption&gt;
+                    &lt;/figure&gt;
+                    &lt;figure&gt;
+                        &lt;table&gt;
+                            &lt;thead&gt;
+                                &lt;tr&gt;&lt;th&gt;Plan&lt;/th&gt;&lt;th&gt;Precio mensual&lt;/th&gt;&lt;th&gt;Usuarios&lt;/th&gt;&lt;/tr&gt;
+                            &lt;/thead&gt;
+                            &lt;tbody&gt;
+                                &lt;tr&gt;&lt;td&gt;Básico&lt;/td&gt;&lt;td&gt;$5&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;
+                                &lt;tr&gt;&lt;td&gt;Equipo&lt;/td&gt;&lt;td&gt;$20&lt;/td&gt;&lt;td&gt;10&lt;/td&gt;&lt;/tr&gt;
+                            &lt;/tbody&gt;
+                        &lt;/table&gt;
+                        &lt;figcaption&gt;Tabla 1. Planes de la aplicación de tareas Ordenado.&lt;/figcaption&gt;
+                    &lt;/figure&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-faq" class="ejemplo">
@@ -521,6 +827,54 @@ summary es lo único visible cuando
 está cerrado; debe ser el primer hijo.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Preguntas frecuentes con details y summary&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h3&gt;Pagos&lt;/h3&gt;
+    &lt;details open&gt;
+        &lt;summary&gt;¿Qué medios de pago aceptan?&lt;/summary&gt;
+        &lt;p&gt;Tarjeta de crédito, débito y transferencia bancaria.&lt;/p&gt;
+    &lt;/details&gt;
+    &lt;details&gt;
+        &lt;summary&gt;¿Puedo pagar en cuotas?&lt;/summary&gt;
+        &lt;p&gt;Sí, hasta 6 cuotas sin interés en compras sobre $100.&lt;/p&gt;
+    &lt;/details&gt;
+    &lt;h3&gt;Envíos (acordeón exclusivo)&lt;/h3&gt;
+    &lt;details name="envios"&gt;
+        &lt;summary&gt;¿Cuánto tarda el envío?&lt;/summary&gt;
+        &lt;p&gt;Entre 2 y 4 días hábiles en la ciudad; hasta 7 en regiones.&lt;/p&gt;
+    &lt;/details&gt;
+    &lt;details name="envios"&gt;
+        &lt;summary&gt;¿Puedo retirar en tienda?&lt;/summary&gt;
+        &lt;p&gt;Sí, sin costo, en cualquiera de nuestras 12 sucursales.&lt;/p&gt;
+    &lt;/details&gt;
+    &lt;details name="envios"&gt;
+        &lt;summary&gt;¿Hacen envíos al extranjero?&lt;/summary&gt;
+        &lt;p&gt;Por ahora solo enviamos dentro del país.&lt;/p&gt;
+    &lt;/details&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-buscador" class="ejemplo">
@@ -557,6 +911,39 @@ type="search" agrega una "x" para
 borrar en algunos navegadores.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Buscador del sitio con search&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;search&gt;
+        &lt;form action="https://www.google.com/search" target="_blank"&gt;
+            &lt;label for="busqueda-recetas"&gt;Buscar recetas&lt;/label&gt;
+            &lt;input type="search" id="busqueda-recetas" name="q" placeholder="Ej.: lasaña de verduras"&gt;
+            &lt;button type="submit"&gt;Buscar&lt;/button&gt;
+        &lt;/form&gt;
+    &lt;/search&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-agenda" class="ejemplo">
@@ -593,6 +980,39 @@ PT2H / PT1H30M          duración
 2026-12                 mes</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Agenda de eventos con time&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h3&gt;Agenda cultural de diciembre&lt;/h3&gt;
+    &lt;ul&gt;
+        &lt;li&gt;&lt;strong&gt;Concierto de jazz en el parque&lt;/strong&gt; &amp;mdash; &lt;time datetime="2026-12-05T19:30"&gt;sábado 5, a las 19:30&lt;/time&gt;. Duración: &lt;time datetime="PT2H"&gt;2 horas&lt;/time&gt;.&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;Feria del libro usado&lt;/strong&gt; &amp;mdash; del &lt;time datetime="2026-12-10"&gt;10&lt;/time&gt; al &lt;time datetime="2026-12-14"&gt;14 de diciembre&lt;/time&gt;.&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;Taller de cerámica&lt;/strong&gt; &amp;mdash; todos los miércoles a las &lt;time datetime="18:00"&gt;6 de la tarde&lt;/time&gt;.&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;Cuenta regresiva de Año Nuevo&lt;/strong&gt; &amp;mdash; &lt;time datetime="2026-12-31T23:59:59-03:00"&gt;último segundo de 2026&lt;/time&gt;.&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-resaltado" class="ejemplo">
@@ -631,6 +1051,41 @@ strong  importante siempre
 em      énfasis al leerlo en voz alta</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Resultados de búsqueda con mark y siglas con abbr&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;p&gt;Resultados para: &lt;strong&gt;café&lt;/strong&gt;&lt;/p&gt;
+    &lt;article&gt;
+        &lt;h3&gt;&lt;a href="#ej-resaltado"&gt;Cómo preparar &lt;mark&gt;café&lt;/mark&gt; de filtro en casa&lt;/a&gt;&lt;/h3&gt;
+        &lt;p&gt;Usa 60 g de &lt;mark&gt;café&lt;/mark&gt; molido por cada litro de agua a 92 °C.&lt;/p&gt;
+    &lt;/article&gt;
+    &lt;article&gt;
+        &lt;h3&gt;&lt;a href="#ej-resaltado"&gt;Beneficios del &lt;mark&gt;café&lt;/mark&gt; según la &lt;abbr title="Organización Mundial de la Salud"&gt;OMS&lt;/abbr&gt;&lt;/a&gt;&lt;/h3&gt;
+        &lt;p&gt;Hasta 3 tazas al día se consideran un consumo moderado. Precio aprox.: 5 &lt;abbr title="dólares estadounidenses"&gt;USD&lt;/abbr&gt; el kilo.&lt;/p&gt;
+    &lt;/article&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-progreso" class="ejemplo">
@@ -672,6 +1127,44 @@ Para que la barra avance sola
 hace falta JavaScript.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Barras de progreso con progress&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;p&gt;
+        &lt;label for="descarga-app"&gt;Descargando app-instalador.zip (70 de 100 MB):&lt;/label&gt;&lt;br&gt;
+        &lt;progress id="descarga-app" value="70" max="100"&gt;70 %&lt;/progress&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+        &lt;label for="pasos-curso"&gt;Curso "Excel desde cero": lección 3 de 5&lt;/label&gt;&lt;br&gt;
+        &lt;progress id="pasos-curso" value="3" max="5"&gt;3 de 5&lt;/progress&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+        &lt;label for="carga-pedido"&gt;Procesando tu pedido...&lt;/label&gt;&lt;br&gt;
+        &lt;progress id="carga-pedido"&gt;Procesando&lt;/progress&gt;
+    &lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-medidores" class="ejemplo">
@@ -724,6 +1217,52 @@ optimum indica dónde está lo bueno:
   disco    -&gt; optimum bajo (0)</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Medidores con meter: batería, disco y notas&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;p&gt;
+        &lt;label for="bateria"&gt;Batería del celular: 15 %&lt;/label&gt;&lt;br&gt;
+        &lt;meter id="bateria" min="0" max="100" low="20" high="60" optimum="100" value="15"&gt;15 %&lt;/meter&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+        &lt;label for="bateria-llena"&gt;Batería del portátil: 85 %&lt;/label&gt;&lt;br&gt;
+        &lt;meter id="bateria-llena" min="0" max="100" low="20" high="60" optimum="100" value="85"&gt;85 %&lt;/meter&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+        &lt;label for="disco"&gt;Disco usado: 82 de 128 GB&lt;/label&gt;&lt;br&gt;
+        &lt;meter id="disco" min="0" max="128" low="64" high="110" optimum="0" value="82"&gt;82 GB&lt;/meter&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+        &lt;label for="disco-lleno"&gt;Disco externo: 120 de 128 GB&lt;/label&gt;&lt;br&gt;
+        &lt;meter id="disco-lleno" min="0" max="128" low="64" high="110" optimum="0" value="120"&gt;120 GB&lt;/meter&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+        &lt;label for="nota-examen"&gt;Nota del examen de Historia: 6,2 de 7&lt;/label&gt;&lt;br&gt;
+        &lt;meter id="nota-examen" min="1" max="7" low="4" high="6" optimum="7" value="6.2"&gt;6,2&lt;/meter&gt;
+    &lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-cookies" class="ejemplo">
@@ -769,6 +1308,46 @@ Para volver a abrirlo (o abrirlo
 como modal) se usa JavaScript.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Aviso de cookies con dialog&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;p&gt;Bienvenido a Librería El Faro. Esta semana: 20 % de descuento en novelas policiales.&lt;/p&gt;
+    &lt;dialog open&gt;
+        &lt;p&gt;&lt;strong&gt;Usamos cookies&lt;/strong&gt;&lt;/p&gt;
+        &lt;p&gt;Las usamos para recordar tu carrito y medir las visitas.&lt;/p&gt;
+        &lt;form method="dialog"&gt;
+            &lt;button&gt;Rechazar&lt;/button&gt;
+            &lt;button&gt;Aceptar&lt;/button&gt;
+        &lt;/form&gt;
+    &lt;/dialog&gt;
+    &lt;p&gt;Novedades: "La sombra del puerto", "Crimen en el tren nocturno" y "El último testigo".&lt;/p&gt;
+    &lt;p&gt;Envío gratis por compras sobre $30.&lt;/p&gt;
+    &lt;p&gt;Horario de la tienda física: lunes a sábado de 10:00 a 20:00.&lt;/p&gt;
+    &lt;p&gt;Síguenos para conocer las presentaciones de autores.&lt;/p&gt;
+    &lt;p&gt;Club de lectura: primer jueves de cada mes.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-popover" class="ejemplo">
@@ -822,6 +1401,46 @@ pantalla; con CSS se puede ubicar
 junto al botón.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Menú emergente sin JavaScript: popover&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;button popovertarget="menu-cuenta"&gt;Mi cuenta&lt;/button&gt;
+    &lt;button popovertarget="ayuda-envio"&gt;¿Qué es el envío exprés?&lt;/button&gt;
+    &lt;div id="menu-cuenta" popover&gt;
+        &lt;p&gt;&lt;strong&gt;Hola, Sofía&lt;/strong&gt;&lt;/p&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href="#ej-popover"&gt;Mis pedidos&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#ej-popover"&gt;Direcciones&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#ej-popover"&gt;Cerrar sesión&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+        &lt;button popovertarget="menu-cuenta" popovertargetaction="hide"&gt;Cerrar&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div id="ayuda-envio" popover&gt;
+        &lt;p&gt;El envío exprés llega en menos de 24 horas por $4,90 adicionales.&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-notas" class="ejemplo">
@@ -861,6 +1480,40 @@ cualquier etiqueta (id, class, title,
 hidden, lang, contenteditable...).</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Bloc de notas con contenteditable&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h3&gt;Lista de compras&lt;/h3&gt;
+    &lt;ul contenteditable="true"&gt;
+        &lt;li&gt;Leche&lt;/li&gt;
+        &lt;li&gt;Pan integral&lt;/li&gt;
+        &lt;li&gt;Tomates&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;p contenteditable="plaintext-only"&gt;Nota rápida: llamar al dentista el lunes.&lt;/p&gt;
+    &lt;p&gt;Corrector ortográfico desactivado: &lt;span contenteditable="true" spellcheck="false"&gt;Escrive aquí sin subrayado rojo&lt;/span&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-audio" class="ejemplo">
@@ -922,6 +1575,50 @@ rugido.ogg no existe: el navegador
 falla con esa fuente y pasa al mp3.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Audio: podcast, efecto en bucle y varias fuentes&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;article&gt;
+        &lt;h3&gt;Podcast "Bichos raros", episodio 12: el rugido del T-Rex&lt;/h3&gt;
+        &lt;p&gt;¿Cómo sonaba realmente un dinosaurio? Escucha la recreación.&lt;/p&gt;
+        &lt;audio controls preload="metadata" src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3"&gt;
+            Tu navegador no puede reproducir audio. &lt;a href="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3"&gt;Descarga el episodio&lt;/a&gt;.
+        &lt;/audio&gt;
+    &lt;/article&gt;
+    &lt;h3&gt;Efecto de sonido en bucle, empieza silenciado&lt;/h3&gt;
+    &lt;audio controls loop muted preload="none"&gt;
+        &lt;source src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3" type="audio/mpeg"&gt;
+        Tu navegador no puede reproducir audio.
+    &lt;/audio&gt;
+    &lt;h3&gt;Varias fuentes&lt;/h3&gt;
+    &lt;audio controls&gt;
+        &lt;source src="assets/audios/rugido.ogg" type="audio/ogg"&gt;
+        &lt;source src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3" type="audio/mpeg"&gt;
+        Tu navegador no puede reproducir audio.
+    &lt;/audio&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-video" class="ejemplo">
@@ -970,6 +1667,42 @@ playsinline evita que el iPhone abra
 el video a pantalla completa.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Video: clase grabada y video de fondo&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h3&gt;Clase 4: recorrido por Alberobello&lt;/h3&gt;
+    &lt;video controls width="480" poster="assets/imgs/pic_trulli.jpg" preload="none"&gt;
+        &lt;source src="assets/videos/video_prueba.mp4" type="video/mp4"&gt;
+        Tu navegador no puede reproducir video. &lt;a href="assets/videos/video_prueba.mp4"&gt;Descárgalo aquí&lt;/a&gt;.
+    &lt;/video&gt;
+    &lt;h3&gt;Hotel Las Dunas: vive el verano&lt;/h3&gt;
+    &lt;video width="480" autoplay muted loop playsinline&gt;
+        &lt;source src="assets/videos/video_prueba.mp4" type="video/mp4"&gt;
+    &lt;/video&gt;
+    &lt;p&gt;Reserva antes del 31 de diciembre y obtén la segunda noche gratis.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
     </main>
 

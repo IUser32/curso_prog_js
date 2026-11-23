@@ -186,6 +186,89 @@ Fíjate en el botón lento: solo el color es lento,
 la sombra y el salto ocurren de golpe.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Botón con hover: color, sombra y elevación&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .botones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 10px;
+            background: #db2777;
+            box-shadow: 0 2px 4px rgba(157, 23, 77, 0.2);
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        .btn:hover,
+        .btn:focus-visible {
+            background: #9d174d;
+            box-shadow: 0 10px 20px rgba(157, 23, 77, 0.35);
+            transform: translateY(-4px);
+        }
+
+        .btn:active {
+            box-shadow: 0 2px 4px rgba(157, 23, 77, 0.2);
+            transform: translateY(0);
+        }
+
+        .btn-sin {
+            transition: none;
+        }
+
+        .btn-lento {
+            transition: background-color 1.5s linear;
+        }
+
+        .btn-retraso {
+            transition: background-color 0.3s ease 0.8s, box-shadow 0.3s ease 0.8s, transform 0.3s ease 0.8s;
+        }
+
+        .nota {
+            display: block;
+            color: #5b6275;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="botones"&gt;
+        &lt;div&gt;&lt;button class="btn btn-sin" type="button"&gt;Comprar&lt;/button&gt;&lt;span class="nota"&gt;sin transición&lt;/span&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;button class="btn" type="button"&gt;Comprar&lt;/button&gt;&lt;span class="nota"&gt;0.3s ease&lt;/span&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;button class="btn btn-lento" type="button"&gt;Comprar&lt;/button&gt;&lt;span class="nota"&gt;solo color, 1.5s linear&lt;/span&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;button class="btn btn-retraso" type="button"&gt;Comprar&lt;/button&gt;&lt;span class="nota"&gt;retraso de 0.8s&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-timing" class="ejemplo">
@@ -241,6 +324,117 @@ Prueba curvas en: DevTools → clic en el ícono de la curva
 junto a cualquier transition.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Carrera de timing functions&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .carreras {
+            display: grid;
+            gap: 10px;
+            padding: 16px;
+            border-radius: 12px;
+            background: #fdf2f8;
+            cursor: pointer;
+        }
+
+        .aviso {
+            margin: 0 0 4px;
+            color: #9d174d;
+            font-weight: 700;
+        }
+
+        .carril {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 12px;
+            align-items: center;
+        }
+
+        code {
+            font-size: 0.85rem;
+        }
+
+        .pista {
+            height: 22px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: #fce7f3;
+        }
+
+        .relleno {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #f472b6, #db2777);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 2s;
+        }
+
+        .carreras:hover .relleno,
+        .carreras:focus .relleno {
+            transform: scaleX(1);
+        }
+
+        .linear {
+            transition-timing-function: linear;
+        }
+
+        .ease {
+            transition-timing-function: ease;
+        }
+
+        .ease-in {
+            transition-timing-function: ease-in;
+        }
+
+        .ease-out {
+            transition-timing-function: ease-out;
+        }
+
+        .ease-in-out {
+            transition-timing-function: ease-in-out;
+        }
+
+        .rebote {
+            transition-timing-function: cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        .pasos {
+            transition-timing-function: steps(5);
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="carreras" tabindex="0"&gt;
+        &lt;p class="aviso"&gt;🏁 Pasa el mouse aquí&lt;/p&gt;
+        &lt;div class="carril"&gt;&lt;code&gt;linear&lt;/code&gt;&lt;div class="pista"&gt;&lt;div class="relleno linear"&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;div class="carril"&gt;&lt;code&gt;ease&lt;/code&gt;&lt;div class="pista"&gt;&lt;div class="relleno ease"&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;div class="carril"&gt;&lt;code&gt;ease-in&lt;/code&gt;&lt;div class="pista"&gt;&lt;div class="relleno ease-in"&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;div class="carril"&gt;&lt;code&gt;ease-out&lt;/code&gt;&lt;div class="pista"&gt;&lt;div class="relleno ease-out"&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;div class="carril"&gt;&lt;code&gt;ease-in-out&lt;/code&gt;&lt;div class="pista"&gt;&lt;div class="relleno ease-in-out"&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;div class="carril"&gt;&lt;code&gt;cubic-bezier&lt;/code&gt;&lt;div class="pista"&gt;&lt;div class="relleno rebote"&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;div class="carril"&gt;&lt;code&gt;steps(5)&lt;/code&gt;&lt;div class="pista"&gt;&lt;div class="relleno pasos"&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-producto" class="ejemplo">
@@ -329,6 +523,140 @@ junto a cualquier transition.</pre>
 }</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Tarjeta de producto de una tienda&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .tienda {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 20px;
+        }
+
+        .tarjeta {
+            overflow: hidden;
+            border: 1px solid #fbcfe8;
+            border-radius: 14px;
+            background: #ffffff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .tarjeta:hover,
+        .tarjeta:focus-within {
+            box-shadow: 0 16px 32px rgba(157, 23, 77, 0.2);
+            transform: translateY(-8px);
+        }
+
+        .foto {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+        }
+
+        .foto img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .tarjeta:hover img,
+        .tarjeta:focus-within img {
+            transform: scale(1.12);
+        }
+
+        .agregar {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            padding: 10px;
+            border: none;
+            background: rgba(219, 39, 119, 0.92);
+            color: #ffffff;
+            font-weight: 700;
+            cursor: pointer;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .tarjeta:hover .agregar,
+        .tarjeta:focus-within .agregar {
+            transform: translateY(0);
+        }
+
+        .info {
+            padding: 12px 14px 16px;
+        }
+
+        .info h3 {
+            margin: 0 0 4px;
+            font-size: 1rem;
+        }
+
+        .precio {
+            margin: 0;
+            color: #db2777;
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="tienda"&gt;
+        &lt;article class="tarjeta"&gt;
+            &lt;div class="foto"&gt;
+                &lt;img src="https://picsum.photos/id/30/400/300" alt="Taza de cerámica"&gt;
+                &lt;button class="agregar" type="button"&gt;Agregar al carrito&lt;/button&gt;
+            &lt;/div&gt;
+            &lt;div class="info"&gt;
+                &lt;h3&gt;Taza Bruma 350 ml&lt;/h3&gt;
+                &lt;p class="precio"&gt;$ 12,90&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/article&gt;
+        &lt;article class="tarjeta"&gt;
+            &lt;div class="foto"&gt;
+                &lt;img src="https://picsum.photos/id/96/400/300" alt="Lentes de sol"&gt;
+                &lt;button class="agregar" type="button"&gt;Agregar al carrito&lt;/button&gt;
+            &lt;/div&gt;
+            &lt;div class="info"&gt;
+                &lt;h3&gt;Lentes Solsticio&lt;/h3&gt;
+                &lt;p class="precio"&gt;$ 48,00&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/article&gt;
+        &lt;article class="tarjeta"&gt;
+            &lt;div class="foto"&gt;
+                &lt;img src="https://picsum.photos/id/175/400/300" alt="Reloj de pared"&gt;
+                &lt;button class="agregar" type="button"&gt;Agregar al carrito&lt;/button&gt;
+            &lt;/div&gt;
+            &lt;div class="info"&gt;
+                &lt;h3&gt;Reloj Minuto Vintage&lt;/h3&gt;
+                &lt;p class="precio"&gt;$ 35,50&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/article&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-menu" class="ejemplo">
@@ -406,6 +734,126 @@ transform-origin: center  crece hacia ambos lados
 transform-origin: right   crece de derecha a izquierda</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Subrayado animado en un menú&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .barra {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            align-items: center;
+            margin-bottom: 16px;
+            padding: 14px 20px;
+            border-radius: 12px;
+            background: #1f2430;
+        }
+
+        .logo {
+            margin-right: auto;
+            color: #f9a8d4;
+            font-weight: 800;
+        }
+
+        .barra a {
+            position: relative;
+            padding: 4px 0;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .barra a::after {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #f472b6;
+            content: "";
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .barra a:hover::after,
+        .barra a:focus-visible::after {
+            transform: scaleX(1);
+        }
+
+        .centro {
+            background: #fdf2f8;
+        }
+
+        .centro .logo {
+            color: #9d174d;
+        }
+
+        .centro a {
+            color: #1f2430;
+        }
+
+        .centro a::after {
+            height: 3px;
+            background: #db2777;
+            transform-origin: center;
+        }
+
+        .pastilla a {
+            padding: 6px 14px;
+            border-radius: 999px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .pastilla a::after {
+            display: none;
+        }
+
+        .pastilla a:hover,
+        .pastilla a:focus-visible {
+            background: #db2777;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;nav class="barra" aria-label="Menú con subrayado desde la izquierda"&gt;
+        &lt;span class="logo"&gt;Estudio Lumen&lt;/span&gt;
+        &lt;a href="#ej-menu"&gt;Inicio&lt;/a&gt;
+        &lt;a href="#ej-menu"&gt;Proyectos&lt;/a&gt;
+        &lt;a href="#ej-menu"&gt;Equipo&lt;/a&gt;
+        &lt;a href="#ej-menu"&gt;Contacto&lt;/a&gt;
+    &lt;/nav&gt;
+    &lt;nav class="barra centro" aria-label="Menú con subrayado desde el centro"&gt;
+        &lt;span class="logo"&gt;Panadería Trigal&lt;/span&gt;
+        &lt;a href="#ej-menu"&gt;Productos&lt;/a&gt;
+        &lt;a href="#ej-menu"&gt;Pedidos&lt;/a&gt;
+        &lt;a href="#ej-menu"&gt;Locales&lt;/a&gt;
+    &lt;/nav&gt;
+    &lt;nav class="barra pastilla" aria-label="Menú con fondo de pastilla"&gt;
+        &lt;span class="logo"&gt;Ritmo FM&lt;/span&gt;
+        &lt;a href="#ej-menu"&gt;En vivo&lt;/a&gt;
+        &lt;a href="#ej-menu"&gt;Podcasts&lt;/a&gt;
+        &lt;a href="#ej-menu"&gt;Agenda&lt;/a&gt;
+    &lt;/nav&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-like" class="ejemplo">
@@ -467,6 +915,128 @@ input:checked + .corazon {
 .acciones:has(input:checked) .cuenta-con { display: inline; }</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Botón de "me gusta" que late&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        @keyframes ej-latido {
+            0% {
+                transform: scale(1);
+            }
+
+            25% {
+                transform: scale(1.4);
+            }
+
+            50% {
+                transform: scale(0.9);
+            }
+
+            75% {
+                transform: scale(1.15);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .publicacion {
+            max-width: 380px;
+            overflow: hidden;
+            border: 1px solid #dfe3ec;
+            border-radius: 14px;
+        }
+
+        .publicacion img {
+            display: block;
+            width: 100%;
+        }
+
+        .acciones {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            padding: 10px 14px;
+        }
+
+        input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .corazon {
+            display: inline-block;
+            color: #9ca3af;
+            font-size: 1.8rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        input:checked + .corazon {
+            color: #e11d48;
+            animation: ej-latido 0.6s ease;
+        }
+
+        input:focus-visible + .corazon {
+            outline: 2px solid #db2777;
+            outline-offset: 4px;
+        }
+
+        .cuenta-con {
+            display: none;
+        }
+
+        .acciones:has(input:checked) .cuenta-sin {
+            display: none;
+        }
+
+        .acciones:has(input:checked) .cuenta-con {
+            display: inline;
+        }
+
+        .texto {
+            margin: 0;
+            padding: 0 14px 14px;
+            font-size: 0.9rem;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;article class="publicacion"&gt;
+        &lt;img src="https://picsum.photos/id/1015/760/420" alt="Río entre montañas"&gt;
+        &lt;div class="acciones"&gt;
+            &lt;label&gt;
+                &lt;input type="checkbox"&gt;
+                &lt;span class="corazon" aria-hidden="true"&gt;♥&lt;/span&gt;
+                &lt;span class="cuenta-sin"&gt;128 me gusta&lt;/span&gt;
+                &lt;span class="cuenta-con"&gt;129 me gusta&lt;/span&gt;
+            &lt;/label&gt;
+            &lt;span&gt;💬 14&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;p class="texto"&gt;&lt;strong&gt;@viajera.sol&lt;/strong&gt; Amanecer en el valle 🏔️&lt;/p&gt;
+    &lt;/article&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-switch" class="ejemplo">
@@ -531,6 +1101,107 @@ input:checked + .interruptor::before {
 }</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Interruptores de configuración&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .ajustes {
+            max-width: 380px;
+            padding: 8px 18px;
+            border-radius: 14px;
+            background: #ffffff;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            color: #1f2430;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        .ajustes:has(.oscuro:checked) {
+            background: #1f2430;
+            color: #f6f7fb;
+        }
+
+        label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+            cursor: pointer;
+        }
+
+        label:last-child {
+            border-bottom: none;
+        }
+
+        input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .interruptor {
+            position: relative;
+            width: 48px;
+            height: 28px;
+            flex-shrink: 0;
+            border-radius: 999px;
+            background: #cbd5e1;
+            transition: background-color 0.3s ease;
+        }
+
+        .interruptor::before {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+            content: "";
+            transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        input:checked + .interruptor {
+            background: #db2777;
+        }
+
+        input:checked + .interruptor::before {
+            transform: translateX(20px);
+        }
+
+        input:focus-visible + .interruptor {
+            outline: 2px solid #db2777;
+            outline-offset: 3px;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="ajustes"&gt;
+        &lt;label&gt;📶 Wi-Fi &lt;input type="checkbox" checked&gt;&lt;span class="interruptor"&gt;&lt;/span&gt;&lt;/label&gt;
+        &lt;label&gt;🔵 Bluetooth &lt;input type="checkbox"&gt;&lt;span class="interruptor"&gt;&lt;/span&gt;&lt;/label&gt;
+        &lt;label&gt;🔔 Notificaciones &lt;input type="checkbox" checked&gt;&lt;span class="interruptor"&gt;&lt;/span&gt;&lt;/label&gt;
+        &lt;label&gt;🌙 Modo oscuro &lt;input type="checkbox" class="oscuro"&gt;&lt;span class="interruptor"&gt;&lt;/span&gt;&lt;/label&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-faq" class="ejemplo">
@@ -592,6 +1263,109 @@ details[open] p {
 }</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Acordeón de preguntas frecuentes&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        @keyframes ej-faq-aparece {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .preguntas {
+            display: grid;
+            gap: 10px;
+            max-width: 620px;
+        }
+
+        details {
+            border: 1px solid #fbcfe8;
+            border-radius: 10px;
+            background: #ffffff;
+            transition: background-color 0.3s ease;
+        }
+
+        details[open] {
+            background: #fdf2f8;
+        }
+
+        summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 16px;
+            font-weight: 700;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            color: #db2777;
+            content: "▾";
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        details[open] summary::after {
+            transform: rotate(180deg);
+        }
+
+        details p {
+            margin: 0;
+            padding: 0 16px 14px;
+        }
+
+        details[open] p {
+            animation: ej-faq-aparece 0.4s ease-out;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="preguntas"&gt;
+        &lt;details&gt;
+            &lt;summary&gt;¿Cuánto tarda el envío?&lt;/summary&gt;
+            &lt;p&gt;Entre 2 y 4 días hábiles en la ciudad, y hasta 7 días al interior. Te enviamos el número de seguimiento por correo.&lt;/p&gt;
+        &lt;/details&gt;
+        &lt;details&gt;
+            &lt;summary&gt;¿Puedo devolver un producto?&lt;/summary&gt;
+            &lt;p&gt;Sí, tienes 30 días desde la entrega. El producto debe estar sin uso y en su caja original.&lt;/p&gt;
+        &lt;/details&gt;
+        &lt;details&gt;
+            &lt;summary&gt;¿Qué medios de pago aceptan?&lt;/summary&gt;
+            &lt;p&gt;Tarjetas de crédito y débito, transferencia bancaria y pago en efectivo al retirar en tienda.&lt;/p&gt;
+        &lt;/details&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-offcanvas" class="ejemplo">
@@ -668,6 +1442,163 @@ input:checked ~ .fondo-oscuro {
 }</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Menú lateral que entra deslizando&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .telefono {
+            position: relative;
+            max-width: 340px;
+            height: 420px;
+            margin: 0 auto;
+            overflow: hidden;
+            border: 8px solid #1f2430;
+            border-radius: 28px;
+            background: #f6f7fb;
+        }
+
+        input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .app-barra {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            padding: 12px 16px;
+            background: #db2777;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .abrir {
+            font-size: 1.4rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        input:focus-visible ~ .app-barra .abrir {
+            outline: 2px solid #ffffff;
+            outline-offset: 3px;
+        }
+
+        .app-cuerpo {
+            padding: 16px;
+        }
+
+        .bloque {
+            height: 60px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            background: #fce7f3;
+        }
+
+        .fondo-oscuro {
+            position: absolute;
+            inset: 0;
+            background: rgba(31, 36, 48, 0.55);
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.35s ease, visibility 0.35s;
+        }
+
+        .panel {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 75%;
+            padding: 20px;
+            background: #ffffff;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.2);
+            transform: translateX(-100%);
+            transition: transform 0.35s ease;
+        }
+
+        input:checked ~ .fondo-oscuro {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        input:checked ~ .panel {
+            transform: translateX(0);
+        }
+
+        .panel ul {
+            margin: 16px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .panel li {
+            padding: 10px 0;
+            border-bottom: 1px solid #fce7f3;
+        }
+
+        .usuario {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            font-weight: 700;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="telefono"&gt;
+        &lt;input type="checkbox" id="menu-lateral"&gt;
+        &lt;div class="app-barra"&gt;
+            &lt;label for="menu-lateral" class="abrir" aria-label="Abrir menú"&gt;☰&lt;/label&gt;
+            &lt;span&gt;Mis Finanzas&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="app-cuerpo"&gt;
+            &lt;div class="bloque"&gt;&lt;/div&gt;
+            &lt;div class="bloque"&gt;&lt;/div&gt;
+            &lt;div class="bloque"&gt;&lt;/div&gt;
+            &lt;div class="bloque"&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;label for="menu-lateral" class="fondo-oscuro" aria-label="Cerrar menú"&gt;&lt;/label&gt;
+        &lt;nav class="panel" aria-label="Menú de la app"&gt;
+            &lt;div class="usuario"&gt;
+                &lt;img class="avatar" src="https://picsum.photos/id/64/80/80" alt=""&gt;
+                &lt;span&gt;Camila Ortiz&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;ul&gt;
+                &lt;li&gt;🏠 Resumen&lt;/li&gt;
+                &lt;li&gt;💳 Tarjetas&lt;/li&gt;
+                &lt;li&gt;📈 Inversiones&lt;/li&gt;
+                &lt;li&gt;⚙️ Ajustes&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/nav&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-flip" class="ejemplo">
@@ -763,6 +1694,155 @@ backface-visibility: en cada cara: oculta la cara cuando
   hidden             queda de espaldas.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Tarjeta que se voltea en 3D&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .tarjetas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            justify-content: center;
+        }
+
+        .flip {
+            width: 260px;
+            height: 340px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .interior {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.7s ease;
+        }
+
+        .flip:hover .interior,
+        .flip:focus .interior {
+            transform: rotateY(180deg);
+        }
+
+        .cara {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            backface-visibility: hidden;
+        }
+
+        .frente img {
+            display: block;
+            width: 100%;
+            height: 70%;
+            object-fit: cover;
+        }
+
+        .frente {
+            background: #ffffff;
+        }
+
+        .frente h3 {
+            margin: 12px 16px 0;
+        }
+
+        .frente p {
+            margin: 0 16px;
+            color: #5b6275;
+        }
+
+        .reverso {
+            padding: 20px;
+            background: linear-gradient(135deg, #db2777, #7c3aed);
+            color: #ffffff;
+            transform: rotateY(180deg);
+        }
+
+        .reverso h3 {
+            margin-top: 0;
+        }
+
+        .reverso dl {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 6px 12px;
+            margin: 0;
+        }
+
+        .reverso dt {
+            opacity: 0.8;
+        }
+
+        .reverso dd {
+            margin: 0;
+            font-weight: 700;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="tarjetas"&gt;
+        &lt;div class="flip" tabindex="0"&gt;
+            &lt;div class="interior"&gt;
+                &lt;div class="cara frente"&gt;
+                    &lt;img src="https://picsum.photos/id/1005/520/480" alt="Retrato de Martín Salas"&gt;
+                    &lt;h3&gt;Martín Salas&lt;/h3&gt;
+                    &lt;p&gt;Entrenador de fuerza&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class="cara reverso"&gt;
+                    &lt;h3&gt;Gimnasio Impulso&lt;/h3&gt;
+                    &lt;dl&gt;
+                        &lt;dt&gt;Experiencia&lt;/dt&gt;&lt;dd&gt;8 años&lt;/dd&gt;
+                        &lt;dt&gt;Clases&lt;/dt&gt;&lt;dd&gt;Funcional, pesas&lt;/dd&gt;
+                        &lt;dt&gt;Horario&lt;/dt&gt;&lt;dd&gt;Lun a vie, 7 a 13 h&lt;/dd&gt;
+                        &lt;dt&gt;Alumnos&lt;/dt&gt;&lt;dd&gt;142 activos&lt;/dd&gt;
+                        &lt;dt&gt;Valoración&lt;/dt&gt;&lt;dd&gt;★★★★★ 4,9&lt;/dd&gt;
+                    &lt;/dl&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="flip" tabindex="0"&gt;
+            &lt;div class="interior"&gt;
+                &lt;div class="cara frente"&gt;
+                    &lt;img src="https://picsum.photos/id/1027/520/480" alt="Retrato de Lucía Paredes"&gt;
+                    &lt;h3&gt;Lucía Paredes&lt;/h3&gt;
+                    &lt;p&gt;Instructora de yoga&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class="cara reverso"&gt;
+                    &lt;h3&gt;Gimnasio Impulso&lt;/h3&gt;
+                    &lt;dl&gt;
+                        &lt;dt&gt;Experiencia&lt;/dt&gt;&lt;dd&gt;5 años&lt;/dd&gt;
+                        &lt;dt&gt;Clases&lt;/dt&gt;&lt;dd&gt;Yoga, pilates&lt;/dd&gt;
+                        &lt;dt&gt;Horario&lt;/dt&gt;&lt;dd&gt;Mar a sáb, 17 a 21 h&lt;/dd&gt;
+                        &lt;dt&gt;Alumnos&lt;/dt&gt;&lt;dd&gt;96 activos&lt;/dd&gt;
+                        &lt;dt&gt;Valoración&lt;/dt&gt;&lt;dd&gt;★★★★★ 4,8&lt;/dd&gt;
+                    &lt;/dl&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-loaders" class="ejemplo">
@@ -868,6 +1948,193 @@ Solo con animation-delay distinto en cada punto
 se consigue el efecto de "ola".</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Indicadores de carga&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        @keyframes ej-girar {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes ej-rebotar {
+            from {
+                transform: translateY(8px);
+                opacity: 0.4;
+            }
+
+            to {
+                transform: translateY(-8px);
+                opacity: 1;
+            }
+        }
+
+        @keyframes ej-indeterminada {
+            from {
+                transform: translateX(-100%);
+            }
+
+            to {
+                transform: translateX(300%);
+            }
+        }
+
+        @keyframes ej-brillo {
+            from {
+                background-position: 200% 0;
+            }
+
+            to {
+                background-position: -200% 0;
+            }
+        }
+
+        .rejilla {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .caja {
+            display: grid;
+            gap: 14px;
+            place-items: center;
+            padding: 20px;
+            border-radius: 12px;
+            background: #fdf2f8;
+        }
+
+        .caja p {
+            margin: 0;
+            color: #9d174d;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .spinner {
+            width: 44px;
+            height: 44px;
+            border: 5px solid #fbcfe8;
+            border-top-color: #db2777;
+            border-radius: 50%;
+            animation: ej-girar 0.9s linear infinite;
+        }
+
+        .puntos {
+            display: flex;
+            gap: 8px;
+            height: 44px;
+            align-items: center;
+        }
+
+        .puntos span {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #db2777;
+            animation: ej-rebotar 0.6s ease-in-out infinite alternate;
+        }
+
+        .puntos span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .puntos span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .barra {
+            width: 100%;
+            height: 6px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: #fbcfe8;
+        }
+
+        .barra span {
+            display: block;
+            width: 35%;
+            height: 100%;
+            border-radius: 999px;
+            background: #db2777;
+            animation: ej-indeterminada 1.4s ease-in-out infinite;
+        }
+
+        .esqueleto {
+            display: grid;
+            grid-template-columns: 48px 1fr;
+            gap: 8px 12px;
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            background: #ffffff;
+        }
+
+        .hueso {
+            height: 12px;
+            border-radius: 6px;
+            background: linear-gradient(90deg, #eceef3 25%, #f8f9fc 50%, #eceef3 75%);
+            background-size: 200% 100%;
+            animation: ej-brillo 1.5s linear infinite;
+        }
+
+        .hueso.circulo {
+            grid-row: span 3;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+        }
+
+        .hueso.corto {
+            width: 60%;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="rejilla"&gt;
+        &lt;div class="caja"&gt;
+            &lt;div class="spinner" role="status" aria-label="Cargando"&gt;&lt;/div&gt;
+            &lt;p&gt;Spinner&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="caja"&gt;
+            &lt;div class="puntos" role="status" aria-label="Escribiendo"&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+            &lt;p&gt;"Escribiendo..."&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="caja"&gt;
+            &lt;div class="barra" role="status" aria-label="Subiendo archivo"&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+            &lt;p&gt;Barra indeterminada&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="caja"&gt;
+            &lt;div class="esqueleto" aria-hidden="true"&gt;
+                &lt;div class="hueso circulo"&gt;&lt;/div&gt;
+                &lt;div class="hueso"&gt;&lt;/div&gt;
+                &lt;div class="hueso"&gt;&lt;/div&gt;
+                &lt;div class="hueso corto"&gt;&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;p&gt;Esqueleto (skeleton)&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-toast" class="ejemplo">
@@ -924,6 +2191,102 @@ Varios porcentajes con el mismo estilo
 (10%, 75%) = "quédate quieto entre esos dos puntos".</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Notificaciones (toast) que entran y salen&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        @keyframes ej-toast {
+            0% {
+                opacity: 0;
+                transform: translateX(120%);
+            }
+
+            10%,
+            75% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+
+            90%,
+            100% {
+                opacity: 0;
+                transform: translateX(120%);
+            }
+        }
+
+        .escena {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #f1f5f9;
+        }
+
+        .pila {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            display: grid;
+            gap: 10px;
+            width: min(300px, calc(100% - 28px));
+        }
+
+        .toast {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            padding: 12px 14px;
+            border-left: 4px solid #16a34a;
+            border-radius: 10px;
+            background: #ffffff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            font-size: 0.9rem;
+            animation: ej-toast 6s ease both infinite;
+        }
+
+        .toast strong {
+            display: block;
+        }
+
+        .toast.aviso {
+            border-left-color: #db2777;
+            animation-delay: 1s;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .toast {
+                animation: none;
+            }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="escena"&gt;
+        &lt;div class="pila"&gt;
+            &lt;div class="toast" role="status"&gt;✅ &lt;div&gt;&lt;strong&gt;Pago recibido&lt;/strong&gt;Tu pedido #4821 está confirmado.&lt;/div&gt;&lt;/div&gt;
+            &lt;div class="toast aviso" role="status"&gt;📦 &lt;div&gt;&lt;strong&gt;En camino&lt;/strong&gt;Llega mañana entre 9 y 13 h.&lt;/div&gt;&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-maquina" class="ejemplo">
@@ -974,6 +2337,71 @@ Dos animaciones a la vez, separadas por coma.
 alternate: escribe, luego "borra", y vuelve a escribir.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Texto de máquina de escribir&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        @keyframes ej-escribir {
+            from {
+                width: 0;
+            }
+        }
+
+        @keyframes ej-cursor {
+            50% {
+                border-color: transparent;
+            }
+        }
+
+        .terminal {
+            padding: 28px 24px;
+            border-radius: 12px;
+            background: #1f2430;
+        }
+
+        .escribir {
+            width: 22ch;
+            margin: 0;
+            overflow: hidden;
+            border-right: 3px solid #f472b6;
+            color: #f9a8d4;
+            font-family: "Courier New", monospace;
+            font-size: clamp(1rem, 4vw, 1.6rem);
+            white-space: nowrap;
+            animation: ej-escribir 3s steps(22) infinite alternate, ej-cursor 0.7s step-end infinite;
+        }
+
+        .lema {
+            margin: 12px 0 0;
+            color: #cbd5e1;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="terminal"&gt;
+        &lt;p class="escribir"&gt;Hola, soy Valeria Ríos&lt;/p&gt;
+        &lt;p class="lema"&gt;Desarrolladora web · Portafolio 2026&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-banner" class="ejemplo">
@@ -1017,6 +2445,86 @@ alternate: escribe, luego "borra", y vuelve a escribir.</pre>
 }</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Banner con degradado animado&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        @keyframes ej-degradado {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .banner {
+            padding: 40px 24px;
+            border-radius: 16px;
+            background: linear-gradient(120deg, #db2777, #7c3aed, #f59e0b, #db2777);
+            background-size: 300% 300%;
+            color: #ffffff;
+            text-align: center;
+            animation: ej-degradado 8s ease infinite;
+        }
+
+        .banner h3 {
+            margin: 0 0 8px;
+            font-size: clamp(1.4rem, 5vw, 2.2rem);
+        }
+
+        .banner p {
+            margin: 0 0 18px;
+        }
+
+        .banner a {
+            display: inline-block;
+            padding: 10px 22px;
+            border-radius: 999px;
+            background: #ffffff;
+            color: #9d174d;
+            font-weight: 800;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+
+        .banner a:hover,
+        .banner a:focus-visible {
+            transform: scale(1.08);
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="banner"&gt;
+        &lt;h3&gt;Black Friday en Tienda Nébula&lt;/h3&gt;
+        &lt;p&gt;Hasta 50% de descuento en toda la tienda. Solo este fin de semana.&lt;/p&gt;
+        &lt;a href="#ej-banner"&gt;Ver ofertas&lt;/a&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-campana" class="ejemplo">
@@ -1088,6 +2596,172 @@ alternate: escribe, luego "borra", y vuelve a escribir.</pre>
 }</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Campana de notificaciones y badge "en vivo"&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        @keyframes ej-pulso {
+            from {
+                opacity: 0.8;
+                transform: scale(1);
+            }
+
+            to {
+                opacity: 0;
+                transform: scale(3);
+            }
+        }
+
+        @keyframes ej-agitar {
+            0%,
+            100% {
+                transform: rotate(0);
+            }
+
+            15% {
+                transform: rotate(18deg);
+            }
+
+            30% {
+                transform: rotate(-16deg);
+            }
+
+            45% {
+                transform: rotate(12deg);
+            }
+
+            60% {
+                transform: rotate(-8deg);
+            }
+
+            75% {
+                transform: rotate(4deg);
+            }
+        }
+
+        @keyframes ej-badge {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        .cabecera-app {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+            padding: 14px 20px;
+            border-radius: 12px;
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .marca {
+            margin-right: auto;
+            color: #9d174d;
+            font-weight: 800;
+        }
+
+        .en-vivo {
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: #fee2e2;
+            color: #b91c1c;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+        }
+
+        .punto {
+            position: relative;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #dc2626;
+        }
+
+        .punto::after {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: #dc2626;
+            content: "";
+            animation: ej-pulso 1.5s ease-out infinite;
+        }
+
+        .campana {
+            position: relative;
+            padding: 6px;
+            border: none;
+            background: none;
+            font-size: 1.6rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .icono {
+            display: inline-block;
+            transform-origin: top center;
+        }
+
+        .campana:hover .icono,
+        .campana:focus-visible .icono {
+            animation: ej-agitar 0.8s ease-in-out;
+        }
+
+        .contador {
+            position: absolute;
+            top: 0;
+            right: 0;
+            min-width: 20px;
+            padding: 1px 5px;
+            border: 2px solid #ffffff;
+            border-radius: 999px;
+            background: #db2777;
+            color: #ffffff;
+            font-size: 0.7rem;
+            font-weight: 800;
+            animation: ej-badge 2s ease-in-out infinite;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="cabecera-app"&gt;
+        &lt;span class="marca"&gt;▶ Ondas TV&lt;/span&gt;
+        &lt;span class="en-vivo"&gt;&lt;span class="punto"&gt;&lt;/span&gt;EN VIVO&lt;/span&gt;
+        &lt;button class="campana" type="button" aria-label="Notificaciones, 3 nuevas"&gt;
+            &lt;span class="icono" aria-hidden="true"&gt;🔔&lt;/span&gt;
+            &lt;span class="contador"&gt;3&lt;/span&gt;
+        &lt;/button&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-transform" class="ejemplo">
@@ -1131,6 +2805,87 @@ Unidades:  deg (grados), turn (1turn = 360deg),
            px o % (del propio elemento) para translate.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Galería: las funciones de transform&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        figure {
+            margin: 0;
+            text-align: center;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            transition: transform 0.4s ease;
+        }
+
+        figcaption {
+            margin-top: 10px;
+            font-family: "Courier New", monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .rotar:hover img {
+            transform: rotate(8deg);
+        }
+
+        .escalar:hover img {
+            transform: scale(1.15);
+        }
+
+        .mover:hover img {
+            transform: translate(10px, -14px);
+        }
+
+        .sesgar:hover img {
+            transform: skewX(-10deg);
+        }
+
+        .combinar:hover img {
+            transform: translateY(-10px) rotate(-6deg) scale(1.1);
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="galeria"&gt;
+        &lt;figure class="rotar"&gt;&lt;img src="https://picsum.photos/id/1043/300/300" alt="Paisaje 1"&gt;&lt;figcaption&gt;rotate(8deg)&lt;/figcaption&gt;&lt;/figure&gt;
+        &lt;figure class="escalar"&gt;&lt;img src="https://picsum.photos/id/1039/300/300" alt="Paisaje 2"&gt;&lt;figcaption&gt;scale(1.15)&lt;/figcaption&gt;&lt;/figure&gt;
+        &lt;figure class="mover"&gt;&lt;img src="https://picsum.photos/id/1036/300/300" alt="Paisaje 3"&gt;&lt;figcaption&gt;translate(10px, -14px)&lt;/figcaption&gt;&lt;/figure&gt;
+        &lt;figure class="sesgar"&gt;&lt;img src="https://picsum.photos/id/1018/300/300" alt="Paisaje 4"&gt;&lt;figcaption&gt;skewX(-10deg)&lt;/figcaption&gt;&lt;/figure&gt;
+        &lt;figure class="combinar"&gt;&lt;img src="assets/imgs/pic_trulli.jpg" alt="Casas trulli"&gt;&lt;figcaption&gt;combinadas&lt;/figcaption&gt;&lt;/figure&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-escalonada" class="ejemplo">
@@ -1187,6 +2942,131 @@ fill-mode: both → durante su delay, cada &lt;li&gt; ya está
 invisible (opacity: 0) y no aparece antes de tiempo.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Entrada escalonada de una lista&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        @keyframes ej-entrar {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+        }
+
+        input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .disparador {
+            display: inline-block;
+            margin-bottom: 14px;
+            padding: 10px 18px;
+            border-radius: 10px;
+            background: #db2777;
+            color: #ffffff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        input:focus-visible + .disparador {
+            outline: 2px solid #9d174d;
+            outline-offset: 3px;
+        }
+
+        .ocultar,
+        body:has(input:checked) .mostrar {
+            display: none;
+        }
+
+        body:has(input:checked) .ocultar {
+            display: inline;
+        }
+
+        .resultados {
+            display: none;
+            max-width: 480px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        body:has(input:checked) .resultados {
+            display: grid;
+            gap: 10px;
+        }
+
+        .resultados li {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            padding: 10px 14px;
+            border: 1px solid #fbcfe8;
+            border-radius: 10px;
+            background: #ffffff;
+            animation: ej-entrar 0.5s ease-out both;
+        }
+
+        .resultados li:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .resultados li:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .resultados li:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .resultados li:nth-child(5) {
+            animation-delay: 0.4s;
+        }
+
+        .resultados img {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .resultados span {
+            margin-left: auto;
+            color: #db2777;
+            font-weight: 800;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;input type="checkbox" id="ver-resultados"&gt;
+    &lt;label for="ver-resultados" class="disparador"&gt;&lt;span class="mostrar"&gt;🔍 Buscar "auriculares"&lt;/span&gt;&lt;span class="ocultar"&gt;✕ Ocultar resultados&lt;/span&gt;&lt;/label&gt;
+    &lt;ul class="resultados"&gt;
+        &lt;li&gt;&lt;img src="https://picsum.photos/id/1080/88/88" alt=""&gt;Auriculares Eco Pro&lt;span&gt;$ 89&lt;/span&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;img src="https://picsum.photos/id/1060/88/88" alt=""&gt;Auriculares Pulso Mini&lt;span&gt;$ 45&lt;/span&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;img src="https://picsum.photos/id/1062/88/88" alt=""&gt;Diadema Studio Nube&lt;span&gt;$ 120&lt;/span&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;img src="https://picsum.photos/id/1069/88/88" alt=""&gt;Auriculares Deporte Ola&lt;span&gt;$ 59&lt;/span&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;img src="https://picsum.photos/id/1074/88/88" alt=""&gt;Estuche de carga Vía&lt;span&gt;$ 19&lt;/span&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-marquee" class="ejemplo">
@@ -1261,6 +3141,90 @@ mask-image           difumina los bordes izquierdo y derecho
 play-state: paused   congela la animación donde va, sin reiniciar</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Carrusel infinito de logos&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        @keyframes ej-desplazar {
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        .carrusel {
+            overflow: hidden;
+            padding: 18px 0;
+            border-radius: 12px;
+            background: #ffffff;
+            mask-image: linear-gradient(90deg, transparent, #000000 12%, #000000 88%, transparent);
+        }
+
+        .cinta {
+            display: flex;
+            width: max-content;
+            animation: ej-desplazar 18s linear infinite;
+        }
+
+        .carrusel:hover .cinta {
+            animation-play-state: paused;
+        }
+
+        .logo {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-right: 48px;
+            color: #5b6275;
+            font-size: 1.2rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .logo img {
+            width: 36px;
+            height: 36px;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="carrusel"&gt;
+        &lt;div class="cinta"&gt;
+            &lt;span class="logo"&gt;&lt;img src="assets/imgs/logos/html5.svg" alt=""&gt;HTML5&lt;/span&gt;
+            &lt;span class="logo"&gt;&lt;img src="assets/imgs/logos/css3.svg" alt=""&gt;CSS3&lt;/span&gt;
+            &lt;span class="logo"&gt;&lt;img src="assets/imgs/logos/javascript.svg" alt=""&gt;JavaScript&lt;/span&gt;
+            &lt;span class="logo"&gt;◆ Nubia Cloud&lt;/span&gt;
+            &lt;span class="logo"&gt;▲ Kodex&lt;/span&gt;
+            &lt;span class="logo"&gt;● Pixelia&lt;/span&gt;
+            &lt;span class="logo"&gt;✦ Rumbo Pagos&lt;/span&gt;
+            &lt;span class="logo" aria-hidden="true"&gt;&lt;img src="assets/imgs/logos/html5.svg" alt=""&gt;HTML5&lt;/span&gt;
+            &lt;span class="logo" aria-hidden="true"&gt;&lt;img src="assets/imgs/logos/css3.svg" alt=""&gt;CSS3&lt;/span&gt;
+            &lt;span class="logo" aria-hidden="true"&gt;&lt;img src="assets/imgs/logos/javascript.svg" alt=""&gt;JavaScript&lt;/span&gt;
+            &lt;span class="logo" aria-hidden="true"&gt;◆ Nubia Cloud&lt;/span&gt;
+            &lt;span class="logo" aria-hidden="true"&gt;▲ Kodex&lt;/span&gt;
+            &lt;span class="logo" aria-hidden="true"&gt;● Pixelia&lt;/span&gt;
+            &lt;span class="logo" aria-hidden="true"&gt;✦ Rumbo Pagos&lt;/span&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-movimiento" class="ejemplo">
@@ -1314,6 +3278,102 @@ Activarlo para probar:
     DevTools Ctrl + Shift + P → "Emulate CSS prefers-reduced-motion"</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Movimiento reducido: animar con respeto&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        @keyframes ej-ir-volver {
+            to {
+                transform: translateX(240px);
+            }
+        }
+
+        .escena {
+            display: grid;
+            gap: 14px;
+            padding: 16px;
+            border-radius: 12px;
+            background: #fdf2f8;
+        }
+
+        .estado {
+            margin: 0;
+            color: #9d174d;
+            font-weight: 700;
+        }
+
+        .estado::after {
+            content: "▶ Movimiento normal: las animaciones están activas";
+        }
+
+        .carril {
+            overflow: hidden;
+            padding: 6px;
+            border-radius: 999px;
+            background: #ffffff;
+        }
+
+        .pelota {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #db2777;
+            animation: ej-ir-volver 1.2s ease-in-out infinite alternate;
+        }
+
+        .simulador {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        body:has(.simular:checked) .pelota {
+            animation: none;
+        }
+
+        body:has(.simular:checked) .estado::after {
+            content: "⏸ Movimiento reducido: la animación está desactivada";
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .pelota {
+                animation: none;
+            }
+
+            .estado::after {
+                content: "⏸ Tu sistema pide movimiento reducido: animaciones desactivadas";
+            }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="escena"&gt;
+        &lt;p class="estado"&gt;&lt;/p&gt;
+        &lt;div class="carril"&gt;&lt;div class="pelota"&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;label class="simulador"&gt;&lt;input type="checkbox" class="simular"&gt; Simular "reducir movimiento"&lt;/label&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
     </main>
 

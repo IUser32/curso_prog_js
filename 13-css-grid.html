@@ -179,6 +179,310 @@ grid-template-columns: 250px 1fr;
      estira a las de su fila</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Laboratorio de Grid&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .controles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        fieldset {
+            margin: 0;
+            padding: 8px 12px 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+
+        legend {
+            padding: 0 4px;
+            color: #0d9488;
+            font-family: "Courier New", monospace;
+            font-weight: 700;
+        }
+
+        label {
+            display: block;
+            font-family: "Courier New", monospace;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .contenedor {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            padding: 12px;
+            border: 2px dashed #0d9488;
+            border-radius: 8px;
+            background: #f0fdfa;
+        }
+
+        .item {
+            padding: 14px 10px;
+            border-radius: 8px;
+            background: #0d9488;
+            color: #ffffff;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .item:nth-child(3) {
+            padding: 34px 10px;
+        }
+
+        .item-1 {
+            background: #f59e0b;
+            color: #1f2937;
+        }
+
+        .css-actual {
+            margin-top: 16px;
+            padding: 16px;
+            border-radius: 8px;
+            background: #1e1e2e;
+            color: #e4e4ef;
+            font-family: "Courier New", monospace;
+            font-size: 0.9rem;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        .css-actual span {
+            color: #fbbf24;
+        }
+
+        .v-cols::after {
+            content: "repeat(3, 1fr)";
+        }
+
+        .v-gap::after {
+            content: "0";
+        }
+
+        .v-ji::after {
+            content: "stretch";
+        }
+
+        .v-ai::after {
+            content: "stretch";
+        }
+
+        .v-span::after {
+            content: "span 1";
+        }
+
+        .v-rspan::after {
+            content: "span 1";
+        }
+
+        body:has(#gc-sidebar:checked) .contenedor {
+            grid-template-columns: 200px 1fr;
+        }
+
+        body:has(#gc-4:checked) .contenedor {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        body:has(#gc-121:checked) .contenedor {
+            grid-template-columns: 1fr 2fr 1fr;
+        }
+
+        body:has(#gc-auto:checked) .contenedor {
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        }
+
+        body:has(#gc-sidebar:checked) .v-cols::after {
+            content: "200px 1fr";
+        }
+
+        body:has(#gc-4:checked) .v-cols::after {
+            content: "repeat(4, 1fr)";
+        }
+
+        body:has(#gc-121:checked) .v-cols::after {
+            content: "1fr 2fr 1fr";
+        }
+
+        body:has(#gc-auto:checked) .v-cols::after {
+            content: "repeat(auto-fit, minmax(120px, 1fr))";
+        }
+
+        body:has(#gg-8:checked) .contenedor {
+            gap: 8px;
+        }
+
+        body:has(#gg-24:checked) .contenedor {
+            gap: 24px;
+        }
+
+        body:has(#gg-8:checked) .v-gap::after {
+            content: "8px";
+        }
+
+        body:has(#gg-24:checked) .v-gap::after {
+            content: "24px";
+        }
+
+        body:has(#gji-start:checked) .contenedor {
+            justify-items: start;
+        }
+
+        body:has(#gji-center:checked) .contenedor {
+            justify-items: center;
+        }
+
+        body:has(#gji-end:checked) .contenedor {
+            justify-items: end;
+        }
+
+        body:has(#gji-start:checked) .v-ji::after {
+            content: "start";
+        }
+
+        body:has(#gji-center:checked) .v-ji::after {
+            content: "center";
+        }
+
+        body:has(#gji-end:checked) .v-ji::after {
+            content: "end";
+        }
+
+        body:has(#gai-start:checked) .contenedor {
+            align-items: start;
+        }
+
+        body:has(#gai-center:checked) .contenedor {
+            align-items: center;
+        }
+
+        body:has(#gai-end:checked) .contenedor {
+            align-items: end;
+        }
+
+        body:has(#gai-start:checked) .v-ai::after {
+            content: "start";
+        }
+
+        body:has(#gai-center:checked) .v-ai::after {
+            content: "center";
+        }
+
+        body:has(#gai-end:checked) .v-ai::after {
+            content: "end";
+        }
+
+        body:has(#gs-2:checked) .item-1 {
+            grid-column: span 2;
+        }
+
+        body:has(#gs-3:checked) .item-1 {
+            grid-column: span 3;
+        }
+
+        body:has(#gs-2:checked) .v-span::after {
+            content: "span 2";
+        }
+
+        body:has(#gs-3:checked) .v-span::after {
+            content: "span 3";
+        }
+
+        body:has(#gr-2:checked) .item-1 {
+            grid-row: span 2;
+        }
+
+        body:has(#gr-2:checked) .v-rspan::after {
+            content: "span 2";
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+                    &lt;div class="controles"&gt;
+                        &lt;fieldset&gt;
+                            &lt;legend&gt;columnas&lt;/legend&gt;
+                            &lt;label&gt;&lt;input type="radio" name="gc" id="gc-3" checked&gt; repeat(3, 1fr)&lt;/label&gt;
+                            &lt;label&gt;&lt;input type="radio" name="gc" id="gc-sidebar"&gt; 200px 1fr&lt;/label&gt;
+                            &lt;label&gt;&lt;input type="radio" name="gc" id="gc-4"&gt; repeat(4, 1fr)&lt;/label&gt;
+                            &lt;label&gt;&lt;input type="radio" name="gc" id="gc-121"&gt; 1fr 2fr 1fr&lt;/label&gt;
+                            &lt;label&gt;&lt;input type="radio" name="gc" id="gc-auto"&gt; auto-fit&lt;/label&gt;
+                        &lt;/fieldset&gt;
+                        &lt;fieldset&gt;
+                            &lt;legend&gt;gap&lt;/legend&gt;
+                            &lt;label&gt;&lt;input type="radio" name="gg" id="gg-0" checked&gt; 0&lt;/label&gt;
+                            &lt;label&gt;&lt;input type="radio" name="gg" id="gg-8"&gt; 8px&lt;/label&gt;
+                            &lt;label&gt;&lt;input type="radio" name="gg" id="gg-24"&gt; 24px&lt;/label&gt;
+                        &lt;/fieldset&gt;
+                        &lt;fieldset&gt;
+                            &lt;legend&gt;justify-items&lt;/legend&gt;
+                            &lt;label&gt;&lt;input type="radio" name="gji" id="gji-stretch" checked&gt; stretch&lt;/label&gt;
+                            &lt;label&gt;&lt;input type="radio" name="gji" id="gji-start"&gt; start&lt;/label&gt;
+                            &lt;label&gt;&lt;input type="radio" name="gji" id="gji-center"&gt; center&lt;/label&gt;
+                            &lt;label&gt;&lt;input type="radio" name="gji" id="gji-end"&gt; end&lt;/label&gt;
+                        &lt;/fieldset&gt;
+                        &lt;fieldset&gt;
+                            &lt;legend&gt;align-items&lt;/legend&gt;
+                            &lt;label&gt;&lt;input type="radio" name="gai" id="gai-stretch" checked&gt; stretch&lt;/label&gt;
+                            &lt;label&gt;&lt;input type="radio" name="gai" id="gai-start"&gt; start&lt;/label&gt;
+                            &lt;label&gt;&lt;input type="radio" name="gai" id="gai-center"&gt; center&lt;/label&gt;
+                            &lt;label&gt;&lt;input type="radio" name="gai" id="gai-end"&gt; end&lt;/label&gt;
+                        &lt;/fieldset&gt;
+                        &lt;fieldset&gt;
+                            &lt;legend&gt;caja 1: columnas&lt;/legend&gt;
+                            &lt;label&gt;&lt;input type="radio" name="gs" id="gs-1" checked&gt; span 1&lt;/label&gt;
+                            &lt;label&gt;&lt;input type="radio" name="gs" id="gs-2"&gt; span 2&lt;/label&gt;
+                            &lt;label&gt;&lt;input type="radio" name="gs" id="gs-3"&gt; span 3&lt;/label&gt;
+                        &lt;/fieldset&gt;
+                        &lt;fieldset&gt;
+                            &lt;legend&gt;caja 1: filas&lt;/legend&gt;
+                            &lt;label&gt;&lt;input type="radio" name="gr" id="gr-1" checked&gt; span 1&lt;/label&gt;
+                            &lt;label&gt;&lt;input type="radio" name="gr" id="gr-2"&gt; span 2&lt;/label&gt;
+                        &lt;/fieldset&gt;
+                    &lt;/div&gt;
+                    &lt;div class="contenedor"&gt;
+                        &lt;div class="item item-1"&gt;1&lt;/div&gt;
+                        &lt;div class="item"&gt;2&lt;/div&gt;
+                        &lt;div class="item"&gt;3&lt;/div&gt;
+                        &lt;div class="item"&gt;4&lt;/div&gt;
+                        &lt;div class="item"&gt;5&lt;/div&gt;
+                        &lt;div class="item"&gt;6&lt;/div&gt;
+                        &lt;div class="item"&gt;7&lt;/div&gt;
+                        &lt;div class="item"&gt;8&lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class="css-actual"&gt;.contenedor {
+        display: grid;
+        grid-template-columns: &lt;span class="v-cols"&gt;&lt;/span&gt;;
+        gap: &lt;span class="v-gap"&gt;&lt;/span&gt;;
+        justify-items: &lt;span class="v-ji"&gt;&lt;/span&gt;;
+        align-items: &lt;span class="v-ai"&gt;&lt;/span&gt;;
+    }
+
+    .item-1 {
+        grid-column: &lt;span class="v-span"&gt;&lt;/span&gt;;
+        grid-row: &lt;span class="v-rspan"&gt;&lt;/span&gt;;
+    }&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-unidades" class="ejemplo">
@@ -221,6 +525,82 @@ auto       mide lo que mide su contenido
 minmax()   nunca menos de A ni más de B</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Medidas de columnas: fr, px, auto, % y minmax()&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .fila {
+            display: grid;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .fila div {
+            padding: 12px 6px;
+            border-radius: 6px;
+            background: #0d9488;
+            color: #ffffff;
+            font-family: "Courier New", monospace;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        .u1 {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+
+        .u2 {
+            grid-template-columns: 1fr 2fr 1fr;
+        }
+
+        .u3 {
+            grid-template-columns: 150px 1fr 150px;
+        }
+
+        .u4 {
+            grid-template-columns: auto 1fr auto;
+        }
+
+        .u5 {
+            grid-template-columns: 25% 50% 25%;
+        }
+
+        .u6 {
+            grid-template-columns: minmax(100px, 200px) 1fr minmax(100px, 200px);
+        }
+
+        .u5 {
+            outline: 2px dashed #dc2626;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="fila u1"&gt;&lt;div&gt;1fr&lt;/div&gt;&lt;div&gt;1fr&lt;/div&gt;&lt;div&gt;1fr&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="fila u2"&gt;&lt;div&gt;1fr&lt;/div&gt;&lt;div&gt;2fr&lt;/div&gt;&lt;div&gt;1fr&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="fila u3"&gt;&lt;div&gt;150px&lt;/div&gt;&lt;div&gt;1fr&lt;/div&gt;&lt;div&gt;150px&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="fila u4"&gt;&lt;div&gt;auto&lt;/div&gt;&lt;div&gt;1fr&lt;/div&gt;&lt;div&gt;auto (texto más largo)&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="fila u5"&gt;&lt;div&gt;25%&lt;/div&gt;&lt;div&gt;50%&lt;/div&gt;&lt;div&gt;25%&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="fila u6"&gt;&lt;div&gt;minmax(100px, 200px)&lt;/div&gt;&lt;div&gt;1fr&lt;/div&gt;&lt;div&gt;minmax(100px, 200px)&lt;/div&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-galeria" class="ejemplo">
@@ -267,6 +647,57 @@ Pantalla de  700px → 4 columnas
 Pantalla de  360px → 2 columnas</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Galería que se adapta sola, sin media queries&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 10px;
+        }
+
+        .galeria img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="galeria"&gt;
+        &lt;img src="https://picsum.photos/id/1011/400/400" alt="Persona en un kayak"&gt;
+        &lt;img src="https://picsum.photos/id/1012/400/400" alt="Perro en la playa"&gt;
+        &lt;img src="https://picsum.photos/id/1013/400/400" alt="Persona en la calle"&gt;
+        &lt;img src="https://picsum.photos/id/1014/400/400" alt="Costa rocosa"&gt;
+        &lt;img src="https://picsum.photos/id/1018/400/400" alt="Montañas"&gt;
+        &lt;img src="https://picsum.photos/id/1019/400/400" alt="Mar en calma"&gt;
+        &lt;img src="https://picsum.photos/id/1020/400/400" alt="Oso en el bosque"&gt;
+        &lt;img src="https://picsum.photos/id/1021/400/400" alt="Niebla sobre el campo"&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-fit-fill" class="ejemplo">
@@ -301,6 +732,62 @@ auto-fill   las columnas vacías se conservan
             → catálogos que se irán llenando</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;auto-fit frente a auto-fill&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .demo {
+            display: grid;
+            gap: 8px;
+            margin-bottom: 12px;
+            padding: 8px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+        }
+
+        .demo div {
+            padding: 16px 0;
+            border-radius: 6px;
+            background: #0d9488;
+            color: #ffffff;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .fit {
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        }
+
+        .fill {
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;p&gt;&lt;code&gt;auto-fit&lt;/code&gt;&lt;/p&gt;
+    &lt;div class="demo fit"&gt;&lt;div&gt;1&lt;/div&gt;&lt;div&gt;2&lt;/div&gt;&lt;div&gt;3&lt;/div&gt;&lt;/div&gt;
+    &lt;p&gt;&lt;code&gt;auto-fill&lt;/code&gt;&lt;/p&gt;
+    &lt;div class="demo fill"&gt;&lt;div&gt;1&lt;/div&gt;&lt;div&gt;2&lt;/div&gt;&lt;div&gt;3&lt;/div&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-blog" class="ejemplo">
@@ -362,6 +849,93 @@ Un punto deja una celda vacía:
 Las áreas deben ser rectángulos.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;grid-template-areas: dibujar el diseño con palabras&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .blog {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            grid-template-rows: auto 1fr auto;
+            grid-template-areas:
+                "cabecera cabecera"
+                "lateral  contenido"
+                "pie      pie";
+            gap: 10px;
+            min-height: 300px;
+            margin-bottom: 16px;
+        }
+
+        .blog &gt; div {
+            padding: 16px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .b-cabecera {
+            grid-area: cabecera;
+            background: #0f172a;
+            color: #ffffff;
+        }
+
+        .b-lateral {
+            grid-area: lateral;
+            background: #ccfbf1;
+        }
+
+        .b-contenido {
+            grid-area: contenido;
+            background: #f1f5f9;
+        }
+
+        .b-pie {
+            grid-area: pie;
+            background: #334155;
+            color: #ffffff;
+        }
+
+        .blog.invertido {
+            grid-template-columns: 3fr 1fr;
+            grid-template-areas:
+                "cabecera  cabecera"
+                "contenido lateral"
+                "pie       pie";
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="blog"&gt;
+        &lt;div class="b-cabecera"&gt;cabecera&lt;/div&gt;
+        &lt;div class="b-lateral"&gt;lateral&lt;/div&gt;
+        &lt;div class="b-contenido"&gt;contenido&lt;/div&gt;
+        &lt;div class="b-pie"&gt;pie&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="blog invertido"&gt;
+        &lt;div class="b-cabecera"&gt;cabecera&lt;/div&gt;
+        &lt;div class="b-lateral"&gt;lateral&lt;/div&gt;
+        &lt;div class="b-contenido"&gt;contenido&lt;/div&gt;
+        &lt;div class="b-pie"&gt;pie&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-dashboard" class="ejemplo">
@@ -437,6 +1011,135 @@ Mapa del panel:
 └─────────┴─────────┘</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Panel de control con widgets de distintos tamaños&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .panel {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 110px;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 12px;
+            background: #f1f5f9;
+        }
+
+        .widget {
+            min-width: 0;
+            padding: 14px;
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        .widget small {
+            display: block;
+            color: #64748b;
+        }
+
+        .widget strong {
+            font-size: 1.5rem;
+        }
+
+        .w-grafico {
+            grid-column: span 3;
+            grid-row: span 2;
+        }
+
+        .w-lista {
+            grid-row: span 2;
+        }
+
+        .w-lista ol {
+            margin: 8px 0 0;
+            padding-left: 20px;
+            font-size: 0.9rem;
+        }
+
+        .w-ancho {
+            grid-column: span 2;
+        }
+
+        .barras {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            align-items: end;
+            gap: 8px;
+            height: 150px;
+            margin-top: 12px;
+        }
+
+        .barras span {
+            border-radius: 4px 4px 0 0;
+            background: #0d9488;
+        }
+
+        .barras span:nth-child(1) {
+            height: 40%;
+        }
+
+        .barras span:nth-child(2) {
+            height: 65%;
+        }
+
+        .barras span:nth-child(3) {
+            height: 50%;
+        }
+
+        .barras span:nth-child(4) {
+            height: 80%;
+        }
+
+        .barras span:nth-child(5) {
+            height: 70%;
+        }
+
+        .barras span:nth-child(6) {
+            height: 95%;
+        }
+
+        .barras span:nth-child(7) {
+            height: 60%;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="panel"&gt;
+        &lt;div class="widget"&gt;&lt;small&gt;Visitas&lt;/small&gt;&lt;strong&gt;12.4 k&lt;/strong&gt;&lt;/div&gt;
+        &lt;div class="widget"&gt;&lt;small&gt;Ventas&lt;/small&gt;&lt;strong&gt;$8,420&lt;/strong&gt;&lt;/div&gt;
+        &lt;div class="widget"&gt;&lt;small&gt;Pedidos&lt;/small&gt;&lt;strong&gt;318&lt;/strong&gt;&lt;/div&gt;
+        &lt;div class="widget"&gt;&lt;small&gt;Clientes&lt;/small&gt;&lt;strong&gt;1,284&lt;/strong&gt;&lt;/div&gt;
+        &lt;div class="widget w-grafico"&gt;
+            &lt;small&gt;Ventas de la semana&lt;/small&gt;
+            &lt;div class="barras"&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="widget w-lista"&gt;
+            &lt;small&gt;Más vendidos&lt;/small&gt;
+            &lt;ol&gt;&lt;li&gt;Audífonos&lt;/li&gt;&lt;li&gt;Teclado&lt;/li&gt;&lt;li&gt;Mouse&lt;/li&gt;&lt;li&gt;Monitor&lt;/li&gt;&lt;/ol&gt;
+        &lt;/div&gt;
+        &lt;div class="widget w-ancho"&gt;&lt;small&gt;Meta mensual&lt;/small&gt;&lt;strong&gt;78 %&lt;/strong&gt;&lt;/div&gt;
+        &lt;div class="widget w-ancho"&gt;&lt;small&gt;Satisfacción&lt;/small&gt;&lt;strong&gt;4.7 ★&lt;/strong&gt;&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-bento" class="ejemplo">
@@ -488,6 +1191,102 @@ Cuidado: el orden visual puede dejar de
 coincidir con el orden del HTML.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Mosaico de fotos con grid-auto-flow: dense&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .bento {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 120px;
+            grid-auto-flow: dense;
+            gap: 10px;
+        }
+
+        .bento div {
+            display: grid;
+            align-items: end;
+            padding: 12px;
+            border-radius: 14px;
+            background-position: center;
+            background-size: cover;
+            color: #ffffff;
+            font-weight: 700;
+            text-shadow: 0 1px 6px rgb(0 0 0 / 0.8);
+        }
+
+        .grande {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .ancha {
+            grid-column: span 2;
+        }
+
+        .alta {
+            grid-row: span 2;
+        }
+
+        .f1 {
+            background-image: url("https://picsum.photos/id/1043/600/600");
+        }
+
+        .f2 {
+            background-image: url("https://picsum.photos/id/1044/400/300");
+        }
+
+        .f3 {
+            background-image: url("https://picsum.photos/id/1047/300/600");
+        }
+
+        .f4 {
+            background-image: url("https://picsum.photos/id/1050/600/300");
+        }
+
+        .f5 {
+            background-image: url("https://picsum.photos/id/1056/400/300");
+        }
+
+        .f6 {
+            background-image: url("https://picsum.photos/id/1067/400/300");
+        }
+
+        .f7 {
+            background-image: url("https://picsum.photos/id/1069/600/300");
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="bento"&gt;
+        &lt;div class="grande f1"&gt;Bosque&lt;/div&gt;
+        &lt;div class="ancha f4"&gt;Lago&lt;/div&gt;
+        &lt;div class="f2"&gt;Playa&lt;/div&gt;
+        &lt;div class="alta f3"&gt;Cascada&lt;/div&gt;
+        &lt;div class="f5"&gt;Ciudad&lt;/div&gt;
+        &lt;div class="ancha f7"&gt;Montañas&lt;/div&gt;
+        &lt;div class="f6"&gt;Desierto&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-calendario" class="ejemplo">
@@ -545,6 +1344,84 @@ place-items: center es la forma corta
 de align-items + justify-items.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Calendario mensual&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .calendario {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            max-width: 480px;
+        }
+
+        .mes {
+            grid-column: 1 / -1;
+            margin: 0 0 8px;
+            text-align: center;
+        }
+
+        .dia-semana {
+            padding: 6px 0;
+            color: #64748b;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .dia {
+            display: grid;
+            place-items: center;
+            aspect-ratio: 1;
+            border-radius: 8px;
+            background: #f1f5f9;
+        }
+
+        .primero {
+            grid-column-start: 7;
+        }
+
+        .hoy {
+            background: #0d9488;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .evento {
+            box-shadow: inset 0 -4px 0 #f59e0b;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="calendario"&gt;
+        &lt;h3 class="mes"&gt;Noviembre 2026&lt;/h3&gt;
+        &lt;div class="dia-semana"&gt;Lun&lt;/div&gt;&lt;div class="dia-semana"&gt;Mar&lt;/div&gt;&lt;div class="dia-semana"&gt;Mié&lt;/div&gt;&lt;div class="dia-semana"&gt;Jue&lt;/div&gt;&lt;div class="dia-semana"&gt;Vie&lt;/div&gt;&lt;div class="dia-semana"&gt;Sáb&lt;/div&gt;&lt;div class="dia-semana"&gt;Dom&lt;/div&gt;
+        &lt;div class="dia primero"&gt;1&lt;/div&gt;&lt;div class="dia"&gt;2&lt;/div&gt;&lt;div class="dia"&gt;3&lt;/div&gt;&lt;div class="dia"&gt;4&lt;/div&gt;&lt;div class="dia evento"&gt;5&lt;/div&gt;&lt;div class="dia"&gt;6&lt;/div&gt;&lt;div class="dia"&gt;7&lt;/div&gt;
+        &lt;div class="dia"&gt;8&lt;/div&gt;&lt;div class="dia"&gt;9&lt;/div&gt;&lt;div class="dia"&gt;10&lt;/div&gt;&lt;div class="dia"&gt;11&lt;/div&gt;&lt;div class="dia evento"&gt;12&lt;/div&gt;&lt;div class="dia"&gt;13&lt;/div&gt;&lt;div class="dia"&gt;14&lt;/div&gt;
+        &lt;div class="dia"&gt;15&lt;/div&gt;&lt;div class="dia"&gt;16&lt;/div&gt;&lt;div class="dia"&gt;17&lt;/div&gt;&lt;div class="dia"&gt;18&lt;/div&gt;&lt;div class="dia hoy"&gt;19&lt;/div&gt;&lt;div class="dia"&gt;20&lt;/div&gt;&lt;div class="dia"&gt;21&lt;/div&gt;
+        &lt;div class="dia"&gt;22&lt;/div&gt;&lt;div class="dia"&gt;23&lt;/div&gt;&lt;div class="dia"&gt;24&lt;/div&gt;&lt;div class="dia"&gt;25&lt;/div&gt;&lt;div class="dia evento"&gt;26&lt;/div&gt;&lt;div class="dia"&gt;27&lt;/div&gt;&lt;div class="dia"&gt;28&lt;/div&gt;
+        &lt;div class="dia"&gt;29&lt;/div&gt;&lt;div class="dia"&gt;30&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-calculadora" class="ejemplo">
@@ -614,6 +1491,100 @@ No se indica la posición de ninguna
 tecla: grid salta las celdas ocupadas.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Teclado de calculadora&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .calc {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            max-width: 280px;
+            padding: 16px;
+            border-radius: 20px;
+            background: #0f172a;
+        }
+
+        .pantalla {
+            grid-column: 1 / -1;
+            padding: 16px;
+            border-radius: 10px;
+            background: #1e293b;
+            color: #ffffff;
+            font-family: "Courier New", monospace;
+            font-size: 2rem;
+            text-align: right;
+        }
+
+        .calc button {
+            padding: 16px 0;
+            border: none;
+            border-radius: 10px;
+            background: #334155;
+            color: #ffffff;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .calc .op {
+            background: #f59e0b;
+            color: #1f2937;
+        }
+
+        .calc .alto {
+            grid-row: span 2;
+        }
+
+        .calc .igual {
+            background: #0d9488;
+        }
+
+        .calc .cero {
+            grid-column: span 2;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="calc"&gt;
+        &lt;div class="pantalla"&gt;1,250.5&lt;/div&gt;
+        &lt;button type="button"&gt;C&lt;/button&gt;
+        &lt;button type="button" class="op"&gt;÷&lt;/button&gt;
+        &lt;button type="button" class="op"&gt;×&lt;/button&gt;
+        &lt;button type="button" class="op"&gt;−&lt;/button&gt;
+        &lt;button type="button"&gt;7&lt;/button&gt;
+        &lt;button type="button"&gt;8&lt;/button&gt;
+        &lt;button type="button"&gt;9&lt;/button&gt;
+        &lt;button type="button" class="op alto"&gt;+&lt;/button&gt;
+        &lt;button type="button"&gt;4&lt;/button&gt;
+        &lt;button type="button"&gt;5&lt;/button&gt;
+        &lt;button type="button"&gt;6&lt;/button&gt;
+        &lt;button type="button"&gt;1&lt;/button&gt;
+        &lt;button type="button"&gt;2&lt;/button&gt;
+        &lt;button type="button"&gt;3&lt;/button&gt;
+        &lt;button type="button" class="igual alto"&gt;=&lt;/button&gt;
+        &lt;button type="button" class="cero"&gt;0&lt;/button&gt;
+        &lt;button type="button"&gt;.&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-formulario" class="ejemplo">
@@ -680,6 +1651,103 @@ mide lo que mide la etiqueta más larga
 demás se alinean con ella.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Formularios en dos columnas&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px 16px;
+            max-width: 560px;
+            margin-bottom: 32px;
+        }
+
+        .campo {
+            display: grid;
+            gap: 4px;
+        }
+
+        .campo label {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        input,
+        select,
+        textarea {
+            min-width: 0;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font: inherit;
+        }
+
+        .completo {
+            grid-column: 1 / -1;
+        }
+
+        .form button {
+            grid-column: 2;
+            justify-self: end;
+            padding: 10px 22px;
+            border: none;
+            border-radius: 8px;
+            background: #0d9488;
+            color: #ffffff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .form-h {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            align-items: center;
+            gap: 10px 16px;
+            max-width: 480px;
+        }
+
+        .form-h label {
+            font-weight: 600;
+            text-align: right;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;form class="form" action="#" onsubmit="return false"&gt;
+        &lt;div class="campo"&gt;&lt;label for="g-nombre"&gt;Nombre&lt;/label&gt;&lt;input id="g-nombre" type="text"&gt;&lt;/div&gt;
+        &lt;div class="campo"&gt;&lt;label for="g-apellido"&gt;Apellido&lt;/label&gt;&lt;input id="g-apellido" type="text"&gt;&lt;/div&gt;
+        &lt;div class="campo completo"&gt;&lt;label for="g-correo"&gt;Correo electrónico&lt;/label&gt;&lt;input id="g-correo" type="email"&gt;&lt;/div&gt;
+        &lt;div class="campo"&gt;&lt;label for="g-pais"&gt;País&lt;/label&gt;&lt;select id="g-pais"&gt;&lt;option&gt;Panamá&lt;/option&gt;&lt;option&gt;México&lt;/option&gt;&lt;option&gt;Colombia&lt;/option&gt;&lt;option&gt;España&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+        &lt;div class="campo"&gt;&lt;label for="g-ciudad"&gt;Ciudad&lt;/label&gt;&lt;input id="g-ciudad" type="text"&gt;&lt;/div&gt;
+        &lt;div class="campo completo"&gt;&lt;label for="g-mensaje"&gt;Mensaje&lt;/label&gt;&lt;textarea id="g-mensaje" rows="3"&gt;&lt;/textarea&gt;&lt;/div&gt;
+        &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+    &lt;/form&gt;
+    &lt;form class="form-h" action="#" onsubmit="return false"&gt;
+        &lt;label for="h-usuario"&gt;Usuario&lt;/label&gt;&lt;input id="h-usuario" type="text"&gt;
+        &lt;label for="h-clave"&gt;Contraseña&lt;/label&gt;&lt;input id="h-clave" type="password"&gt;
+        &lt;label for="h-confirmar"&gt;Confirmar contraseña&lt;/label&gt;&lt;input id="h-confirmar" type="password"&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-tableros" class="ejemplo">
@@ -744,6 +1812,110 @@ y el patrón se repite cada 2 filas
 (16 casillas). Por eso 16n.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Tableros de juego: tres en raya y ajedrez&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .tableros {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            align-items: start;
+            gap: 32px;
+        }
+
+        .tres {
+            display: grid;
+            grid-template-columns: repeat(3, 80px);
+            grid-template-rows: repeat(3, 80px);
+            gap: 6px;
+            width: max-content;
+            padding: 6px;
+            border-radius: 12px;
+            background: #0f172a;
+        }
+
+        .tres div {
+            display: grid;
+            place-items: center;
+            border-radius: 6px;
+            background: #ffffff;
+            font-size: 2.4rem;
+            font-weight: 800;
+        }
+
+        .x {
+            color: #dc2626;
+        }
+
+        .o {
+            color: #2563eb;
+        }
+
+        .ajedrez {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            width: min(320px, 100%);
+            aspect-ratio: 1;
+            border: 6px solid #78350f;
+        }
+
+        .ajedrez div {
+            display: grid;
+            place-items: center;
+            background: #fef3c7;
+            font-size: 1.5rem;
+        }
+
+        .ajedrez div:nth-child(16n + 2),
+        .ajedrez div:nth-child(16n + 4),
+        .ajedrez div:nth-child(16n + 6),
+        .ajedrez div:nth-child(16n + 8),
+        .ajedrez div:nth-child(16n + 9),
+        .ajedrez div:nth-child(16n + 11),
+        .ajedrez div:nth-child(16n + 13),
+        .ajedrez div:nth-child(16n + 15) {
+            background: #b45309;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="tableros"&gt;
+        &lt;div class="tres"&gt;
+            &lt;div class="x"&gt;✕&lt;/div&gt;&lt;div class="o"&gt;◯&lt;/div&gt;&lt;div class="x"&gt;✕&lt;/div&gt;
+            &lt;div&gt;&lt;/div&gt;&lt;div class="x"&gt;✕&lt;/div&gt;&lt;div class="o"&gt;◯&lt;/div&gt;
+            &lt;div class="o"&gt;◯&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div class="x"&gt;✕&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="ajedrez"&gt;
+            &lt;div&gt;♜&lt;/div&gt;&lt;div&gt;♞&lt;/div&gt;&lt;div&gt;♝&lt;/div&gt;&lt;div&gt;♛&lt;/div&gt;&lt;div&gt;♚&lt;/div&gt;&lt;div&gt;♝&lt;/div&gt;&lt;div&gt;♞&lt;/div&gt;&lt;div&gt;♜&lt;/div&gt;
+            &lt;div&gt;♟&lt;/div&gt;&lt;div&gt;♟&lt;/div&gt;&lt;div&gt;♟&lt;/div&gt;&lt;div&gt;♟&lt;/div&gt;&lt;div&gt;♟&lt;/div&gt;&lt;div&gt;♟&lt;/div&gt;&lt;div&gt;♟&lt;/div&gt;&lt;div&gt;♟&lt;/div&gt;
+            &lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;
+            &lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;
+            &lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;
+            &lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;
+            &lt;div&gt;♙&lt;/div&gt;&lt;div&gt;♙&lt;/div&gt;&lt;div&gt;♙&lt;/div&gt;&lt;div&gt;♙&lt;/div&gt;&lt;div&gt;♙&lt;/div&gt;&lt;div&gt;♙&lt;/div&gt;&lt;div&gt;♙&lt;/div&gt;&lt;div&gt;♙&lt;/div&gt;
+            &lt;div&gt;♖&lt;/div&gt;&lt;div&gt;♘&lt;/div&gt;&lt;div&gt;♗&lt;/div&gt;&lt;div&gt;♕&lt;/div&gt;&lt;div&gt;♔&lt;/div&gt;&lt;div&gt;♗&lt;/div&gt;&lt;div&gt;♘&lt;/div&gt;&lt;div&gt;♖&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-superponer" class="ejemplo">
@@ -789,6 +1961,81 @@ grid-area: 1 / 1 significa
 "fila 1, columna 1" para todos.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Superponer elementos sin position&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .tarjeta-foto {
+            display: grid;
+            max-width: 520px;
+            overflow: hidden;
+            border-radius: 16px;
+        }
+
+        .tarjeta-foto &gt; * {
+            grid-area: 1 / 1;
+        }
+
+        .tarjeta-foto img {
+            display: block;
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .capa {
+            align-self: end;
+            padding: 20px;
+            background: linear-gradient(transparent, rgb(0 0 0 / 0.8));
+            color: #ffffff;
+        }
+
+        .capa h3 {
+            margin: 0;
+        }
+
+        .capa p {
+            margin: 4px 0 0;
+        }
+
+        .etiqueta {
+            align-self: start;
+            justify-self: end;
+            margin: 12px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: #f59e0b;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="tarjeta-foto"&gt;
+        &lt;img src="assets/imgs/pic_trulli.jpg" alt="Casas trulli de Alberobello"&gt;
+        &lt;div class="capa"&gt;&lt;h3&gt;Alberobello&lt;/h3&gt;&lt;p&gt;Puglia, Italia · 3 noches desde $420&lt;/p&gt;&lt;/div&gt;
+        &lt;span class="etiqueta"&gt;Más reservado&lt;/span&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-kanban" class="ejemplo">
@@ -841,6 +2088,102 @@ de filas; align-items alinea dentro de
 cada celda.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Tablero Kanban de tareas&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .tablero {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(220px, 1fr));
+            gap: 16px;
+            overflow-x: auto;
+        }
+
+        .columna {
+            display: grid;
+            align-content: start;
+            gap: 10px;
+            padding: 12px;
+            border-radius: 12px;
+            background: #f1f5f9;
+        }
+
+        .columna h3 {
+            margin: 0 0 4px;
+            font-size: 0.95rem;
+        }
+
+        .tarea {
+            padding: 12px;
+            border-radius: 8px;
+            background: #ffffff;
+            box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+            font-size: 0.9rem;
+        }
+
+        .tag {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .t-diseno {
+            background: #fce7f3;
+            color: #9d174d;
+        }
+
+        .t-codigo {
+            background: #ccfbf1;
+            color: #115e59;
+        }
+
+        .t-bug {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="tablero"&gt;
+        &lt;div class="columna"&gt;
+            &lt;h3&gt;Por hacer (3)&lt;/h3&gt;
+            &lt;div class="tarea"&gt;Diseñar la página de inicio&lt;br&gt;&lt;span class="tag t-diseno"&gt;Diseño&lt;/span&gt;&lt;/div&gt;
+            &lt;div class="tarea"&gt;Crear el formulario de contacto&lt;br&gt;&lt;span class="tag t-codigo"&gt;Código&lt;/span&gt;&lt;/div&gt;
+            &lt;div class="tarea"&gt;Elegir la paleta de colores&lt;br&gt;&lt;span class="tag t-diseno"&gt;Diseño&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="columna"&gt;
+            &lt;h3&gt;En curso (2)&lt;/h3&gt;
+            &lt;div class="tarea"&gt;Maquetar la galería con grid&lt;br&gt;&lt;span class="tag t-codigo"&gt;Código&lt;/span&gt;&lt;/div&gt;
+            &lt;div class="tarea"&gt;El menú no se ve en celular&lt;br&gt;&lt;span class="tag t-bug"&gt;Error&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="columna"&gt;
+            &lt;h3&gt;Hecho (1)&lt;/h3&gt;
+            &lt;div class="tarea"&gt;Estructura HTML del sitio&lt;br&gt;&lt;span class="tag t-codigo"&gt;Código&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-noticias" class="ejemplo">
@@ -893,6 +2236,88 @@ cada celda.</pre>
 └───────┴───────┴───────┘</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Portada de un diario digital&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .portada {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .nota {
+            display: grid;
+            align-content: start;
+            gap: 6px;
+        }
+
+        .nota img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .nota h3 {
+            margin: 0;
+            font-size: 1rem;
+            line-height: 1.25;
+        }
+
+        .seccion {
+            color: #0d9488;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .principal {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .principal h3 {
+            font-size: 1.6rem;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="portada"&gt;
+        &lt;article class="nota principal"&gt;
+            &lt;img src="https://picsum.photos/id/1067/800/450" alt="Ciudad al atardecer"&gt;
+            &lt;span class="seccion"&gt;Ciudad&lt;/span&gt;
+            &lt;h3&gt;La ciudad estrena 40 km de ciclovías conectadas&lt;/h3&gt;
+            &lt;p&gt;El nuevo trazado une los principales barrios con el centro y las estaciones de metro.&lt;/p&gt;
+        &lt;/article&gt;
+        &lt;article class="nota"&gt;&lt;img src="https://picsum.photos/id/1080/400/225" alt="Frutas"&gt;&lt;span class="seccion"&gt;Salud&lt;/span&gt;&lt;h3&gt;Cinco frutas de temporada y sus beneficios&lt;/h3&gt;&lt;/article&gt;
+        &lt;article class="nota"&gt;&lt;img src="https://picsum.photos/id/180/400/225" alt="Computadora portátil"&gt;&lt;span class="seccion"&gt;Tecnología&lt;/span&gt;&lt;h3&gt;Aprender a programar ya es materia obligatoria&lt;/h3&gt;&lt;/article&gt;
+        &lt;article class="nota"&gt;&lt;img src="https://picsum.photos/id/1058/400/225" alt="Estadio"&gt;&lt;span class="seccion"&gt;Deportes&lt;/span&gt;&lt;h3&gt;La selección clasifica a la final&lt;/h3&gt;&lt;/article&gt;
+        &lt;article class="nota"&gt;&lt;img src="https://picsum.photos/id/1073/400/225" alt="Libros"&gt;&lt;span class="seccion"&gt;Cultura&lt;/span&gt;&lt;h3&gt;Feria del libro: los títulos más vendidos&lt;/h3&gt;&lt;/article&gt;
+        &lt;article class="nota"&gt;&lt;img src="https://picsum.photos/id/1036/400/225" alt="Bosque nevado"&gt;&lt;span class="seccion"&gt;Clima&lt;/span&gt;&lt;h3&gt;Llega el primer frente frío del año&lt;/h3&gt;&lt;/article&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-full-bleed" class="ejemplo">
@@ -939,6 +2364,74 @@ primera a la última línea (1 / -1).
 Así lo hacen muchos blogs y revistas.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Artículo con texto angosto e imágenes a todo el ancho&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .articulo {
+            display: grid;
+            grid-template-columns: 1fr min(60ch, 100% - 32px) 1fr;
+            row-gap: 12px;
+            padding: 24px 0;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        .articulo &gt; * {
+            grid-column: 2;
+            margin: 0;
+        }
+
+        .articulo .ancho-completo {
+            grid-column: 1 / -1;
+        }
+
+        .articulo img {
+            display: block;
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .articulo .destacado {
+            padding: 20px;
+            background: #ccfbf1;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-align: center;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;article class="articulo"&gt;
+        &lt;h3&gt;Un fin de semana en Puglia&lt;/h3&gt;
+        &lt;p&gt;El sur de Italia guarda pueblos que parecen sacados de un cuento. Alberobello es el más conocido, con sus más de mil casas de piedra y techo cónico.&lt;/p&gt;
+        &lt;img class="ancho-completo" src="assets/imgs/pic_trulli.jpg" alt="Calle de Alberobello con trulli"&gt;
+        &lt;p&gt;Recorrer sus calles a primera hora, antes de que lleguen los grupos de turistas, es la mejor manera de disfrutarlo.&lt;/p&gt;
+        &lt;p class="ancho-completo destacado"&gt;"Cada techo tiene un símbolo pintado a mano."&lt;/p&gt;
+        &lt;p&gt;Por la tarde, las terrazas de los restaurantes ofrecen vistas a todo el valle.&lt;/p&gt;
+    &lt;/article&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-subgrid" class="ejemplo">
@@ -998,6 +2491,97 @@ mismas filas, cada fila mide lo que
 necesita la parte más alta.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;subgrid: partes de tarjetas alineadas entre sí&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .cursos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .curso {
+            display: grid;
+            grid-row: span 4;
+            grid-template-rows: subgrid;
+            gap: 8px;
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        .curso h3 {
+            margin: 0;
+            font-size: 1.05rem;
+        }
+
+        .curso p {
+            margin: 0;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .meta {
+            color: #0d9488;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .curso a {
+            align-self: end;
+            padding: 10px;
+            border-radius: 8px;
+            background: #0d9488;
+            color: #ffffff;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="cursos"&gt;
+        &lt;article class="curso"&gt;
+            &lt;h3&gt;HTML&lt;/h3&gt;
+            &lt;p&gt;Estructura de páginas web.&lt;/p&gt;
+            &lt;span class="meta"&gt;12 lecciones · 6 h&lt;/span&gt;
+            &lt;a href="01-estructura.html"&gt;Ver curso&lt;/a&gt;
+        &lt;/article&gt;
+        &lt;article class="curso"&gt;
+            &lt;h3&gt;CSS moderno: Flexbox, Grid y diseño responsive&lt;/h3&gt;
+            &lt;p&gt;Aprende a maquetar cualquier diseño, desde una tarjeta hasta una página completa, en todas las pantallas.&lt;/p&gt;
+            &lt;span class="meta"&gt;24 lecciones · 14 h&lt;/span&gt;
+            &lt;a href="12-css-flexbox.html"&gt;Ver curso&lt;/a&gt;
+        &lt;/article&gt;
+        &lt;article class="curso"&gt;
+            &lt;h3&gt;JavaScript desde cero&lt;/h3&gt;
+            &lt;p&gt;Haz tus páginas interactivas.&lt;/p&gt;
+            &lt;span class="meta"&gt;30 lecciones · 20 h&lt;/span&gt;
+            &lt;a href="index.html#js"&gt;Ver curso&lt;/a&gt;
+        &lt;/article&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-agenda" class="ejemplo">
@@ -1051,6 +2635,140 @@ Filas:    1 días · 2 → 8:00 · 3 → 9:00 · 4 → 10:00 ...
      = lunes y martes, a las 11:00</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Agenda semanal con eventos de varias horas&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .agenda {
+            display: grid;
+            grid-template-columns: 60px repeat(3, 1fr);
+            grid-template-rows: auto repeat(6, 48px);
+            gap: 4px;
+        }
+
+        .cab {
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .hora {
+            grid-column: 1;
+            padding-right: 6px;
+            color: #64748b;
+            font-size: 0.8rem;
+            text-align: right;
+        }
+
+        .h1 {
+            grid-row: 2;
+        }
+
+        .h2 {
+            grid-row: 3;
+        }
+
+        .h3 {
+            grid-row: 4;
+        }
+
+        .h4 {
+            grid-row: 5;
+        }
+
+        .h5 {
+            grid-row: 6;
+        }
+
+        .h6 {
+            grid-row: 7;
+        }
+
+        .evento {
+            padding: 6px 8px;
+            border-radius: 6px;
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .e1 {
+            grid-column: 2;
+            grid-row: 2 / 4;
+            background: #0d9488;
+        }
+
+        .e2 {
+            grid-column: 3;
+            grid-row: 3 / 4;
+            background: #4f46e5;
+        }
+
+        .e3 {
+            grid-column: 4;
+            grid-row: 2 / 5;
+            background: #f59e0b;
+            color: #1f2937;
+        }
+
+        .e4 {
+            grid-column: 2 / 4;
+            grid-row: 5 / 6;
+            background: #ec4899;
+        }
+
+        .e5 {
+            grid-column: 3;
+            grid-row: 6 / 8;
+            background: #334155;
+        }
+
+        .e6 {
+            grid-column: 4;
+            grid-row: 6 / 7;
+            background: #16a34a;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="agenda"&gt;
+        &lt;div&gt;&lt;/div&gt;
+        &lt;div class="cab"&gt;Lunes&lt;/div&gt;
+        &lt;div class="cab"&gt;Martes&lt;/div&gt;
+        &lt;div class="cab"&gt;Miércoles&lt;/div&gt;
+        &lt;div class="hora h1"&gt;8:00&lt;/div&gt;
+        &lt;div class="hora h2"&gt;9:00&lt;/div&gt;
+        &lt;div class="hora h3"&gt;10:00&lt;/div&gt;
+        &lt;div class="hora h4"&gt;11:00&lt;/div&gt;
+        &lt;div class="hora h5"&gt;12:00&lt;/div&gt;
+        &lt;div class="hora h6"&gt;13:00&lt;/div&gt;
+        &lt;div class="evento e1"&gt;Clase de HTML&lt;/div&gt;
+        &lt;div class="evento e2"&gt;Reunión&lt;/div&gt;
+        &lt;div class="evento e3"&gt;Taller de CSS Grid&lt;/div&gt;
+        &lt;div class="evento e4"&gt;Almuerzo con el equipo&lt;/div&gt;
+        &lt;div class="evento e5"&gt;Proyecto final&lt;/div&gt;
+        &lt;div class="evento e6"&gt;Tutoría&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-logos" class="ejemplo">
@@ -1103,6 +2821,66 @@ En la práctica se combinan: una página
 en grid con componentes en flexbox.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Franja de logos de clientes&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .logos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+        }
+
+        .logos div {
+            display: grid;
+            place-items: center;
+            height: 90px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #475569;
+            font-size: 1.1rem;
+            font-weight: 800;
+            filter: grayscale(1);
+            opacity: 0.6;
+            transition: opacity 0.2s, filter 0.2s;
+        }
+
+        .logos div:hover {
+            filter: grayscale(0);
+            opacity: 1;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="logos"&gt;
+        &lt;div&gt;🌿 Verdana&lt;/div&gt;
+        &lt;div&gt;🚀 Orbita&lt;/div&gt;
+        &lt;div&gt;☕ Molienda&lt;/div&gt;
+        &lt;div&gt;🔷 Prisma&lt;/div&gt;
+        &lt;div&gt;🎧 Sonar&lt;/div&gt;
+        &lt;div&gt;🐙 Pulpo&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
     </main>
 

@@ -189,6 +189,118 @@ mixins. En proyectos reales se combinan:
 &lt;div class="landing marca-verde"&gt;...&lt;/div&gt;</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Declarar y usar una variable&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .landings {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .landing {
+            --color-marca: #7c3aed;
+            display: grid;
+            gap: 12px;
+            padding: 24px;
+            border: 1px solid #e5e7eb;
+            border-top: 6px solid var(--color-marca);
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        .landing.marca-verde {
+            --color-marca: #0d9488;
+        }
+
+        .logo {
+            color: var(--color-marca);
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+
+        .landing h3 {
+            margin: 0;
+            color: #111827;
+            font-size: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .landing h3 span {
+            color: var(--color-marca);
+        }
+
+        .landing p {
+            margin: 0;
+            color: #4b5563;
+        }
+
+        .acciones {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--color-marca);
+            color: #ffffff;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .landing a {
+            color: var(--color-marca);
+            font-weight: 600;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="landings"&gt;
+        &lt;div class="landing"&gt;
+            &lt;span class="logo"&gt;◆ Rumbo Lila&lt;/span&gt;
+            &lt;h3&gt;Viaja más, &lt;span&gt;planifica menos&lt;/span&gt;&lt;/h3&gt;
+            &lt;p&gt;Arma tu ruta por la costa en minutos y recibe el itinerario en tu correo.&lt;/p&gt;
+            &lt;div class="acciones"&gt;
+                &lt;button type="button" class="btn"&gt;Planificar viaje&lt;/button&gt;
+                &lt;a href="#ej-declarar"&gt;Ver destinos&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="landing marca-verde"&gt;
+            &lt;span class="logo"&gt;◆ Marea Verde Seguros&lt;/span&gt;
+            &lt;h3&gt;Tu casa protegida &lt;span&gt;desde hoy&lt;/span&gt;&lt;/h3&gt;
+            &lt;p&gt;Cotiza tu seguro de hogar en línea, sin papeles ni llamadas.&lt;/p&gt;
+            &lt;div class="acciones"&gt;
+                &lt;button type="button" class="btn"&gt;Cotizar ahora&lt;/button&gt;
+                &lt;a href="#ej-declarar"&gt;Ver planes&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-respaldo" class="ejemplo">
@@ -258,6 +370,103 @@ var(--a, var(--b, rojo))       → respaldos en cadena
                                  width vuelve a auto</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Valor de respaldo: var(--x, respaldo)&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .chip {
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--chip-fondo, #e5e7eb);
+            color: var(--chip-texto, #374151);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .chip.urgente {
+            --chip-fondo: #fee2e2;
+            --chip-texto: #b91c1c;
+        }
+
+        .chip.listo {
+            --chip-fondo: #dcfce7;
+        }
+
+        .titulo-fuente {
+            margin: 0 0 16px;
+            font-family: var(--fuente-titulo, Georgia, "Times New Roman", serif);
+            font-size: 1.4rem;
+        }
+
+        .anidado {
+            margin: 0 0 8px;
+            color: var(--color-usuario, var(--color-equipo, #7c3aed));
+            font-weight: 700;
+        }
+
+        .equipo {
+            --color-equipo: #0891b2;
+        }
+
+        .caja {
+            margin-top: 12px;
+            padding: 10px;
+            border-radius: 8px;
+            background: #fef3c7;
+            font-size: 0.9rem;
+        }
+
+        .valida {
+            width: var(--ancho, 200px);
+        }
+
+        .invalida {
+            --ancho: azul;
+            width: var(--ancho, 200px);
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="chips"&gt;
+        &lt;span class="chip"&gt;Pendiente&lt;/span&gt;
+        &lt;span class="chip urgente"&gt;Urgente&lt;/span&gt;
+        &lt;span class="chip listo"&gt;Listo&lt;/span&gt;
+        &lt;span class="chip"&gt;Archivado&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;p class="titulo-fuente"&gt;Título con &lt;code&gt;--fuente-titulo&lt;/code&gt; sin definir: usa Georgia&lt;/p&gt;
+    &lt;p class="anidado"&gt;Sin equipo ni usuario: respaldo final violeta&lt;/p&gt;
+    &lt;div class="equipo"&gt;
+        &lt;p class="anidado"&gt;Dentro de .equipo: usa --color-equipo (cian)&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="caja valida"&gt;Caja de 200px: &lt;code&gt;--ancho&lt;/code&gt; no existe, se usa el respaldo.&lt;/div&gt;
+    &lt;div class="caja invalida"&gt;Caja con &lt;code&gt;--ancho: azul&lt;/code&gt;: la variable SÍ existe pero no es una medida. El respaldo se ignora y &lt;code&gt;width&lt;/code&gt; vuelve a su valor inicial (&lt;code&gt;auto&lt;/code&gt;), por eso ocupa todo el ancho.&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-herencia" class="ejemplo">
@@ -319,6 +528,105 @@ Cada elemento usa el valor del ancestro MÁS CERCANO
 que la defina. No hace falta repetir reglas.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Herencia y alcance&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .tienda {
+            --resalte: #7c3aed;
+            padding: 16px;
+            border: 2px solid var(--resalte);
+            border-radius: 12px;
+        }
+
+        h3,
+        h4 {
+            margin: 0 0 12px;
+            color: var(--resalte);
+        }
+
+        .productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+        }
+
+        .zona-ofertas {
+            --resalte: #dc2626;
+            margin-top: 16px;
+            padding: 16px;
+            border: 2px dashed var(--resalte);
+            border-radius: 10px;
+            background: #fff5f5;
+        }
+
+        .producto {
+            display: grid;
+            gap: 4px;
+            padding: 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            background: #ffffff;
+        }
+
+        .producto.destacado {
+            --resalte: #059669;
+        }
+
+        .etiqueta {
+            justify-self: start;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: var(--resalte);
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .precio {
+            color: var(--resalte);
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="tienda"&gt;
+        &lt;h3&gt;Tienda Kiwi Hogar&lt;/h3&gt;
+        &lt;div class="productos"&gt;
+            &lt;div class="producto"&gt;&lt;span class="etiqueta"&gt;Cocina&lt;/span&gt;&lt;strong&gt;Tetera de vidrio&lt;/strong&gt;&lt;span class="precio"&gt;$24.990&lt;/span&gt;&lt;/div&gt;
+            &lt;div class="producto"&gt;&lt;span class="etiqueta"&gt;Baño&lt;/span&gt;&lt;strong&gt;Set de toallas&lt;/strong&gt;&lt;span class="precio"&gt;$18.500&lt;/span&gt;&lt;/div&gt;
+            &lt;div class="producto"&gt;&lt;span class="etiqueta"&gt;Living&lt;/span&gt;&lt;strong&gt;Lámpara de pie&lt;/strong&gt;&lt;span class="precio"&gt;$39.900&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="zona-ofertas"&gt;
+            &lt;h4&gt;Zona de ofertas: aquí --resalte vale rojo&lt;/h4&gt;
+            &lt;div class="productos"&gt;
+                &lt;div class="producto"&gt;&lt;span class="etiqueta"&gt;-30%&lt;/span&gt;&lt;strong&gt;Cojín tejido&lt;/strong&gt;&lt;span class="precio"&gt;$9.990&lt;/span&gt;&lt;/div&gt;
+                &lt;div class="producto"&gt;&lt;span class="etiqueta"&gt;-20%&lt;/span&gt;&lt;strong&gt;Reloj de pared&lt;/strong&gt;&lt;span class="precio"&gt;$15.200&lt;/span&gt;&lt;/div&gt;
+                &lt;div class="producto destacado"&gt;&lt;span class="etiqueta"&gt;Eco&lt;/span&gt;&lt;strong&gt;Macetero de bambú&lt;/strong&gt;&lt;span class="precio"&gt;$12.400&lt;/span&gt;&lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-cafeteria" class="ejemplo">
@@ -415,6 +723,206 @@ Si el rediseño cambia el principal a verde,
 el nombre --color-principal sigue teniendo sentido.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Paleta de marca de una cafetería&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .cafeteria {
+            --cafe-oscuro: #3b2416;
+            --cafe: #6f4e37;
+            --crema: #f5ebe0;
+            --canela: #c97b4a;
+            --menta: #2f855a;
+            padding: 20px;
+            border-radius: 12px;
+            background: var(--crema);
+            color: var(--cafe-oscuro);
+        }
+
+        .marca {
+            margin: 0 0 12px;
+            font-family: Georgia, serif;
+            font-size: 1.6rem;
+        }
+
+        .paleta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .paleta span {
+            flex: 1 1 90px;
+            padding: 28px 8px 8px;
+            border-radius: 8px;
+            color: #ffffff;
+            font-family: "Courier New", monospace;
+            font-size: 0.75rem;
+        }
+
+        .p1 {
+            background: var(--cafe-oscuro);
+        }
+
+        .p2 {
+            background: var(--cafe);
+        }
+
+        .p3 {
+            background: var(--crema);
+            color: var(--cafe-oscuro);
+            outline: 1px solid var(--cafe);
+        }
+
+        .p4 {
+            background: var(--canela);
+        }
+
+        .p5 {
+            background: var(--menta);
+        }
+
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .tarjeta {
+            overflow: hidden;
+            border-radius: 12px;
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgb(59 36 22 / 0.12);
+        }
+
+        .tarjeta img {
+            display: block;
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+        }
+
+        .cuerpo {
+            display: grid;
+            gap: 8px;
+            padding: 14px;
+        }
+
+        .tarjeta h3 {
+            margin: 0;
+            color: var(--cafe-oscuro);
+            font-family: Georgia, serif;
+        }
+
+        .tarjeta p {
+            margin: 0;
+            color: var(--cafe);
+            font-size: 0.9rem;
+        }
+
+        .insignia {
+            justify-self: start;
+            padding: 2px 10px;
+            border-radius: 999px;
+            background: var(--canela);
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .insignia.vegano {
+            background: var(--menta);
+        }
+
+        .pie {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .precio {
+            color: var(--canela);
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: 0;
+            border-radius: 999px;
+            background: var(--cafe-oscuro);
+            color: var(--crema);
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--canela);
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="cafeteria"&gt;
+        &lt;p class="marca"&gt;Café Aroma Lento&lt;/p&gt;
+        &lt;div class="paleta"&gt;
+            &lt;span class="p1"&gt;--cafe-oscuro&lt;/span&gt;
+            &lt;span class="p2"&gt;--cafe&lt;/span&gt;
+            &lt;span class="p3"&gt;--crema&lt;/span&gt;
+            &lt;span class="p4"&gt;--canela&lt;/span&gt;
+            &lt;span class="p5"&gt;--menta&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="menu"&gt;
+            &lt;article class="tarjeta"&gt;
+                &lt;img src="https://picsum.photos/id/425/400/280" alt="Taza de café sobre una mesa"&gt;
+                &lt;div class="cuerpo"&gt;
+                    &lt;span class="insignia"&gt;Nuevo&lt;/span&gt;
+                    &lt;h3&gt;Latte de avellana&lt;/h3&gt;
+                    &lt;p&gt;Espresso doble, leche texturizada y jarabe de avellana tostada.&lt;/p&gt;
+                    &lt;div class="pie"&gt;&lt;span class="precio"&gt;$3.900&lt;/span&gt;&lt;button type="button" class="btn"&gt;Pedir&lt;/button&gt;&lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/article&gt;
+            &lt;article class="tarjeta"&gt;
+                &lt;img src="https://picsum.photos/id/431/400/280" alt="Café recién servido"&gt;
+                &lt;div class="cuerpo"&gt;
+                    &lt;span class="insignia vegano"&gt;Vegano&lt;/span&gt;
+                    &lt;h3&gt;Flat white de avena&lt;/h3&gt;
+                    &lt;p&gt;Café de especialidad con bebida de avena y un toque de canela.&lt;/p&gt;
+                    &lt;div class="pie"&gt;&lt;span class="precio"&gt;$4.200&lt;/span&gt;&lt;button type="button" class="btn"&gt;Pedir&lt;/button&gt;&lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/article&gt;
+            &lt;article class="tarjeta"&gt;
+                &lt;img src="https://picsum.photos/id/1060/400/280" alt="Barista preparando café"&gt;
+                &lt;div class="cuerpo"&gt;
+                    &lt;span class="insignia"&gt;Favorito&lt;/span&gt;
+                    &lt;h3&gt;Cold brew&lt;/h3&gt;
+                    &lt;p&gt;Infusión en frío por 18 horas, servida con hielo y naranja.&lt;/p&gt;
+                    &lt;div class="pie"&gt;&lt;span class="precio"&gt;$3.500&lt;/span&gt;&lt;button type="button" class="btn"&gt;Pedir&lt;/button&gt;&lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/article&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-laboratorio" class="ejemplo">
@@ -492,6 +1000,240 @@ El tono (hue) es un ángulo de la rueda de color:
 0 rojo · 120 verde · 240 azul · 270 violeta</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Laboratorio de variables&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .controles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        fieldset {
+            margin: 0;
+            padding: 8px 12px 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+
+        legend {
+            padding: 0 4px;
+            color: #7c3aed;
+            font-family: "Courier New", monospace;
+            font-weight: 700;
+        }
+
+        label {
+            display: block;
+            font-family: "Courier New", monospace;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .escenario {
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            border: 2px dashed #7c3aed;
+            border-radius: 8px;
+            background: #faf5ff;
+        }
+
+        .evento {
+            --tono: 270;
+            --radio: 8px;
+            --espaciado: 16px;
+            display: grid;
+            gap: var(--espaciado);
+            width: min(100%, 340px);
+            padding: var(--espaciado);
+            border: 2px solid hsl(var(--tono) 70% 85%);
+            border-radius: var(--radio);
+            background: hsl(var(--tono) 90% 97%);
+        }
+
+        .fecha {
+            justify-self: start;
+            padding: 4px 10px;
+            border-radius: var(--radio);
+            background: hsl(var(--tono) 70% 50%);
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .evento h3 {
+            margin: 0;
+            color: hsl(var(--tono) 60% 25%);
+        }
+
+        .evento p {
+            margin: 0;
+            color: hsl(var(--tono) 20% 35%);
+        }
+
+        .evento button {
+            padding: calc(var(--espaciado) / 2) var(--espaciado);
+            border: 0;
+            border-radius: var(--radio);
+            background: hsl(var(--tono) 70% 50%);
+            color: #ffffff;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .css-actual {
+            margin-top: 16px;
+            padding: 16px;
+            border-radius: 8px;
+            background: #1e1e2e;
+            color: #e4e4ef;
+            font-family: "Courier New", monospace;
+            font-size: 0.9rem;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        .css-actual span {
+            color: #fbbf24;
+        }
+
+        .v-tono::after {
+            content: "270";
+        }
+
+        .v-radio::after {
+            content: "8px";
+        }
+
+        .v-esp::after {
+            content: "16px";
+        }
+
+        body:has(#tono-200:checked) .evento {
+            --tono: 200;
+        }
+
+        body:has(#tono-150:checked) .evento {
+            --tono: 150;
+        }
+
+        body:has(#tono-25:checked) .evento {
+            --tono: 25;
+        }
+
+        body:has(#tono-340:checked) .evento {
+            --tono: 340;
+        }
+
+        body:has(#tono-200:checked) .v-tono::after {
+            content: "200";
+        }
+
+        body:has(#tono-150:checked) .v-tono::after {
+            content: "150";
+        }
+
+        body:has(#tono-25:checked) .v-tono::after {
+            content: "25";
+        }
+
+        body:has(#tono-340:checked) .v-tono::after {
+            content: "340";
+        }
+
+        body:has(#radio-0:checked) .evento {
+            --radio: 0;
+        }
+
+        body:has(#radio-24:checked) .evento {
+            --radio: 24px;
+        }
+
+        body:has(#radio-0:checked) .v-radio::after {
+            content: "0";
+        }
+
+        body:has(#radio-24:checked) .v-radio::after {
+            content: "24px";
+        }
+
+        body:has(#esp-8:checked) .evento {
+            --espaciado: 8px;
+        }
+
+        body:has(#esp-28:checked) .evento {
+            --espaciado: 28px;
+        }
+
+        body:has(#esp-8:checked) .v-esp::after {
+            content: "8px";
+        }
+
+        body:has(#esp-28:checked) .v-esp::after {
+            content: "28px";
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+                    &lt;div class="controles"&gt;
+                        &lt;fieldset&gt;
+                            &lt;legend&gt;--tono&lt;/legend&gt;
+                            &lt;label&gt;&lt;input type="radio" name="tono" id="tono-270" checked&gt; 270 violeta&lt;/label&gt;
+                            &lt;label&gt;&lt;input type="radio" name="tono" id="tono-200"&gt; 200 azul&lt;/label&gt;
+                            &lt;label&gt;&lt;input type="radio" name="tono" id="tono-150"&gt; 150 verde&lt;/label&gt;
+                            &lt;label&gt;&lt;input type="radio" name="tono" id="tono-25"&gt; 25 naranja&lt;/label&gt;
+                            &lt;label&gt;&lt;input type="radio" name="tono" id="tono-340"&gt; 340 rosa&lt;/label&gt;
+                        &lt;/fieldset&gt;
+                        &lt;fieldset&gt;
+                            &lt;legend&gt;--radio&lt;/legend&gt;
+                            &lt;label&gt;&lt;input type="radio" name="radio" id="radio-0"&gt; 0&lt;/label&gt;
+                            &lt;label&gt;&lt;input type="radio" name="radio" id="radio-8" checked&gt; 8px&lt;/label&gt;
+                            &lt;label&gt;&lt;input type="radio" name="radio" id="radio-24"&gt; 24px&lt;/label&gt;
+                        &lt;/fieldset&gt;
+                        &lt;fieldset&gt;
+                            &lt;legend&gt;--espaciado&lt;/legend&gt;
+                            &lt;label&gt;&lt;input type="radio" name="esp" id="esp-8"&gt; 8px&lt;/label&gt;
+                            &lt;label&gt;&lt;input type="radio" name="esp" id="esp-16" checked&gt; 16px&lt;/label&gt;
+                            &lt;label&gt;&lt;input type="radio" name="esp" id="esp-28"&gt; 28px&lt;/label&gt;
+                        &lt;/fieldset&gt;
+                    &lt;/div&gt;
+                    &lt;div class="escenario"&gt;
+                        &lt;article class="evento"&gt;
+                            &lt;span class="fecha"&gt;SÁB 14 · 19:00&lt;/span&gt;
+                            &lt;h3&gt;Noche de jazz en la terraza&lt;/h3&gt;
+                            &lt;p&gt;Trío en vivo, tapas de la casa y vista a la ciudad. Cupos limitados.&lt;/p&gt;
+                            &lt;button type="button"&gt;Reservar entrada&lt;/button&gt;
+                        &lt;/article&gt;
+                    &lt;/div&gt;
+                    &lt;div class="css-actual"&gt;.evento {
+        --tono: &lt;span class="v-tono"&gt;&lt;/span&gt;;
+        --radio: &lt;span class="v-radio"&gt;&lt;/span&gt;;
+        --espaciado: &lt;span class="v-esp"&gt;&lt;/span&gt;;
+    }&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-modo-oscuro" class="ejemplo">
@@ -576,6 +1318,180 @@ y pone una clase o atributo en &lt;html&gt;:
 html[data-tema="oscuro"] { --fondo: ...; }</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Modo claro / oscuro con un interruptor&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .app {
+            --app-fondo: #f8fafc;
+            --app-superficie: #ffffff;
+            --app-texto: #0f172a;
+            --app-suave: #64748b;
+            --app-borde: #e2e8f0;
+            --app-acento: #7c3aed;
+            padding: 16px;
+            border: 1px solid var(--app-borde);
+            border-radius: 14px;
+            background: var(--app-fondo);
+            color: var(--app-texto);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .app:has(#interruptor-oscuro:checked) {
+            --app-fondo: #0f172a;
+            --app-superficie: #1e293b;
+            --app-texto: #f1f5f9;
+            --app-suave: #94a3b8;
+            --app-borde: #334155;
+            --app-acento: #a78bfa;
+        }
+
+        .barra {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .barra strong {
+            color: var(--app-acento);
+            font-size: 1.1rem;
+        }
+
+        .interruptor {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--app-suave);
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .interruptor input {
+            appearance: none;
+            position: relative;
+            width: 44px;
+            height: 24px;
+            margin: 0;
+            border-radius: 999px;
+            background: var(--app-borde);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .interruptor input::before {
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #ffffff;
+            transition: transform 0.3s;
+        }
+
+        .interruptor input:checked {
+            background: var(--app-acento);
+        }
+
+        .interruptor input:checked::before {
+            transform: translateX(20px);
+        }
+
+        .resumen {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+        }
+
+        .dato {
+            padding: 14px;
+            border: 1px solid var(--app-borde);
+            border-radius: 10px;
+            background: var(--app-superficie);
+        }
+
+        .dato span {
+            display: block;
+            color: var(--app-suave);
+            font-size: 0.8rem;
+        }
+
+        .dato strong {
+            font-size: 1.4rem;
+        }
+
+        .movimientos {
+            margin: 16px 0 0;
+            padding: 0;
+            list-style: none;
+            border: 1px solid var(--app-borde);
+            border-radius: 10px;
+            background: var(--app-superficie);
+        }
+
+        .movimientos li {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--app-borde);
+        }
+
+        .movimientos li:last-child {
+            border-bottom: 0;
+        }
+
+        .movimientos small {
+            display: block;
+            color: var(--app-suave);
+        }
+
+        .positivo {
+            color: #16a34a;
+            font-weight: 700;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="app"&gt;
+        &lt;div class="barra"&gt;
+            &lt;strong&gt;Billetera Lumo&lt;/strong&gt;
+            &lt;label class="interruptor"&gt;&lt;input type="checkbox" id="interruptor-oscuro"&gt; Modo oscuro&lt;/label&gt;
+        &lt;/div&gt;
+        &lt;div class="resumen"&gt;
+            &lt;div class="dato"&gt;&lt;span&gt;Saldo disponible&lt;/span&gt;&lt;strong&gt;$1.284.500&lt;/strong&gt;&lt;/div&gt;
+            &lt;div class="dato"&gt;&lt;span&gt;Gastos del mes&lt;/span&gt;&lt;strong&gt;$312.900&lt;/strong&gt;&lt;/div&gt;
+            &lt;div class="dato"&gt;&lt;span&gt;Ahorro&lt;/span&gt;&lt;strong&gt;$450.000&lt;/strong&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;ul class="movimientos"&gt;
+            &lt;li&gt;&lt;div&gt;Supermercado Brisa&lt;small&gt;Hoy, 10:24&lt;/small&gt;&lt;/div&gt;&lt;span&gt;−$42.300&lt;/span&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;div&gt;Transferencia de Pía R.&lt;small&gt;Ayer, 18:02&lt;/small&gt;&lt;/div&gt;&lt;span class="positivo"&gt;+$60.000&lt;/span&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;div&gt;Suscripción Cinefilia&lt;small&gt;12 nov&lt;/small&gt;&lt;/div&gt;&lt;span&gt;−$7.990&lt;/span&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-tema-auto" class="ejemplo">
@@ -638,6 +1554,114 @@ Fíjate que solo cambian las variables:
 las reglas de .temp, .dias, etc. son las mismas.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Tema automático con prefers-color-scheme&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .app-auto {
+            --auto-fondo: #ffffff;
+            --auto-texto: #1f2937;
+            --auto-suave: #6b7280;
+            --auto-borde: #e5e7eb;
+            --auto-acento: #7c3aed;
+            display: grid;
+            gap: 12px;
+            max-width: 420px;
+            padding: 20px;
+            border: 1px solid var(--auto-borde);
+            border-radius: 12px;
+            background: var(--auto-fondo);
+            color: var(--auto-texto);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .app-auto {
+                --auto-fondo: #111827;
+                --auto-texto: #f9fafb;
+                --auto-suave: #9ca3af;
+                --auto-borde: #374151;
+                --auto-acento: #c4b5fd;
+            }
+
+            .indicador::after {
+                content: "Tu sistema está en modo oscuro";
+            }
+        }
+
+        .indicador {
+            color: var(--auto-suave);
+            font-size: 0.85rem;
+        }
+
+        .indicador::after {
+            content: "Tu sistema está en modo claro";
+        }
+
+        .clima {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .temp {
+            color: var(--auto-acento);
+            font-size: 2.6rem;
+            font-weight: 800;
+        }
+
+        .detalle {
+            color: var(--auto-suave);
+        }
+
+        .dias {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 12px;
+            border-top: 1px solid var(--auto-borde);
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        .dias strong {
+            display: block;
+            color: var(--auto-acento);
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="app-auto"&gt;
+        &lt;span class="indicador"&gt;&lt;/span&gt;
+        &lt;div class="clima"&gt;
+            &lt;span class="temp"&gt;18°&lt;/span&gt;
+            &lt;div&gt;&lt;strong&gt;Valle Sereno&lt;/strong&gt;&lt;div class="detalle"&gt;Parcialmente nublado · Viento 12 km/h&lt;/div&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="dias"&gt;
+            &lt;div&gt;Jue&lt;strong&gt;21°&lt;/strong&gt;&lt;/div&gt;
+            &lt;div&gt;Vie&lt;strong&gt;19°&lt;/strong&gt;&lt;/div&gt;
+            &lt;div&gt;Sáb&lt;strong&gt;23°&lt;/strong&gt;&lt;/div&gt;
+            &lt;div&gt;Dom&lt;strong&gt;17°&lt;/strong&gt;&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-temas-marca" class="ejemplo">
@@ -711,6 +1735,121 @@ las reglas de .temp, .dias, etc. son las mismas.</pre>
 &lt;form class="suscripcion tema-atardecer"&gt;...&lt;/form&gt;</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Tres temas para el mismo componente&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .temas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .suscripcion {
+            --t-fondo: #f5f3ff;
+            --t-principal: #7c3aed;
+            --t-texto: #2e1065;
+            --t-suave: #6d28d9;
+            display: grid;
+            gap: 10px;
+            padding: 20px;
+            border-top: 4px solid var(--t-principal);
+            border-radius: 14px;
+            background: var(--t-fondo);
+            color: var(--t-texto);
+        }
+
+        .tema-oceano {
+            --t-fondo: #ecfeff;
+            --t-principal: #0891b2;
+            --t-texto: #164e63;
+            --t-suave: #0e7490;
+        }
+
+        .tema-bosque {
+            --t-fondo: #f0fdf4;
+            --t-principal: #15803d;
+            --t-texto: #14532d;
+            --t-suave: #166534;
+        }
+
+        .tema-atardecer {
+            --t-fondo: #fff7ed;
+            --t-principal: #ea580c;
+            --t-texto: #7c2d12;
+            --t-suave: #c2410c;
+        }
+
+        .suscripcion h3 {
+            margin: 0;
+        }
+
+        .suscripcion p {
+            margin: 0;
+            color: var(--t-suave);
+            font-size: 0.9rem;
+        }
+
+        .suscripcion input {
+            padding: 8px 10px;
+            border: 1px solid var(--t-principal);
+            border-radius: 8px;
+            font: inherit;
+        }
+
+        .suscripcion button {
+            padding: 10px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--t-principal);
+            color: #ffffff;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="temas"&gt;
+        &lt;form class="suscripcion tema-oceano" action="#ej-temas-marca"&gt;
+            &lt;h3&gt;Boletín Brisa Marina&lt;/h3&gt;
+            &lt;p&gt;Mareas, rutas costeras y avistamientos, cada lunes.&lt;/p&gt;
+            &lt;input type="email" placeholder="tu@correo.com" aria-label="Correo electrónico"&gt;
+            &lt;button type="button"&gt;Suscribirme&lt;/button&gt;
+        &lt;/form&gt;
+        &lt;form class="suscripcion tema-bosque" action="#ej-temas-marca"&gt;
+            &lt;h3&gt;Club Sendero Alto&lt;/h3&gt;
+            &lt;p&gt;Rutas de trekking y campamentos para el fin de semana.&lt;/p&gt;
+            &lt;input type="email" placeholder="tu@correo.com" aria-label="Correo electrónico"&gt;
+            &lt;button type="button"&gt;Suscribirme&lt;/button&gt;
+        &lt;/form&gt;
+        &lt;form class="suscripcion tema-atardecer" action="#ej-temas-marca"&gt;
+            &lt;h3&gt;Ocaso Café Bar&lt;/h3&gt;
+            &lt;p&gt;Música en vivo y promociones de la hora feliz.&lt;/p&gt;
+            &lt;input type="email" placeholder="tu@correo.com" aria-label="Correo electrónico"&gt;
+            &lt;button type="button"&gt;Suscribirme&lt;/button&gt;
+        &lt;/form&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-botones" class="ejemplo">
@@ -790,6 +1929,143 @@ class="btn contorno peligro"
 class="btn suave exito"</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Variantes de botón con una sola variable&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .fila {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .btn {
+            --btn-color: #7c3aed;
+            padding: 10px 18px;
+            border: 2px solid var(--btn-color);
+            border-radius: 8px;
+            background: var(--btn-color);
+            color: #ffffff;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .btn:hover {
+            background: color-mix(in srgb, var(--btn-color) 80%, black);
+        }
+
+        .peligro {
+            --btn-color: #dc2626;
+        }
+
+        .exito {
+            --btn-color: #16a34a;
+        }
+
+        .aviso {
+            --btn-color: #d97706;
+        }
+
+        .neutro {
+            --btn-color: #475569;
+        }
+
+        .btn.contorno {
+            background: transparent;
+            color: var(--btn-color);
+        }
+
+        .btn.contorno:hover {
+            background: var(--btn-color);
+            color: #ffffff;
+        }
+
+        .btn.suave {
+            border-color: transparent;
+            background: color-mix(in srgb, var(--btn-color) 12%, white);
+            color: var(--btn-color);
+        }
+
+        .dialogo {
+            display: grid;
+            gap: 12px;
+            max-width: 400px;
+            margin-top: 20px;
+            padding: 20px;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            box-shadow: 0 12px 32px rgb(0 0 0 / 0.12);
+        }
+
+        .dialogo h3,
+        .dialogo p {
+            margin: 0;
+        }
+
+        .dialogo p {
+            color: #4b5563;
+        }
+
+        .dialogo .fila {
+            justify-content: flex-end;
+            margin: 0;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="fila"&gt;
+        &lt;button type="button" class="btn"&gt;Primario&lt;/button&gt;
+        &lt;button type="button" class="btn exito"&gt;Guardar&lt;/button&gt;
+        &lt;button type="button" class="btn aviso"&gt;Revisar&lt;/button&gt;
+        &lt;button type="button" class="btn peligro"&gt;Eliminar&lt;/button&gt;
+        &lt;button type="button" class="btn neutro"&gt;Cancelar&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="fila"&gt;
+        &lt;button type="button" class="btn contorno"&gt;Primario&lt;/button&gt;
+        &lt;button type="button" class="btn contorno exito"&gt;Guardar&lt;/button&gt;
+        &lt;button type="button" class="btn contorno aviso"&gt;Revisar&lt;/button&gt;
+        &lt;button type="button" class="btn contorno peligro"&gt;Eliminar&lt;/button&gt;
+        &lt;button type="button" class="btn contorno neutro"&gt;Cancelar&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="fila"&gt;
+        &lt;button type="button" class="btn suave"&gt;Primario&lt;/button&gt;
+        &lt;button type="button" class="btn suave exito"&gt;Guardar&lt;/button&gt;
+        &lt;button type="button" class="btn suave aviso"&gt;Revisar&lt;/button&gt;
+        &lt;button type="button" class="btn suave peligro"&gt;Eliminar&lt;/button&gt;
+        &lt;button type="button" class="btn suave neutro"&gt;Cancelar&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="dialogo"&gt;
+        &lt;h3&gt;¿Eliminar el proyecto «Huerta Urbana»?&lt;/h3&gt;
+        &lt;p&gt;Se borrarán 24 tareas y 8 archivos. Esta acción no se puede deshacer.&lt;/p&gt;
+        &lt;div class="fila"&gt;
+            &lt;button type="button" class="btn contorno neutro"&gt;Cancelar&lt;/button&gt;
+            &lt;button type="button" class="btn peligro"&gt;Sí, eliminar&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-escala" class="ejemplo">
@@ -857,6 +2133,173 @@ class="btn suave exito"</pre>
   exactamente esta idea con sus propios nombres.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Escala de espaciado y tipografía&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .sistema-escala {
+            --esp-1: 4px;
+            --esp-2: 8px;
+            --esp-3: 12px;
+            --esp-4: 16px;
+            --esp-5: 24px;
+            --esp-6: 40px;
+            --texto-sm: 0.85rem;
+            --texto-base: 1rem;
+            --texto-lg: 1.2rem;
+            --texto-xl: 1.75rem;
+        }
+
+        .regla {
+            display: grid;
+            gap: var(--esp-2);
+            margin-bottom: var(--esp-6);
+        }
+
+        .regla div {
+            display: flex;
+            align-items: center;
+            gap: var(--esp-3);
+            font-family: "Courier New", monospace;
+            font-size: var(--texto-sm);
+        }
+
+        .regla span {
+            height: 14px;
+            border-radius: 3px;
+            background: #7c3aed;
+        }
+
+        .e1 span {
+            width: var(--esp-1);
+        }
+
+        .e2 span {
+            width: var(--esp-2);
+        }
+
+        .e3 span {
+            width: var(--esp-3);
+        }
+
+        .e4 span {
+            width: var(--esp-4);
+        }
+
+        .e5 span {
+            width: var(--esp-5);
+        }
+
+        .e6 span {
+            width: var(--esp-6);
+        }
+
+        .articulo {
+            display: grid;
+            gap: var(--esp-3);
+            max-width: 520px;
+            padding: var(--esp-5);
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+        }
+
+        .articulo img {
+            display: block;
+            width: 100%;
+            height: 200px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .categoria {
+            color: #7c3aed;
+            font-size: var(--texto-sm);
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .articulo h3 {
+            margin: 0;
+            font-size: var(--texto-xl);
+            line-height: 1.2;
+        }
+
+        .bajada {
+            margin: 0;
+            color: #4b5563;
+            font-size: var(--texto-lg);
+        }
+
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--esp-2);
+            color: #6b7280;
+            font-size: var(--texto-sm);
+        }
+
+        .articulo p {
+            margin: 0;
+            font-size: var(--texto-base);
+        }
+
+        .etiquetas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--esp-2);
+            padding-top: var(--esp-4);
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .etiquetas span {
+            padding: var(--esp-1) var(--esp-3);
+            border-radius: 999px;
+            background: #f3f4f6;
+            font-size: var(--texto-sm);
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="sistema-escala"&gt;
+        &lt;div class="regla"&gt;
+            &lt;div class="e1"&gt;&lt;span&gt;&lt;/span&gt;--esp-1 · 4px&lt;/div&gt;
+            &lt;div class="e2"&gt;&lt;span&gt;&lt;/span&gt;--esp-2 · 8px&lt;/div&gt;
+            &lt;div class="e3"&gt;&lt;span&gt;&lt;/span&gt;--esp-3 · 12px&lt;/div&gt;
+            &lt;div class="e4"&gt;&lt;span&gt;&lt;/span&gt;--esp-4 · 16px&lt;/div&gt;
+            &lt;div class="e5"&gt;&lt;span&gt;&lt;/span&gt;--esp-5 · 24px&lt;/div&gt;
+            &lt;div class="e6"&gt;&lt;span&gt;&lt;/span&gt;--esp-6 · 40px&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;article class="articulo"&gt;
+            &lt;img src="https://picsum.photos/id/1018/800/400" alt="Paisaje de montaña"&gt;
+            &lt;span class="categoria"&gt;Viajes&lt;/span&gt;
+            &lt;h3&gt;Cinco miradores secretos del valle de Quillén&lt;/h3&gt;
+            &lt;p class="bajada"&gt;Rutas cortas, sin multitudes y con las mejores vistas al atardecer.&lt;/p&gt;
+            &lt;div class="meta"&gt;&lt;span&gt;Por Renata Ossa&lt;/span&gt;&lt;span&gt;·&lt;/span&gt;&lt;span&gt;6 min de lectura&lt;/span&gt;&lt;span&gt;·&lt;/span&gt;&lt;span&gt;12 nov 2026&lt;/span&gt;&lt;/div&gt;
+            &lt;p&gt;El valle esconde puntos panorámicos a menos de una hora a pie desde el pueblo. Llevamos tres temporadas recorriéndolos y elegimos los que valen la pena aunque tengas poco tiempo.&lt;/p&gt;
+            &lt;div class="etiquetas"&gt;&lt;span&gt;trekking&lt;/span&gt;&lt;span&gt;fotografía&lt;/span&gt;&lt;span&gt;escapadas&lt;/span&gt;&lt;/div&gt;
+        &lt;/article&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-calc" class="ejemplo">
@@ -935,6 +2378,128 @@ calc(var(--n) * 1deg)         número → grados
 repeat(var(--columnas), 1fr)  también funciona sin calc()</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Variables con calc()&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .avatares {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .avatar {
+            --tamano: 48px;
+            display: grid;
+            place-items: center;
+            width: var(--tamano);
+            height: var(--tamano);
+            border: calc(var(--tamano) / 16) solid #ddd6fe;
+            border-radius: 50%;
+            background: #7c3aed;
+            color: #ffffff;
+            font-size: calc(var(--tamano) * 0.4);
+            font-weight: 700;
+        }
+
+        .avatar.sm {
+            --tamano: 32px;
+        }
+
+        .avatar.lg {
+            --tamano: 72px;
+        }
+
+        .avatar.xl {
+            --tamano: 104px;
+        }
+
+        .galeria {
+            --columnas: 3;
+            --separacion: 8px;
+            display: grid;
+            grid-template-columns: repeat(var(--columnas), 1fr);
+            gap: var(--separacion);
+            margin-bottom: 20px;
+        }
+
+        .galeria.col-2 {
+            --columnas: 2;
+            --separacion: 12px;
+        }
+
+        .galeria.col-4 {
+            --columnas: 4;
+            --separacion: 4px;
+        }
+
+        .galeria img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: calc(var(--separacion) * 1.5);
+            object-fit: cover;
+        }
+
+        .rotulo {
+            margin: 0 0 6px;
+            font-family: "Courier New", monospace;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="avatares"&gt;
+        &lt;span class="avatar sm"&gt;AM&lt;/span&gt;
+        &lt;span class="avatar"&gt;JP&lt;/span&gt;
+        &lt;span class="avatar lg"&gt;CR&lt;/span&gt;
+        &lt;span class="avatar xl"&gt;VT&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;p class="rotulo"&gt;.galeria.col-2&lt;/p&gt;
+    &lt;div class="galeria col-2"&gt;
+        &lt;img src="https://picsum.photos/id/10/300/300" alt="Bosque"&gt;
+        &lt;img src="https://picsum.photos/id/11/300/300" alt="Lago"&gt;
+    &lt;/div&gt;
+    &lt;p class="rotulo"&gt;.galeria (3 por defecto)&lt;/p&gt;
+    &lt;div class="galeria"&gt;
+        &lt;img src="https://picsum.photos/id/12/300/300" alt="Costa"&gt;
+        &lt;img src="https://picsum.photos/id/13/300/300" alt="Playa"&gt;
+        &lt;img src="https://picsum.photos/id/14/300/300" alt="Mar"&gt;
+    &lt;/div&gt;
+    &lt;p class="rotulo"&gt;.galeria.col-4&lt;/p&gt;
+    &lt;div class="galeria col-4"&gt;
+        &lt;img src="https://picsum.photos/id/15/300/300" alt="Río"&gt;
+        &lt;img src="https://picsum.photos/id/16/300/300" alt="Montaña"&gt;
+        &lt;img src="https://picsum.photos/id/17/300/300" alt="Camino"&gt;
+        &lt;img src="https://picsum.photos/id/18/300/300" alt="Campo"&gt;
+        &lt;img src="https://picsum.photos/id/19/300/300" alt="Puente"&gt;
+        &lt;img src="https://picsum.photos/id/20/300/300" alt="Escritorio"&gt;
+        &lt;img src="https://picsum.photos/id/22/300/300" alt="Persona caminando"&gt;
+        &lt;img src="https://picsum.photos/id/24/300/300" alt="Libro"&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-consultas" class="ejemplo">
@@ -998,6 +2563,128 @@ NO funciona: usar variables EN la condición
 Los puntos de corte se escriben con números fijos.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Variables dentro de media y container queries&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .redimensionable {
+            container-type: inline-size;
+            width: 100%;
+            min-width: 240px;
+            max-width: 100%;
+            padding: 12px;
+            overflow: auto;
+            resize: horizontal;
+            border: 2px dashed #7c3aed;
+            border-radius: 8px;
+        }
+
+        .productos {
+            --columnas: 1;
+            --alto-img: 120px;
+            --texto-nombre: 0.95rem;
+            display: grid;
+            grid-template-columns: repeat(var(--columnas), 1fr);
+            gap: 12px;
+        }
+
+        @container (min-width: 480px) {
+            .productos {
+                --columnas: 2;
+            }
+
+            .indicador::after {
+                content: "--columnas: 2";
+            }
+        }
+
+        @container (min-width: 720px) {
+            .productos {
+                --columnas: 4;
+                --alto-img: 140px;
+            }
+
+            .indicador::after {
+                content: "--columnas: 4";
+            }
+        }
+
+        @media (min-width: 1100px) {
+            .productos {
+                --texto-nombre: 1.05rem;
+            }
+        }
+
+        .indicador {
+            margin-bottom: 10px;
+            color: #7c3aed;
+            font-family: "Courier New", monospace;
+            font-weight: 700;
+        }
+
+        .indicador::after {
+            content: "--columnas: 1";
+        }
+
+        .producto {
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            background: #ffffff;
+        }
+
+        .producto img {
+            display: block;
+            width: 100%;
+            height: var(--alto-img);
+            object-fit: cover;
+        }
+
+        .producto div {
+            padding: 10px;
+        }
+
+        .producto h3 {
+            margin: 0;
+            font-size: var(--texto-nombre);
+        }
+
+        .producto .precio {
+            color: #7c3aed;
+            font-weight: 800;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="redimensionable"&gt;
+        &lt;div class="indicador"&gt;&lt;/div&gt;
+        &lt;div class="productos"&gt;
+            &lt;div class="producto"&gt;&lt;img src="https://picsum.photos/id/26/400/300" alt="Accesorios de viaje"&gt;&lt;div&gt;&lt;h3&gt;Kit viajero&lt;/h3&gt;&lt;span class="precio"&gt;$29.990&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+            &lt;div class="producto"&gt;&lt;img src="https://picsum.photos/id/30/400/300" alt="Taza de cerámica"&gt;&lt;div&gt;&lt;h3&gt;Taza Nórdica&lt;/h3&gt;&lt;span class="precio"&gt;$8.500&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+            &lt;div class="producto"&gt;&lt;img src="https://picsum.photos/id/96/400/300" alt="Mochila"&gt;&lt;div&gt;&lt;h3&gt;Mochila Cumbre&lt;/h3&gt;&lt;span class="precio"&gt;$45.000&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+            &lt;div class="producto"&gt;&lt;img src="https://picsum.photos/id/119/400/300" alt="Computador portátil"&gt;&lt;div&gt;&lt;h3&gt;Soporte de notebook&lt;/h3&gt;&lt;span class="precio"&gt;$19.900&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-color-mix" class="ejemplo">
@@ -1059,6 +2746,149 @@ Los puntos de corte se escriben con números fijos.</pre>
 Compatible con Chrome 111+, Safari 16.2+, Firefox 113+.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Generar colores con color-mix()&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .tonos {
+            --color: #7c3aed;
+            display: flex;
+            margin-bottom: 20px;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .tonos span {
+            flex: 1;
+            padding: 20px 4px 6px;
+            font-family: "Courier New", monospace;
+            font-size: 0.7rem;
+            text-align: center;
+        }
+
+        .tonos span:nth-child(1) {
+            background: color-mix(in srgb, var(--color) 10%, white);
+        }
+
+        .tonos span:nth-child(2) {
+            background: color-mix(in srgb, var(--color) 30%, white);
+        }
+
+        .tonos span:nth-child(3) {
+            background: color-mix(in srgb, var(--color) 60%, white);
+        }
+
+        .tonos span:nth-child(4) {
+            background: var(--color);
+            color: #ffffff;
+        }
+
+        .tonos span:nth-child(5) {
+            background: color-mix(in srgb, var(--color) 70%, black);
+            color: #ffffff;
+        }
+
+        .tonos span:nth-child(6) {
+            background: color-mix(in srgb, var(--color) 40%, black);
+            color: #ffffff;
+        }
+
+        .categorias {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .categoria {
+            --color: #7c3aed;
+            padding: 14px;
+            border: 1px solid color-mix(in srgb, var(--color) 35%, white);
+            border-radius: 10px;
+            background: color-mix(in srgb, var(--color) 10%, white);
+            color: color-mix(in srgb, var(--color) 75%, black);
+        }
+
+        .diseno {
+            --color: #db2777;
+        }
+
+        .backend {
+            --color: #2563eb;
+        }
+
+        .marketing {
+            --color: #ea580c;
+        }
+
+        .soporte {
+            --color: #059669;
+        }
+
+        .categoria strong {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .categoria strong::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--color);
+        }
+
+        .categoria p {
+            margin: 6px 0 10px;
+            font-size: 0.85rem;
+        }
+
+        .contador {
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--color);
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="tonos"&gt;
+        &lt;span&gt;10% blanco&lt;/span&gt;
+        &lt;span&gt;30%&lt;/span&gt;
+        &lt;span&gt;60%&lt;/span&gt;
+        &lt;span&gt;--color&lt;/span&gt;
+        &lt;span&gt;70% negro&lt;/span&gt;
+        &lt;span&gt;40%&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="categorias"&gt;
+        &lt;div class="categoria diseno"&gt;&lt;strong&gt;Diseño&lt;/strong&gt;&lt;p&gt;Pantallas de la app y guía de estilos.&lt;/p&gt;&lt;span class="contador"&gt;12 tareas&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="categoria backend"&gt;&lt;strong&gt;Backend&lt;/strong&gt;&lt;p&gt;API de pagos y notificaciones.&lt;/p&gt;&lt;span class="contador"&gt;8 tareas&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="categoria marketing"&gt;&lt;strong&gt;Marketing&lt;/strong&gt;&lt;p&gt;Campaña de lanzamiento de verano.&lt;/p&gt;&lt;span class="contador"&gt;5 tareas&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="categoria soporte"&gt;&lt;strong&gt;Soporte&lt;/strong&gt;&lt;p&gt;Preguntas frecuentes y tickets.&lt;/p&gt;&lt;span class="contador"&gt;17 tareas&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="categoria"&gt;&lt;strong&gt;General&lt;/strong&gt;&lt;p&gt;Reuniones y documentación interna.&lt;/p&gt;&lt;span class="contador"&gt;3 tareas&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-alertas" class="ejemplo">
@@ -1109,6 +2939,88 @@ hsl(215 70% 45%)  borde e ícono
 hsl(215 60% 22%)  texto oscuro</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Alertas que generan su color con hsl()&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .alerta {
+            --h: 215;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+            padding: 14px 16px;
+            border-left: 5px solid hsl(var(--h) 70% 45%);
+            border-radius: 8px;
+            background: hsl(var(--h) 90% 96%);
+            color: hsl(var(--h) 60% 22%);
+        }
+
+        .exito {
+            --h: 142;
+        }
+
+        .aviso {
+            --h: 38;
+        }
+
+        .error {
+            --h: 0;
+        }
+
+        .novedad {
+            --h: 270;
+        }
+
+        .icono {
+            display: grid;
+            flex: none;
+            place-items: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: hsl(var(--h) 70% 45%);
+            color: #ffffff;
+            font-weight: 800;
+        }
+
+        .alerta p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .alerta a {
+            color: hsl(var(--h) 70% 35%);
+            font-weight: 700;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="alerta"&gt;&lt;span class="icono"&gt;i&lt;/span&gt;&lt;div&gt;&lt;strong&gt;Mantención programada&lt;/strong&gt;&lt;p&gt;El sábado de 02:00 a 04:00 el portal no estará disponible. &lt;a href="#ej-alertas"&gt;Más información&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="alerta exito"&gt;&lt;span class="icono"&gt;✓&lt;/span&gt;&lt;div&gt;&lt;strong&gt;Pago recibido&lt;/strong&gt;&lt;p&gt;Tu pedido #4821 está confirmado y llegará el jueves.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="alerta aviso"&gt;&lt;span class="icono"&gt;!&lt;/span&gt;&lt;div&gt;&lt;strong&gt;Tu plan vence en 3 días&lt;/strong&gt;&lt;p&gt;Renueva ahora para no perder tus proyectos. &lt;a href="#ej-alertas"&gt;Renovar&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="alerta error"&gt;&lt;span class="icono"&gt;×&lt;/span&gt;&lt;div&gt;&lt;strong&gt;No pudimos guardar los cambios&lt;/strong&gt;&lt;p&gt;Revisa tu conexión e inténtalo otra vez.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="alerta novedad"&gt;&lt;span class="icono"&gt;★&lt;/span&gt;&lt;div&gt;&lt;strong&gt;Novedad: exportar a PDF&lt;/strong&gt;&lt;p&gt;Ya puedes descargar tus informes con un clic.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-medidores" class="ejemplo">
@@ -1193,6 +3105,232 @@ con la forma de las letras ★★★★★.
       aria-label="4.5 de 5 estrellas"&gt;★★★★★&lt;/span&gt;</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Barras de progreso, gráfico y estrellas&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .v-15 {
+            --valor: 15;
+        }
+
+        .v-30 {
+            --valor: 30;
+        }
+
+        .v-40 {
+            --valor: 40;
+        }
+
+        .v-45 {
+            --valor: 45;
+        }
+
+        .v-55 {
+            --valor: 55;
+        }
+
+        .v-60 {
+            --valor: 60;
+        }
+
+        .v-70 {
+            --valor: 70;
+        }
+
+        .v-80 {
+            --valor: 80;
+        }
+
+        .v-90 {
+            --valor: 90;
+        }
+
+        .v-100 {
+            --valor: 100;
+        }
+
+        .bloques {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        h3 {
+            margin: 0 0 12px;
+            font-size: 1rem;
+        }
+
+        .tarea {
+            margin-bottom: 14px;
+        }
+
+        .cabecera {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+            font-size: 0.9rem;
+        }
+
+        .cabecera::after {
+            counter-reset: porcentaje var(--valor);
+            content: counter(porcentaje) "%";
+            color: #7c3aed;
+            font-weight: 700;
+        }
+
+        .barra {
+            height: 10px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: #ede9fe;
+        }
+
+        .barra span {
+            display: block;
+            width: calc(var(--valor) * 1%);
+            height: 100%;
+            border-radius: inherit;
+            background: #7c3aed;
+        }
+
+        .grafico {
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            height: 180px;
+            padding-top: 24px;
+            border-bottom: 2px solid #d1d5db;
+        }
+
+        .grafico div {
+            position: relative;
+            flex: 1;
+            height: calc(var(--valor) * 1%);
+            border-radius: 6px 6px 0 0;
+            background: linear-gradient(#a78bfa, #7c3aed);
+        }
+
+        .grafico div::after {
+            counter-reset: valor var(--valor);
+            content: counter(valor);
+            position: absolute;
+            top: -20px;
+            right: 0;
+            left: 0;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .meses {
+            display: flex;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .meses span {
+            flex: 1;
+            color: #6b7280;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        .c-5 {
+            --calificacion: 5;
+        }
+
+        .c-4-5 {
+            --calificacion: 4.5;
+        }
+
+        .c-3-5 {
+            --calificacion: 3.5;
+        }
+
+        .c-2 {
+            --calificacion: 2;
+        }
+
+        .resenas {
+            display: grid;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .resena {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+        }
+
+        .resena strong {
+            flex: 1 1 160px;
+        }
+
+        .estrellas {
+            --calificacion: 0;
+            display: inline-block;
+            background: linear-gradient(90deg, #f59e0b calc(var(--calificacion) / 5 * 100%), #d1d5db 0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="bloques"&gt;
+        &lt;div&gt;
+            &lt;h3&gt;Avance del curso&lt;/h3&gt;
+            &lt;div class="tarea v-100"&gt;&lt;div class="cabecera"&gt;&lt;span&gt;HTML&lt;/span&gt;&lt;/div&gt;&lt;div class="barra"&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+            &lt;div class="tarea v-80"&gt;&lt;div class="cabecera"&gt;&lt;span&gt;CSS&lt;/span&gt;&lt;/div&gt;&lt;div class="barra"&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+            &lt;div class="tarea v-45"&gt;&lt;div class="cabecera"&gt;&lt;span&gt;JavaScript&lt;/span&gt;&lt;/div&gt;&lt;div class="barra"&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+            &lt;div class="tarea v-15"&gt;&lt;div class="cabecera"&gt;&lt;span&gt;Proyecto final&lt;/span&gt;&lt;/div&gt;&lt;div class="barra"&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+            &lt;h3&gt;Ventas por mes (millones)&lt;/h3&gt;
+            &lt;div class="grafico"&gt;
+                &lt;div class="v-30"&gt;&lt;/div&gt;
+                &lt;div class="v-55"&gt;&lt;/div&gt;
+                &lt;div class="v-40"&gt;&lt;/div&gt;
+                &lt;div class="v-70"&gt;&lt;/div&gt;
+                &lt;div class="v-90"&gt;&lt;/div&gt;
+                &lt;div class="v-60"&gt;&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class="meses"&gt;&lt;span&gt;Jun&lt;/span&gt;&lt;span&gt;Jul&lt;/span&gt;&lt;span&gt;Ago&lt;/span&gt;&lt;span&gt;Sep&lt;/span&gt;&lt;span&gt;Oct&lt;/span&gt;&lt;span&gt;Nov&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="resenas"&gt;
+        &lt;div class="resena"&gt;&lt;strong&gt;Hostal Las Gaviotas&lt;/strong&gt;&lt;span class="estrellas c-5" role="img" aria-label="5 de 5 estrellas"&gt;★★★★★&lt;/span&gt;&lt;span&gt;5.0&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="resena"&gt;&lt;strong&gt;Cabañas Pino Azul&lt;/strong&gt;&lt;span class="estrellas c-4-5" role="img" aria-label="4.5 de 5 estrellas"&gt;★★★★★&lt;/span&gt;&lt;span&gt;4.5&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="resena"&gt;&lt;strong&gt;Hotel Plaza Arcilla&lt;/strong&gt;&lt;span class="estrellas c-3-5" role="img" aria-label="3.5 de 5 estrellas"&gt;★★★★★&lt;/span&gt;&lt;span&gt;3.5&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="resena"&gt;&lt;strong&gt;Motel Ruta 9&lt;/strong&gt;&lt;span class="estrellas c-2" role="img" aria-label="2 de 5 estrellas"&gt;★★★★★&lt;/span&gt;&lt;span&gt;2.0&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-perfil" class="ejemplo">
@@ -1276,6 +3414,151 @@ En una app real el color viene de la base de datos
 y JavaScript lo escribe en la variable del elemento.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Tarjeta de perfil con color personalizable&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .perfiles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .perfil {
+            --color-acento: #7c3aed;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            background: #ffffff;
+            text-align: center;
+        }
+
+        .usuario-marta {
+            --color-acento: #0891b2;
+        }
+
+        .usuario-tomas {
+            --color-acento: #ea580c;
+        }
+
+        .usuario-lucia {
+            --color-acento: #db2777;
+        }
+
+        .portada {
+            height: 70px;
+            background: linear-gradient(135deg, var(--color-acento), color-mix(in srgb, var(--color-acento) 40%, white));
+        }
+
+        .perfil img {
+            display: block;
+            width: 84px;
+            height: 84px;
+            margin: -42px auto 0;
+            border: 4px solid var(--color-acento);
+            border-radius: 50%;
+            background: #ffffff;
+            object-fit: cover;
+        }
+
+        .perfil h3 {
+            margin: 4px 0 0;
+        }
+
+        .rol {
+            margin: 0;
+            color: var(--color-acento);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 12px;
+            padding: 12px;
+            border-top: 1px solid #f3f4f6;
+        }
+
+        .stats strong {
+            display: block;
+            font-size: 1.1rem;
+        }
+
+        .stats span {
+            color: #6b7280;
+            font-size: 0.75rem;
+        }
+
+        .perfil button {
+            width: calc(100% - 32px);
+            margin: 0 16px 16px;
+            padding: 10px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--color-acento);
+            color: #ffffff;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="perfiles"&gt;
+        &lt;article class="perfil"&gt;
+            &lt;div class="portada"&gt;&lt;/div&gt;
+            &lt;img src="https://picsum.photos/id/64/168/168" alt="Foto de Inés Vidal"&gt;
+            &lt;h3&gt;Inés Vidal&lt;/h3&gt;
+            &lt;p class="rol"&gt;Diseñadora UX&lt;/p&gt;
+            &lt;div class="stats"&gt;&lt;div&gt;&lt;strong&gt;48&lt;/strong&gt;&lt;span&gt;Proyectos&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;strong&gt;1,2k&lt;/strong&gt;&lt;span&gt;Seguidores&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+            &lt;button type="button"&gt;Seguir&lt;/button&gt;
+        &lt;/article&gt;
+        &lt;article class="perfil usuario-marta"&gt;
+            &lt;div class="portada"&gt;&lt;/div&gt;
+            &lt;img src="https://picsum.photos/id/1027/168/168" alt="Foto de Marta Quiroga"&gt;
+            &lt;h3&gt;Marta Quiroga&lt;/h3&gt;
+            &lt;p class="rol"&gt;Fotógrafa&lt;/p&gt;
+            &lt;div class="stats"&gt;&lt;div&gt;&lt;strong&gt;132&lt;/strong&gt;&lt;span&gt;Fotos&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;strong&gt;3,4k&lt;/strong&gt;&lt;span&gt;Seguidores&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+            &lt;button type="button"&gt;Seguir&lt;/button&gt;
+        &lt;/article&gt;
+        &lt;article class="perfil usuario-tomas"&gt;
+            &lt;div class="portada"&gt;&lt;/div&gt;
+            &lt;img src="https://picsum.photos/id/91/168/168" alt="Foto de Tomás Leiva"&gt;
+            &lt;h3&gt;Tomás Leiva&lt;/h3&gt;
+            &lt;p class="rol"&gt;Desarrollador web&lt;/p&gt;
+            &lt;div class="stats"&gt;&lt;div&gt;&lt;strong&gt;27&lt;/strong&gt;&lt;span&gt;Repos&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;strong&gt;860&lt;/strong&gt;&lt;span&gt;Seguidores&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+            &lt;button type="button"&gt;Seguir&lt;/button&gt;
+        &lt;/article&gt;
+        &lt;article class="perfil usuario-lucia"&gt;
+            &lt;div class="portada"&gt;&lt;/div&gt;
+            &lt;img src="https://picsum.photos/id/1005/168/168" alt="Foto de Lucía Ferrada"&gt;
+            &lt;h3&gt;Lucía Ferrada&lt;/h3&gt;
+            &lt;p class="rol"&gt;Chef pastelera&lt;/p&gt;
+            &lt;div class="stats"&gt;&lt;div&gt;&lt;strong&gt;95&lt;/strong&gt;&lt;span&gt;Recetas&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;strong&gt;12k&lt;/strong&gt;&lt;span&gt;Seguidores&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+            &lt;button type="button"&gt;Seguir&lt;/button&gt;
+        &lt;/article&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-tokens" class="ejemplo">
@@ -1374,6 +3657,225 @@ Nomenclatura habitual:
 --color-primario-500   --radio-lg   --sombra-md</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Design tokens: el sistema de diseño Prisma&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .sistema {
+            --color-primario-100: #ede9fe;
+            --color-primario-500: #7c3aed;
+            --color-primario-700: #5b21b6;
+            --color-gris-100: #f3f4f6;
+            --color-gris-700: #374151;
+            --color-exito: #16a34a;
+            --color-error: #dc2626;
+            --radio-sm: 4px;
+            --radio-md: 8px;
+            --radio-lg: 16px;
+            --sombra-sm: 0 1px 2px rgb(0 0 0 / 0.1);
+            --sombra-md: 0 4px 12px rgb(0 0 0 / 0.12);
+            --sombra-lg: 0 12px 32px rgb(0 0 0 / 0.18);
+            --fuente-titulo: Georgia, "Times New Roman", serif;
+            --fuente-mono: "Courier New", monospace;
+        }
+
+        .tabla-scroll {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th,
+        td {
+            padding: 8px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        td:first-child {
+            font-family: var(--fuente-mono);
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+
+        .muestra {
+            display: block;
+            width: 64px;
+            height: 32px;
+            border: 1px solid #e5e7eb;
+            border-radius: var(--radio-sm);
+        }
+
+        .m-p100 {
+            background: var(--color-primario-100);
+        }
+
+        .m-p500 {
+            background: var(--color-primario-500);
+        }
+
+        .m-p700 {
+            background: var(--color-primario-700);
+        }
+
+        .m-g100 {
+            background: var(--color-gris-100);
+        }
+
+        .m-g700 {
+            background: var(--color-gris-700);
+        }
+
+        .m-exito {
+            background: var(--color-exito);
+        }
+
+        .m-error {
+            background: var(--color-error);
+        }
+
+        .m-radio-sm {
+            border: 2px solid var(--color-primario-500);
+            border-radius: var(--radio-sm);
+        }
+
+        .m-radio-md {
+            border: 2px solid var(--color-primario-500);
+            border-radius: var(--radio-md);
+        }
+
+        .m-radio-lg {
+            border: 2px solid var(--color-primario-500);
+            border-radius: var(--radio-lg);
+        }
+
+        .m-sombra-sm {
+            border-color: transparent;
+            box-shadow: var(--sombra-sm);
+        }
+
+        .m-sombra-md {
+            border-color: transparent;
+            box-shadow: var(--sombra-md);
+        }
+
+        .m-sombra-lg {
+            border-color: transparent;
+            box-shadow: var(--sombra-lg);
+        }
+
+        .m-titulo {
+            font-family: var(--fuente-titulo);
+            font-size: 1.3rem;
+        }
+
+        .m-mono {
+            font-family: var(--fuente-mono);
+        }
+
+        .tarjeta-ds {
+            display: grid;
+            gap: 10px;
+            max-width: 340px;
+            margin-top: 24px;
+            padding: 20px;
+            border-radius: var(--radio-lg);
+            background: #ffffff;
+            box-shadow: var(--sombra-lg);
+        }
+
+        .tarjeta-ds h3 {
+            margin: 0;
+            color: var(--color-primario-700);
+            font-family: var(--fuente-titulo);
+        }
+
+        .tarjeta-ds p {
+            margin: 0;
+            color: var(--color-gris-700);
+        }
+
+        .tarjeta-ds .estado {
+            justify-self: start;
+            padding: 2px 10px;
+            border-radius: var(--radio-sm);
+            background: var(--color-primario-100);
+            color: var(--color-primario-700);
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .tarjeta-ds button {
+            padding: 10px 18px;
+            border: 0;
+            border-radius: var(--radio-md);
+            background: var(--color-primario-500);
+            color: #ffffff;
+            box-shadow: var(--sombra-md);
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="sistema"&gt;
+        &lt;div class="tabla-scroll"&gt;
+            &lt;table&gt;
+                &lt;thead&gt;
+                    &lt;tr&gt;&lt;th&gt;Token&lt;/th&gt;&lt;th&gt;Valor&lt;/th&gt;&lt;th&gt;Muestra&lt;/th&gt;&lt;th&gt;Uso&lt;/th&gt;&lt;/tr&gt;
+                &lt;/thead&gt;
+                &lt;tbody&gt;
+                    &lt;tr&gt;&lt;td&gt;--color-primario-100&lt;/td&gt;&lt;td&gt;#ede9fe&lt;/td&gt;&lt;td&gt;&lt;span class="muestra m-p100"&gt;&lt;/span&gt;&lt;/td&gt;&lt;td&gt;fondos suaves&lt;/td&gt;&lt;/tr&gt;
+                    &lt;tr&gt;&lt;td&gt;--color-primario-500&lt;/td&gt;&lt;td&gt;#7c3aed&lt;/td&gt;&lt;td&gt;&lt;span class="muestra m-p500"&gt;&lt;/span&gt;&lt;/td&gt;&lt;td&gt;botones, enlaces&lt;/td&gt;&lt;/tr&gt;
+                    &lt;tr&gt;&lt;td&gt;--color-primario-700&lt;/td&gt;&lt;td&gt;#5b21b6&lt;/td&gt;&lt;td&gt;&lt;span class="muestra m-p700"&gt;&lt;/span&gt;&lt;/td&gt;&lt;td&gt;títulos, hover&lt;/td&gt;&lt;/tr&gt;
+                    &lt;tr&gt;&lt;td&gt;--color-gris-100&lt;/td&gt;&lt;td&gt;#f3f4f6&lt;/td&gt;&lt;td&gt;&lt;span class="muestra m-g100"&gt;&lt;/span&gt;&lt;/td&gt;&lt;td&gt;fondos de sección&lt;/td&gt;&lt;/tr&gt;
+                    &lt;tr&gt;&lt;td&gt;--color-gris-700&lt;/td&gt;&lt;td&gt;#374151&lt;/td&gt;&lt;td&gt;&lt;span class="muestra m-g700"&gt;&lt;/span&gt;&lt;/td&gt;&lt;td&gt;texto&lt;/td&gt;&lt;/tr&gt;
+                    &lt;tr&gt;&lt;td&gt;--color-exito&lt;/td&gt;&lt;td&gt;#16a34a&lt;/td&gt;&lt;td&gt;&lt;span class="muestra m-exito"&gt;&lt;/span&gt;&lt;/td&gt;&lt;td&gt;confirmaciones&lt;/td&gt;&lt;/tr&gt;
+                    &lt;tr&gt;&lt;td&gt;--color-error&lt;/td&gt;&lt;td&gt;#dc2626&lt;/td&gt;&lt;td&gt;&lt;span class="muestra m-error"&gt;&lt;/span&gt;&lt;/td&gt;&lt;td&gt;errores&lt;/td&gt;&lt;/tr&gt;
+                    &lt;tr&gt;&lt;td&gt;--radio-sm&lt;/td&gt;&lt;td&gt;4px&lt;/td&gt;&lt;td&gt;&lt;span class="muestra m-radio-sm"&gt;&lt;/span&gt;&lt;/td&gt;&lt;td&gt;insignias, campos&lt;/td&gt;&lt;/tr&gt;
+                    &lt;tr&gt;&lt;td&gt;--radio-md&lt;/td&gt;&lt;td&gt;8px&lt;/td&gt;&lt;td&gt;&lt;span class="muestra m-radio-md"&gt;&lt;/span&gt;&lt;/td&gt;&lt;td&gt;botones&lt;/td&gt;&lt;/tr&gt;
+                    &lt;tr&gt;&lt;td&gt;--radio-lg&lt;/td&gt;&lt;td&gt;16px&lt;/td&gt;&lt;td&gt;&lt;span class="muestra m-radio-lg"&gt;&lt;/span&gt;&lt;/td&gt;&lt;td&gt;tarjetas, modales&lt;/td&gt;&lt;/tr&gt;
+                    &lt;tr&gt;&lt;td&gt;--sombra-sm&lt;/td&gt;&lt;td&gt;0 1px 2px&lt;/td&gt;&lt;td&gt;&lt;span class="muestra m-sombra-sm"&gt;&lt;/span&gt;&lt;/td&gt;&lt;td&gt;campos&lt;/td&gt;&lt;/tr&gt;
+                    &lt;tr&gt;&lt;td&gt;--sombra-md&lt;/td&gt;&lt;td&gt;0 4px 12px&lt;/td&gt;&lt;td&gt;&lt;span class="muestra m-sombra-md"&gt;&lt;/span&gt;&lt;/td&gt;&lt;td&gt;botones&lt;/td&gt;&lt;/tr&gt;
+                    &lt;tr&gt;&lt;td&gt;--sombra-lg&lt;/td&gt;&lt;td&gt;0 12px 32px&lt;/td&gt;&lt;td&gt;&lt;span class="muestra m-sombra-lg"&gt;&lt;/span&gt;&lt;/td&gt;&lt;td&gt;tarjetas flotantes&lt;/td&gt;&lt;/tr&gt;
+                    &lt;tr&gt;&lt;td&gt;--fuente-titulo&lt;/td&gt;&lt;td&gt;Georgia, serif&lt;/td&gt;&lt;td&gt;&lt;span class="m-titulo"&gt;Aa&lt;/span&gt;&lt;/td&gt;&lt;td&gt;títulos&lt;/td&gt;&lt;/tr&gt;
+                    &lt;tr&gt;&lt;td&gt;--fuente-mono&lt;/td&gt;&lt;td&gt;Courier New&lt;/td&gt;&lt;td&gt;&lt;span class="m-mono"&gt;0123&lt;/span&gt;&lt;/td&gt;&lt;td&gt;código, cifras&lt;/td&gt;&lt;/tr&gt;
+                &lt;/tbody&gt;
+            &lt;/table&gt;
+        &lt;/div&gt;
+        &lt;div class="tarjeta-ds"&gt;
+            &lt;span class="estado"&gt;Beta&lt;/span&gt;
+            &lt;h3&gt;Componente hecho solo con tokens&lt;/h3&gt;
+            &lt;p&gt;Ningún color, radio ni sombra está escrito a mano: todo sale de la tabla de arriba.&lt;/p&gt;
+            &lt;button type="button"&gt;Probar ahora&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-property" class="ejemplo">
@@ -1474,6 +3976,171 @@ Firefox 128+. En navegadores antiguos la animación
 no corre, pero la página se sigue viendo bien.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Animar variables con @property&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        @property --giro {
+            syntax: "&lt;angle&gt;";
+            inherits: false;
+            initial-value: 0deg;
+        }
+
+        @property --cifra {
+            syntax: "&lt;integer&gt;";
+            inherits: false;
+            initial-value: 0;
+        }
+
+        @property --mezcla {
+            syntax: "&lt;color&gt;";
+            inherits: false;
+            initial-value: #7c3aed;
+        }
+
+        @keyframes girar-borde {
+            to {
+                --giro: 360deg;
+            }
+        }
+
+        @keyframes contar-ventas {
+            from {
+                --cifra: 0;
+            }
+
+            to {
+                --cifra: 1250;
+            }
+        }
+
+        .escena {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            align-items: center;
+        }
+
+        .tarjeta-promo {
+            padding: 3px;
+            border-radius: 16px;
+            background: conic-gradient(from var(--giro), #7c3aed, #db2777, #f59e0b, #7c3aed);
+            animation: girar-borde 4s linear infinite;
+        }
+
+        .tarjeta-promo &gt; div {
+            padding: 20px;
+            border-radius: 13px;
+            background: #ffffff;
+        }
+
+        .tarjeta-promo h3 {
+            margin: 0 0 4px;
+        }
+
+        .tarjeta-promo p {
+            margin: 0;
+            color: #6b7280;
+        }
+
+        .contador {
+            counter-reset: cifra var(--cifra);
+            color: #7c3aed;
+            font-size: 2.5rem;
+            font-weight: 800;
+            animation: contar-ventas 3s ease-out infinite alternate;
+        }
+
+        .contador::after {
+            content: counter(cifra);
+        }
+
+        .botones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn-salto,
+        .btn-suave {
+            padding: 12px 20px;
+            border: 0;
+            border-radius: 10px;
+            color: #ffffff;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-salto {
+            --sin-registrar: #7c3aed;
+            background: linear-gradient(135deg, var(--sin-registrar), #db2777);
+            transition: --sin-registrar 0.6s;
+        }
+
+        .btn-salto:hover {
+            --sin-registrar: #0891b2;
+        }
+
+        .btn-suave {
+            background: linear-gradient(135deg, var(--mezcla), #db2777);
+            transition: --mezcla 0.6s;
+        }
+
+        .btn-suave:hover {
+            --mezcla: #0891b2;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .tarjeta-promo,
+            .contador {
+                animation: none;
+            }
+
+            .contador {
+                --cifra: 1250;
+            }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="escena"&gt;
+        &lt;div class="tarjeta-promo"&gt;
+            &lt;div&gt;
+                &lt;h3&gt;Cyber Día Nimbo&lt;/h3&gt;
+                &lt;p&gt;Hasta 40% de descuento en toda la tienda, solo por 24 horas.&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+            &lt;div class="contador"&gt;&lt;/div&gt;
+            &lt;p&gt;pedidos entregados este mes&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="botones"&gt;
+        &lt;button type="button" class="btn-salto"&gt;Sin @property (salta)&lt;/button&gt;
+        &lt;button type="button" class="btn-suave"&gt;Con @property (suave)&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
     </main>
 

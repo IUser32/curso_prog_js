@@ -100,6 +100,36 @@ Mal:  "Haz clic aquí"
 Bien: "Índice del curso"</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Enlaces internos: navegar dentro del mismo sitio&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;p&gt;Continúa con el curso:&lt;/p&gt;
+    &lt;p&gt;&lt;a href="index.html" title="Lista de todas las lecciones"&gt;Índice del curso&lt;/a&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;a href="02-texto.html" title="Lección anterior"&gt;Repasar: etiquetas de texto&lt;/a&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;a href="05-formularios.html" title="Lección 05"&gt;Ir directamente a formularios&lt;/a&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-externos" class="ejemplo">
@@ -135,6 +165,39 @@ noopener    la página nueva no controla la tuya
 noreferrer  no envía de qué página vienes</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Enlaces externos: recursos recomendados&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h3&gt;Recursos para estudiar en casa&lt;/h3&gt;
+    &lt;ul&gt;
+        &lt;li&gt;&lt;a href="https://developer.mozilla.org/es/docs/Web/HTML" target="_blank" rel="noopener noreferrer"&gt;Referencia de HTML en MDN&lt;/a&gt; (abre una pestaña nueva)&lt;/li&gt;
+        &lt;li&gt;&lt;a href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer"&gt;Validador oficial de HTML del W3C&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="https://caniuse.com/" target="_blank" rel="noopener noreferrer"&gt;Can I use: compatibilidad entre navegadores&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="https://es.wikipedia.org/wiki/HTML"&gt;HTML en Wikipedia&lt;/a&gt; (se abre en esta misma pestaña)&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-anclas" class="ejemplo">
@@ -184,6 +247,47 @@ noreferrer  no envía de qué página vienes</pre>
 - href="#" solo vuelve al principio de la página.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Anclas: índice de contenidos de unos términos y condiciones&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h3 id="tyc-inicio"&gt;Términos y condiciones de TiendaEjemplo&lt;/h3&gt;
+    &lt;nav aria-label="Contenido de los términos"&gt;
+        &lt;ol&gt;
+            &lt;li&gt;&lt;a href="#tyc-compras"&gt;Compras y pagos&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#tyc-envios"&gt;Envíos&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#tyc-devoluciones"&gt;Devoluciones&lt;/a&gt;&lt;/li&gt;
+        &lt;/ol&gt;
+    &lt;/nav&gt;
+    &lt;h4 id="tyc-compras"&gt;1. Compras y pagos&lt;/h4&gt;
+    &lt;p&gt;Aceptamos tarjeta de crédito, débito y transferencia. El cargo se realiza al confirmar el pedido.&lt;/p&gt;
+    &lt;h4 id="tyc-envios"&gt;2. Envíos&lt;/h4&gt;
+    &lt;p&gt;Los pedidos se entregan en un plazo de 3 a 5 días hábiles. El envío es gratis a partir de 50 €.&lt;/p&gt;
+    &lt;h4 id="tyc-devoluciones"&gt;3. Devoluciones&lt;/h4&gt;
+    &lt;p&gt;Tienes 30 días para devolver un producto sin usar y en su caja original.&lt;/p&gt;
+    &lt;p&gt;&lt;a href="#tyc-inicio"&gt;Volver al inicio de los términos&lt;/a&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-otra-pagina" class="ejemplo">
@@ -212,6 +316,38 @@ noreferrer  no envía de qué página vienes</pre>
 └──── página ────────┘  └ sección ┘</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Enlace a una sección de otra página&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h3&gt;Repasa antes de seguir&lt;/h3&gt;
+    &lt;ul&gt;
+        &lt;li&gt;&lt;a href="01-estructura.html#teoria"&gt;Teoría de la estructura básica de un documento&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="08-css-selectores.html#ej-faq"&gt;Preguntas frecuentes con :target (lección 08)&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="https://developer.mozilla.org/es/docs/Web/HTML/Element/a#atributos" target="_blank" rel="noopener noreferrer"&gt;Atributos del elemento a en MDN&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-contacto" class="ejemplo">
@@ -266,6 +402,42 @@ tel: y wa.me usan el número completo
 con código de país y sin espacios.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Correo, teléfono, SMS y WhatsApp: tarjeta de contacto de una pizzería&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h3&gt;Pizzería La Esquina&lt;/h3&gt;
+    &lt;p&gt;Calle Falsa 123, Ciudad Ejemplo&lt;/p&gt;
+    &lt;ul&gt;
+        &lt;li&gt;Correo: &lt;a href="mailto:reservas@example.com"&gt;reservas@example.com&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="mailto:reservas@example.com?subject=Reserva%20de%20mesa&amp;amp;body=Hola%2C%20quiero%20reservar%20una%20mesa%20para%204%20personas."&gt;Reservar mesa por correo (con asunto y mensaje ya escritos)&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="mailto:pedidos@example.com?cc=gerencia@example.com&amp;amp;subject=Pedido%20para%20eventos"&gt;Pedidos para eventos (con copia a gerencia)&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;Teléfono: &lt;a href="tel:+525555550101"&gt;+52 55 5555 0101&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="sms:+525555550101?body=Quiero%20hacer%20un%20pedido"&gt;Enviar un SMS&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="https://wa.me/525555550101?text=Hola%2C%20quiero%20ver%20el%20men%C3%BA" target="_blank" rel="noopener noreferrer"&gt;Escribir por WhatsApp&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-descarga" class="ejemplo">
@@ -298,6 +470,38 @@ con código de país y sin espacios.</pre>
   el navegador puede ignorarlo.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Descargar archivos: zona de materiales&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h3&gt;Materiales de la clase&lt;/h3&gt;
+    &lt;ul&gt;
+        &lt;li&gt;&lt;a href="assets/imgs/pic_trulli.jpg"&gt;Ver la foto de los trulli&lt;/a&gt; (se abre en el navegador)&lt;/li&gt;
+        &lt;li&gt;&lt;a href="assets/imgs/pic_trulli.jpg" download&gt;Descargar la foto&lt;/a&gt; (JPG, 500 × 333 px)&lt;/li&gt;
+        &lt;li&gt;&lt;a href="assets/imgs/pic_trulli.jpg" download="trulli-alberobello.jpg"&gt;Descargar con otro nombre: trulli-alberobello.jpg&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-rutas" class="ejemplo">
@@ -343,6 +547,50 @@ con código de país y sin espacios.</pre>
 &lt;a href="/contacto.html"&gt;          desde la raíz del dominio</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Rutas relativas y absolutas&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+                    &lt;pre&gt;mi-sitio/
+    ├── index.html
+    ├── contacto.html
+    ├── css/
+    │   └── estilos.css
+    ├── imgs/
+    │   └── logo.png
+    └── blog/
+        ├── articulo.html
+        └── fotos/
+            └── playa.jpg&lt;/pre&gt;
+                    &lt;p&gt;Desde esta misma página, estas rutas relativas funcionan:&lt;/p&gt;
+                    &lt;ul&gt;
+                        &lt;li&gt;&lt;a href="index.html"&gt;index.html&lt;/a&gt;: archivo en la misma carpeta&lt;/li&gt;
+                        &lt;li&gt;&lt;a href="./02-texto.html"&gt;./02-texto.html&lt;/a&gt;: el &lt;code&gt;./&lt;/code&gt; también significa "esta carpeta"&lt;/li&gt;
+                        &lt;li&gt;&lt;a href="assets/imgs/pic_trulli.jpg"&gt;assets/imgs/pic_trulli.jpg&lt;/a&gt;: entra en dos subcarpetas&lt;/li&gt;
+                        &lt;li&gt;&lt;a href="https://www.example.com/blog/articulo.html"&gt;https://www.example.com/blog/articulo.html&lt;/a&gt;: ruta absoluta&lt;/li&gt;
+                    &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-enlace-imagen" class="ejemplo">
@@ -375,6 +623,42 @@ con código de país y sin espacios.</pre>
 &lt;/a&gt;</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Imagen como enlace: logotipo y banner de oferta&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;p&gt;
+        &lt;a href="index.html" title="Volver a la página principal"&gt;
+            &lt;img src="https://picsum.photos/id/1/120/60" alt="Inicio del curso" width="120" height="60"&gt;
+        &lt;/a&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+        &lt;a href="#ej-galeria" title="Ver la galería de esta lección"&gt;
+            &lt;img src="https://picsum.photos/id/29/400/120" alt="Ver la galería de paisajes" width="400" height="120"&gt;
+        &lt;/a&gt;
+    &lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-compras" class="ejemplo">
@@ -413,6 +697,41 @@ con código de país y sin espacios.</pre>
 - enlaces del pie de página</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Lista sin orden: la lista del supermercado&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h3&gt;Compras del sábado&lt;/h3&gt;
+    &lt;ul&gt;
+        &lt;li&gt;Manzanas&lt;/li&gt;
+        &lt;li&gt;Peras&lt;/li&gt;
+        &lt;li&gt;Naranjas&lt;/li&gt;
+        &lt;li&gt;Leche &lt;em&gt;sin lactosa&lt;/em&gt;&lt;/li&gt;
+        &lt;li&gt;Pan integral&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;Café&lt;/strong&gt; (¡no olvidar!)&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-pasos" class="ejemplo">
@@ -442,6 +761,40 @@ con código de país y sin espacios.</pre>
 &lt;/ol&gt;</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Lista ordenada: instrucciones paso a paso&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h3&gt;Cómo crear tu primera página web&lt;/h3&gt;
+    &lt;ol&gt;
+        &lt;li&gt;Abre el editor.&lt;/li&gt;
+        &lt;li&gt;Crea un archivo llamado &lt;code&gt;index.html&lt;/code&gt;.&lt;/li&gt;
+        &lt;li&gt;Escribe el HTML.&lt;/li&gt;
+        &lt;li&gt;Guarda los cambios.&lt;/li&gt;
+        &lt;li&gt;Guarda y abre el archivo en el navegador.&lt;/li&gt;
+    &lt;/ol&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-top" class="ejemplo">
@@ -504,6 +857,58 @@ ese elemento y los siguientes continúan
 desde ahí: 100, 101, 102...</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;start y reversed: cuenta regresiva y lista por partes&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h3&gt;Top 10 de canciones de la semana&lt;/h3&gt;
+    &lt;ol reversed&gt;
+        &lt;li&gt;Lluvia de verano&lt;/li&gt;
+        &lt;li&gt;Camino al sur&lt;/li&gt;
+        &lt;li&gt;Noches de neón&lt;/li&gt;
+        &lt;li&gt;Mar adentro&lt;/li&gt;
+        &lt;li&gt;Ciudad dormida&lt;/li&gt;
+        &lt;li&gt;Bailando sola&lt;/li&gt;
+        &lt;li&gt;Kilómetro cero&lt;/li&gt;
+        &lt;li&gt;Volver a casa&lt;/li&gt;
+        &lt;li&gt;Corazón de papel&lt;/li&gt;
+        &lt;li&gt;El último tren&lt;/li&gt;
+    &lt;/ol&gt;
+    &lt;h3&gt;Requisitos para la beca (continuación)&lt;/h3&gt;
+    &lt;p&gt;...viene de la página anterior.&lt;/p&gt;
+    &lt;ol start="4"&gt;
+        &lt;li&gt;Copia del documento de identidad.&lt;/li&gt;
+        &lt;li&gt;Certificado de notas del último curso.&lt;/li&gt;
+        &lt;li&gt;Carta de motivación.&lt;/li&gt;
+    &lt;/ol&gt;
+    &lt;h3&gt;Cuenta regresiva para el despegue&lt;/h3&gt;
+    &lt;ol start="3" reversed&gt;
+        &lt;li&gt;Motores encendidos&lt;/li&gt;
+        &lt;li&gt;Comprobación final&lt;/li&gt;
+        &lt;li&gt;Despegue&lt;/li&gt;
+    &lt;/ol&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-tipos" class="ejemplo">
@@ -571,6 +976,59 @@ type="I"   I, II, III
 type="i"   i, ii, iii</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;El atributo type: esquema de un examen y cláusulas de un contrato&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h3&gt;Examen parcial de HTML&lt;/h3&gt;
+    &lt;ol type="I"&gt;
+        &lt;li&gt;Parte teórica
+            &lt;ol type="a"&gt;
+                &lt;li&gt;¿Qué significa HTML?&lt;/li&gt;
+                &lt;li&gt;¿Para qué sirve el atributo &lt;code&gt;alt&lt;/code&gt;?&lt;/li&gt;
+            &lt;/ol&gt;
+        &lt;/li&gt;
+        &lt;li&gt;Parte práctica
+            &lt;ol type="a"&gt;
+                &lt;li&gt;Crea una lista de compras.&lt;/li&gt;
+                &lt;li&gt;Enlaza una página externa en una pestaña nueva.&lt;/li&gt;
+            &lt;/ol&gt;
+        &lt;/li&gt;
+    &lt;/ol&gt;
+    &lt;h3&gt;Contrato de alquiler: obligaciones del inquilino&lt;/h3&gt;
+    &lt;ol type="A"&gt;
+        &lt;li&gt;Pagar la renta antes del día 5 de cada mes.&lt;/li&gt;
+        &lt;li&gt;Mantener la vivienda en buen estado.&lt;/li&gt;
+        &lt;li&gt;Avisar de cualquier avería en un plazo de 48 horas.&lt;/li&gt;
+    &lt;/ol&gt;
+    &lt;h3&gt;Índice de anexos&lt;/h3&gt;
+    &lt;ol type="i"&gt;
+        &lt;li&gt;Inventario del mobiliario&lt;/li&gt;
+        &lt;li&gt;Fotografías del estado inicial&lt;/li&gt;
+        &lt;li&gt;Copia de las llaves entregadas&lt;/li&gt;
+    &lt;/ol&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-anidadas" class="ejemplo">
@@ -658,6 +1116,72 @@ type="i"   i, ii, iii</pre>
 &lt;/nav&gt;</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Listas anidadas: temario del curso y menú con submenú&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h3&gt;Temario del curso&lt;/h3&gt;
+    &lt;ol&gt;
+        &lt;li&gt;HTML
+            &lt;ol&gt;
+                &lt;li&gt;Estructura básica&lt;/li&gt;
+                &lt;li&gt;Texto&lt;/li&gt;
+                &lt;li&gt;Enlaces, listas e imágenes&lt;/li&gt;
+                &lt;li&gt;Tablas&lt;/li&gt;
+                &lt;li&gt;Formularios&lt;/li&gt;
+            &lt;/ol&gt;
+        &lt;/li&gt;
+        &lt;li&gt;CSS
+            &lt;ol&gt;
+                &lt;li&gt;Selectores&lt;/li&gt;
+                &lt;li&gt;Colores y texto&lt;/li&gt;
+                &lt;li&gt;Modelo de caja&lt;/li&gt;
+            &lt;/ol&gt;
+        &lt;/li&gt;
+        &lt;li&gt;JavaScript&lt;/li&gt;
+    &lt;/ol&gt;
+    &lt;h3&gt;Menú de una tienda en línea&lt;/h3&gt;
+    &lt;nav aria-label="Menú de ejemplo"&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href="#ej-anidadas"&gt;Inicio&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#ej-anidadas"&gt;Ropa&lt;/a&gt;
+                &lt;ul&gt;
+                    &lt;li&gt;&lt;a href="#ej-anidadas"&gt;Mujer&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href="#ej-anidadas"&gt;Hombre&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href="#ej-anidadas"&gt;Niños&lt;/a&gt;
+                        &lt;ul&gt;
+                            &lt;li&gt;&lt;a href="#ej-anidadas"&gt;Bebés&lt;/a&gt;&lt;/li&gt;
+                            &lt;li&gt;&lt;a href="#ej-anidadas"&gt;De 2 a 12 años&lt;/a&gt;&lt;/li&gt;
+                        &lt;/ul&gt;
+                    &lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/li&gt;
+            &lt;li&gt;&lt;a href="#ej-anidadas"&gt;Calzado&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#ej-anidadas"&gt;Ofertas&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/nav&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-dl" class="ejemplo">
@@ -717,6 +1241,59 @@ type="i"   i, ii, iii</pre>
 &lt;/dl&gt;</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Lista de descripciones: glosario y ficha técnica de un celular&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h3&gt;Glosario&lt;/h3&gt;
+    &lt;dl&gt;
+        &lt;dt&gt;HTML&lt;/dt&gt;
+        &lt;dd&gt;Lenguaje de marcado para estructurar contenido web.&lt;/dd&gt;
+        &lt;dt&gt;Elemento&lt;/dt&gt;
+        &lt;dd&gt;Una etiqueta y el contenido que esta delimita.&lt;/dd&gt;
+        &lt;dt&gt;Atributo&lt;/dt&gt;
+        &lt;dd&gt;Información extra que se escribe dentro de la etiqueta de apertura, como &lt;code&gt;href&lt;/code&gt; o &lt;code&gt;alt&lt;/code&gt;.&lt;/dd&gt;
+        &lt;dt&gt;Navegador&lt;/dt&gt;
+        &lt;dd&gt;Programa que interpreta el HTML y muestra la página.&lt;/dd&gt;
+        &lt;dd&gt;Ejemplos: Firefox, Chrome, Safari, Edge.&lt;/dd&gt;
+    &lt;/dl&gt;
+    &lt;h3&gt;Ficha técnica: Teléfono Nova X5&lt;/h3&gt;
+    &lt;dl&gt;
+        &lt;dt&gt;Pantalla&lt;/dt&gt;
+        &lt;dd&gt;6,5 pulgadas, 2400 × 1080 píxeles&lt;/dd&gt;
+        &lt;dt&gt;Memoria&lt;/dt&gt;
+        &lt;dd&gt;8 GB de RAM&lt;/dd&gt;
+        &lt;dd&gt;256 GB de almacenamiento&lt;/dd&gt;
+        &lt;dt&gt;Cámaras&lt;/dt&gt;
+        &lt;dd&gt;Trasera: 50 MP + 12 MP gran angular&lt;/dd&gt;
+        &lt;dd&gt;Frontal: 16 MP&lt;/dd&gt;
+        &lt;dt&gt;Batería&lt;/dt&gt;
+        &lt;dd&gt;5000 mAh con carga rápida de 33 W&lt;/dd&gt;
+        &lt;dt&gt;Colores&lt;/dt&gt;
+        &lt;dd&gt;Negro, azul y verde menta&lt;/dd&gt;
+    &lt;/dl&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-alt" class="ejemplo">
@@ -757,6 +1334,40 @@ Bien:  alt="Gráfico: las ventas subieron un 20 % en marzo"
 Decorativa: alt=""  (vacío, pero presente)</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Texto alternativo: bueno, malo y decorativo&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;p&gt;&lt;strong&gt;Bien:&lt;/strong&gt; describe el contenido.&lt;/p&gt;
+    &lt;img src="assets/imgs/pic_trulli.jpg" alt="Casas trulli de techo cónico en Alberobello, Italia" width="250" height="167"&gt;
+    &lt;p&gt;&lt;strong&gt;Mal:&lt;/strong&gt; no aporta nada.&lt;/p&gt;
+    &lt;img src="assets/imgs/pic_trulli.jpg" alt="imagen" width="250" height="167"&gt;
+    &lt;p&gt;&lt;strong&gt;Archivo roto:&lt;/strong&gt; el navegador muestra el &lt;code&gt;alt&lt;/code&gt; en su lugar.&lt;/p&gt;
+    &lt;img src="assets/imgs/no-existe.jpg" alt="Plano de la planta baja del edificio" width="250" height="80"&gt;
+    &lt;p&gt;&lt;strong&gt;Decorativa:&lt;/strong&gt; una línea de adorno entre secciones no necesita descripción.&lt;/p&gt;
+    &lt;img src="https://picsum.photos/id/1067/600/20" alt="" width="600" height="20"&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-figure" class="ejemplo">
@@ -798,6 +1409,42 @@ ancho 250  →  alto = 333 × 250 / 500 = 167
 Los valores van sin "px".</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;figure, figcaption, width y height: foto de una noticia&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h3&gt;Alberobello recibe un récord de visitantes&lt;/h3&gt;
+    &lt;figure&gt;
+        &lt;img src="assets/imgs/pic_trulli.jpg" alt="Casas trulli de techo cónico en Alberobello, Italia" width="400" height="267"&gt;
+        &lt;figcaption&gt;Trulli de Alberobello. La imagen está en assets/imgs/pic_trulli.jpg.&lt;/figcaption&gt;
+    &lt;/figure&gt;
+    &lt;p&gt;El pequeño pueblo del sur de Italia recibió este verano más turistas que nunca, atraídos por sus casas de piedra con techo cónico.&lt;/p&gt;
+    &lt;p&gt;La misma imagen a distintos tamaños (original: 500 × 333):&lt;/p&gt;
+    &lt;img src="assets/imgs/pic_trulli.jpg" alt="Trulli, tamaño pequeño" width="150" height="100"&gt;
+    &lt;img src="assets/imgs/pic_trulli.jpg" alt="Trulli, tamaño mediano" width="250" height="167"&gt;
+    &lt;img src="assets/imgs/pic_trulli.jpg" alt="Trulli, deformada" width="250" height="80"&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-galeria" class="ejemplo">
@@ -858,6 +1505,56 @@ Por ahora vemos cómo lo pinta el
 navegador sin estilos.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Galería simple de un álbum de viaje&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h3&gt;Viaje por la montaña&lt;/h3&gt;
+    &lt;ul&gt;
+        &lt;li&gt;
+            &lt;a href="https://picsum.photos/id/10/1200/800" target="_blank" rel="noopener noreferrer"&gt;
+                &lt;img src="https://picsum.photos/id/10/150/100" alt="Bosque de pinos junto a un lago" width="150" height="100"&gt;
+            &lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+            &lt;a href="https://picsum.photos/id/15/1200/800" target="_blank" rel="noopener noreferrer"&gt;
+                &lt;img src="https://picsum.photos/id/15/150/100" alt="Cascada entre rocas cubiertas de musgo" width="150" height="100"&gt;
+            &lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+            &lt;a href="https://picsum.photos/id/28/1200/800" target="_blank" rel="noopener noreferrer"&gt;
+                &lt;img src="https://picsum.photos/id/28/150/100" alt="Sendero entre árboles altos" width="150" height="100"&gt;
+            &lt;/a&gt;
+        &lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;p&gt;Sin lista, las miniaturas quedan en la misma línea:&lt;/p&gt;
+    &lt;p&gt;
+        &lt;img src="https://picsum.photos/id/16/150/100" alt="Costa con mar tranquilo" width="150" height="100"&gt;
+        &lt;img src="https://picsum.photos/id/17/150/100" alt="Camino de tierra entre campos" width="150" height="100"&gt;
+        &lt;img src="https://picsum.photos/id/18/150/100" alt="Pradera verde bajo el cielo nublado" width="150" height="100"&gt;
+    &lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-receta" class="ejemplo">
@@ -930,6 +1627,64 @@ navegador sin estilos.</pre>
 &lt;/article&gt;</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Receta completa: todo junto&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;article&gt;
+        &lt;h3&gt;Panqueques de avena y plátano&lt;/h3&gt;
+        &lt;figure&gt;
+            &lt;img src="https://picsum.photos/id/1080/400/267" alt="Plato con fresas frescas listas para servir" width="400" height="267"&gt;
+            &lt;figcaption&gt;Sírvelos con fruta fresca.&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        &lt;dl&gt;
+            &lt;dt&gt;Porciones&lt;/dt&gt;
+            &lt;dd&gt;4 personas&lt;/dd&gt;
+            &lt;dt&gt;Tiempo&lt;/dt&gt;
+            &lt;dd&gt;20 minutos&lt;/dd&gt;
+            &lt;dt&gt;Dificultad&lt;/dt&gt;
+            &lt;dd&gt;Fácil&lt;/dd&gt;
+        &lt;/dl&gt;
+        &lt;h4&gt;Ingredientes&lt;/h4&gt;
+        &lt;ul&gt;
+            &lt;li&gt;1 taza de avena&lt;/li&gt;
+            &lt;li&gt;1 plátano maduro&lt;/li&gt;
+            &lt;li&gt;2 huevos&lt;/li&gt;
+            &lt;li&gt;1/2 taza de leche&lt;/li&gt;
+            &lt;li&gt;1 cucharadita de canela&lt;/li&gt;
+        &lt;/ul&gt;
+        &lt;h4&gt;Preparación&lt;/h4&gt;
+        &lt;ol&gt;
+            &lt;li&gt;Tritura la avena hasta hacerla harina.&lt;/li&gt;
+            &lt;li&gt;Añade el plátano, los huevos, la leche y la canela, y mezcla bien.&lt;/li&gt;
+            &lt;li&gt;Calienta una sartén a fuego medio.&lt;/li&gt;
+            &lt;li&gt;Vierte un cucharón de mezcla y cocina 2 minutos por cada lado.&lt;/li&gt;
+            &lt;li&gt;Sirve con fruta o miel.&lt;/li&gt;
+        &lt;/ol&gt;
+        &lt;p&gt;¿Dudas? Escríbenos a &lt;a href="mailto:recetas@example.com?subject=Panqueques%20de%20avena"&gt;recetas@example.com&lt;/a&gt; o &lt;a href="#ej-receta"&gt;vuelve al principio de la receta&lt;/a&gt;.&lt;/p&gt;
+    &lt;/article&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
     </main>
 

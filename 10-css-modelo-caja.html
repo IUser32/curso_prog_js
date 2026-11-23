@@ -113,6 +113,84 @@ El margen nunca se pinta:
 deja ver lo que hay detrás.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Anatomía de una caja&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .capa {
+            padding: 28px 24px 24px;
+            font-family: "Courier New", monospace;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .capa &gt; .nombre {
+            display: block;
+            margin-top: -20px;
+            margin-bottom: 4px;
+        }
+
+        .margin {
+            border: 2px dashed #f97316;
+            background: #ffedd5;
+            color: #9a3412;
+        }
+
+        .border {
+            background: #fde68a;
+            color: #854d0e;
+        }
+
+        .padding {
+            background: #bbf7d0;
+            color: #166534;
+        }
+
+        .content {
+            padding: 24px;
+            background: #bfdbfe;
+            color: #1e3a8a;
+            text-align: center;
+        }
+
+        .caja-real {
+            width: 260px;
+            margin: 24px;
+            padding: 20px;
+            border: 8px solid #4f46e5;
+            background: #e0e7ff;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="capa margin"&gt;&lt;span class="nombre"&gt;margin&lt;/span&gt;
+        &lt;div class="capa border"&gt;&lt;span class="nombre"&gt;border&lt;/span&gt;
+            &lt;div class="capa padding"&gt;&lt;span class="nombre"&gt;padding&lt;/span&gt;
+                &lt;div class="content"&gt;contenido&lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="caja-real"&gt;Soy una caja de 260px de ancho con 20px de padding, 8px de borde y 24px de margen.&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-sizing" class="ejemplo">
@@ -156,6 +234,60 @@ content-box es el valor por defecto
 del navegador.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;box-sizing: ¿cuánto mide de verdad una caja?&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .caja {
+            width: 250px;
+            margin-bottom: 8px;
+            padding: 20px;
+            border: 6px solid #4f46e5;
+            background: #eef2ff;
+        }
+
+        .content-box {
+            box-sizing: content-box;
+        }
+
+        .border-box {
+            box-sizing: border-box;
+        }
+
+        .regla {
+            width: 250px;
+            height: 10px;
+            margin-bottom: 24px;
+            border-bottom: 2px solid #1f2937;
+            background: repeating-linear-gradient(90deg, #1f2937 0 1px, transparent 1px 25px);
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="caja content-box"&gt;content-box: mido 250 + 40 + 12 = 302px&lt;/div&gt;
+    &lt;div class="regla"&gt;&lt;/div&gt;
+    &lt;div class="caja border-box"&gt;border-box: mido 250px, el padding y el borde van por dentro&lt;/div&gt;
+    &lt;div class="regla"&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-botones" class="ejemplo">
@@ -222,6 +354,115 @@ del navegador.</pre>
                 </figure>
             </div>
             <p>¿Por qué <code>border: 2px solid transparent</code> en todos? Para que el botón de contorno mida lo mismo que los demás: todos tienen borde, solo que en unos es invisible.</p>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Sistema de botones&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .btn {
+            display: inline-block;
+            margin: 0 8px 12px 0;
+            padding: 10px 20px;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .primario {
+            background: #4f46e5;
+            color: #ffffff;
+        }
+
+        .secundario {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .contorno {
+            border-color: #4f46e5;
+            background: transparent;
+            color: #4f46e5;
+        }
+
+        .texto {
+            background: transparent;
+            color: #4f46e5;
+        }
+
+        .peligro {
+            background: #dc2626;
+            color: #ffffff;
+        }
+
+        .pequeno {
+            padding: 6px 12px;
+            font-size: 0.85rem;
+        }
+
+        .grande {
+            padding: 16px 32px;
+            font-size: 1.15rem;
+        }
+
+        .pildora {
+            border-radius: 999px;
+        }
+
+        .redondo {
+            width: 48px;
+            height: 48px;
+            padding: 0;
+            border-radius: 50%;
+            font-size: 1.3rem;
+        }
+
+        .bloque {
+            display: block;
+            width: 100%;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;p&gt;
+        &lt;button type="button" class="btn primario"&gt;Primario&lt;/button&gt;
+        &lt;button type="button" class="btn secundario"&gt;Secundario&lt;/button&gt;
+        &lt;button type="button" class="btn contorno"&gt;Contorno&lt;/button&gt;
+        &lt;button type="button" class="btn texto"&gt;Solo texto&lt;/button&gt;
+        &lt;button type="button" class="btn peligro"&gt;Eliminar&lt;/button&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+        &lt;button type="button" class="btn primario pequeno"&gt;Pequeño&lt;/button&gt;
+        &lt;button type="button" class="btn primario"&gt;Normal&lt;/button&gt;
+        &lt;button type="button" class="btn primario grande"&gt;Grande&lt;/button&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+        &lt;button type="button" class="btn primario pildora"&gt;Píldora&lt;/button&gt;
+        &lt;button type="button" class="btn contorno pildora"&gt;Píldora contorno&lt;/button&gt;
+        &lt;button type="button" class="btn primario redondo" aria-label="Agregar"&gt;+&lt;/button&gt;
+        &lt;button type="button" class="btn secundario redondo" aria-label="Me gusta"&gt;♥&lt;/button&gt;
+    &lt;/p&gt;
+    &lt;button type="button" class="btn primario bloque"&gt;Botón de ancho completo&lt;/button&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-producto" class="ejemplo">
@@ -274,6 +515,90 @@ del navegador.</pre>
                 </figure>
             </div>
             <p><code>overflow: hidden</code> recorta la imagen con las esquinas redondeadas de la tarjeta. Sin él, la foto taparía las esquinas superiores.</p>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Tarjeta de producto&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .producto {
+            max-width: 300px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgb(15 23 42 / 0.08);
+        }
+
+        .producto img {
+            display: block;
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .cuerpo {
+            padding: 16px 20px 20px;
+        }
+
+        .cuerpo h3 {
+            margin: 0 0 4px;
+        }
+
+        .detalle {
+            margin: 0;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .precio {
+            margin: 12px 0 16px;
+            color: #4f46e5;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .producto button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: #4f46e5;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;article class="producto"&gt;
+        &lt;img src="assets/imgs/pic_trulli.jpg" alt="Casas trulli de Alberobello"&gt;
+        &lt;div class="cuerpo"&gt;
+            &lt;h3&gt;Tour por Alberobello&lt;/h3&gt;
+            &lt;p class="detalle"&gt;Recorrido guiado de 4 horas con almuerzo típico.&lt;/p&gt;
+            &lt;p class="precio"&gt;$120&lt;/p&gt;
+            &lt;button type="button"&gt;Reservar&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/article&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-perfil" class="ejemplo">
@@ -332,6 +657,100 @@ portada; la sombra sin desenfoque
 dibuja un segundo anillo morado.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Perfil de red social: margen negativo&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .perfil {
+            max-width: 360px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            background: #ffffff;
+            text-align: center;
+        }
+
+        .portada {
+            height: 110px;
+            background: linear-gradient(135deg, #4f46e5, #ec4899);
+        }
+
+        .avatar {
+            display: block;
+            width: 96px;
+            height: 96px;
+            margin: -48px auto 0;
+            border: 4px solid #ffffff;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 0 0 2px #4f46e5;
+        }
+
+        .perfil h3 {
+            margin: 12px 0 0;
+        }
+
+        .usuario {
+            margin: 0;
+            color: #64748b;
+        }
+
+        .stats {
+            margin-top: 16px;
+            padding: 16px 0;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .stats span {
+            display: inline-block;
+            padding: 0 16px;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .stats span + span {
+            border-left: 1px solid #e2e8f0;
+        }
+
+        .stats strong {
+            display: block;
+            color: #0f172a;
+            font-size: 1.1rem;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="perfil"&gt;
+        &lt;div class="portada"&gt;&lt;/div&gt;
+        &lt;img class="avatar" src="https://picsum.photos/id/64/200/200" alt="Foto de perfil de Laura Méndez"&gt;
+        &lt;h3&gt;Laura Méndez&lt;/h3&gt;
+        &lt;p class="usuario"&gt;@laura.dev&lt;/p&gt;
+        &lt;div class="stats"&gt;
+            &lt;span&gt;&lt;strong&gt;128&lt;/strong&gt;publicaciones&lt;/span&gt;
+            &lt;span&gt;&lt;strong&gt;2.4 k&lt;/strong&gt;seguidores&lt;/span&gt;
+            &lt;span&gt;&lt;strong&gt;310&lt;/strong&gt;seguidos&lt;/span&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-margin" class="ejemplo">
@@ -376,6 +795,61 @@ Solo pasa con margin vertical.
 El padding nunca colapsa.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Márgenes: centrar, empujar y colapsar&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .centrado {
+            max-width: 400px;
+            margin: 0 auto 16px;
+            padding: 16px;
+            border: 2px dashed #4f46e5;
+            background: #eef2ff;
+            text-align: center;
+        }
+
+        .derecha {
+            width: 220px;
+            margin: 0 0 16px auto;
+            padding: 12px;
+            background: #fef3c7;
+            text-align: center;
+        }
+
+        .colapso p {
+            margin: 24px 0;
+            padding: 8px 12px;
+            background: #dcfce7;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="centrado"&gt;margin: 0 auto → centrado horizontalmente&lt;/div&gt;
+    &lt;div class="derecha"&gt;margin-left: auto → empujado a la derecha&lt;/div&gt;
+    &lt;div class="colapso"&gt;
+        &lt;p&gt;Párrafo con margin: 24px 0&lt;/p&gt;
+        &lt;p&gt;Párrafo con margin: 24px 0. Entre ambos hay 24px, no 48px.&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-formas" class="ejemplo">
@@ -421,6 +895,94 @@ La barra / separa radio horizontal
 y vertical (formas ovaladas).</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;border-radius: de rectángulo a cualquier forma&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .formas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+            gap: 20px;
+            align-items: center;
+        }
+
+        .forma {
+            display: grid;
+            place-items: center;
+            height: 100px;
+            background: #4f46e5;
+            color: #ffffff;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        .redondeado {
+            border-radius: 16px;
+        }
+
+        .circulo {
+            width: 100px;
+            justify-self: center;
+            border-radius: 50%;
+        }
+
+        .pildora {
+            height: 50px;
+            border-radius: 999px;
+        }
+
+        .hoja {
+            border-radius: 0 60px;
+            background: #16a34a;
+        }
+
+        .huevo {
+            width: 80px;
+            justify-self: center;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            background: #f59e0b;
+        }
+
+        .pestana {
+            border-radius: 16px 16px 0 0;
+        }
+
+        .ticket {
+            border-radius: 4px 24px;
+            background: #ec4899;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="formas"&gt;
+        &lt;div class="forma redondeado"&gt;16px&lt;/div&gt;
+        &lt;div class="forma circulo"&gt;50%&lt;/div&gt;
+        &lt;div class="forma pildora"&gt;999px&lt;/div&gt;
+        &lt;div class="forma hoja"&gt;0 60px&lt;/div&gt;
+        &lt;div class="forma huevo"&gt;huevo&lt;/div&gt;
+        &lt;div class="forma pestana"&gt;16px 16px 0 0&lt;/div&gt;
+        &lt;div class="forma ticket"&gt;4px 24px&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-chat" class="ejemplo">
@@ -470,6 +1032,73 @@ max-width: 75%
     bajan de línea</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Burbujas de chat&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .chat {
+            max-width: 420px;
+            padding: 16px;
+            border-radius: 16px;
+            background: #f1f5f9;
+        }
+
+        .msg {
+            width: fit-content;
+            max-width: 75%;
+            margin-bottom: 8px;
+            padding: 10px 14px;
+            border-radius: 18px;
+        }
+
+        .recibido {
+            border-bottom-left-radius: 4px;
+            background: #ffffff;
+        }
+
+        .enviado {
+            margin-left: auto;
+            border-bottom-right-radius: 4px;
+            background: #4f46e5;
+            color: #ffffff;
+        }
+
+        .hora {
+            display: block;
+            margin-top: 4px;
+            font-size: 0.7rem;
+            opacity: 0.7;
+            text-align: right;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="chat"&gt;
+        &lt;div class="msg recibido"&gt;Hola, ¿ya terminaste la práctica de CSS?&lt;span class="hora"&gt;10:02&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="msg enviado"&gt;¡Casi! Me falta la tarjeta de perfil.&lt;span class="hora"&gt;10:03&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="msg recibido"&gt;El avatar se sube con margen negativo 😉&lt;span class="hora"&gt;10:03&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="msg enviado"&gt;¡Funcionó! Gracias&lt;span class="hora"&gt;10:05&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-bordes" class="ejemplo">
@@ -530,6 +1159,128 @@ Sin border-style el borde no aparece,
 aunque tenga grosor y color.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Estilos de borde y un cupón de descuento&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .estilos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .estilos div {
+            padding: 16px 8px;
+            border-width: 6px;
+            border-color: #4f46e5;
+            font-family: "Courier New", monospace;
+            text-align: center;
+        }
+
+        .solid {
+            border-style: solid;
+        }
+
+        .dashed {
+            border-style: dashed;
+        }
+
+        .dotted {
+            border-style: dotted;
+        }
+
+        .double {
+            border-style: double;
+        }
+
+        .groove {
+            border-style: groove;
+        }
+
+        .ridge {
+            border-style: ridge;
+        }
+
+        .inset {
+            border-style: inset;
+        }
+
+        .outset {
+            border-style: outset;
+        }
+
+        .cupon {
+            max-width: 380px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 3px dashed #16a34a;
+            border-radius: 12px;
+            background: #f0fdf4;
+            text-align: center;
+        }
+
+        .cupon p {
+            margin: 0;
+        }
+
+        .cupon .descuento {
+            color: #15803d;
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .clave {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 6px 18px;
+            border: 2px solid #16a34a;
+            border-radius: 6px;
+            background: #ffffff;
+            font-family: "Courier New", monospace;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="estilos"&gt;
+        &lt;div class="solid"&gt;solid&lt;/div&gt;
+        &lt;div class="dashed"&gt;dashed&lt;/div&gt;
+        &lt;div class="dotted"&gt;dotted&lt;/div&gt;
+        &lt;div class="double"&gt;double&lt;/div&gt;
+        &lt;div class="groove"&gt;groove&lt;/div&gt;
+        &lt;div class="ridge"&gt;ridge&lt;/div&gt;
+        &lt;div class="inset"&gt;inset&lt;/div&gt;
+        &lt;div class="outset"&gt;outset&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="cupon"&gt;
+        &lt;p&gt;Cupón de bienvenida&lt;/p&gt;
+        &lt;p class="descuento"&gt;20 % OFF&lt;/p&gt;
+        &lt;p&gt;en tu primera compra&lt;/p&gt;
+        &lt;span class="clave"&gt;HOLA20&lt;/span&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-elevacion" class="ejemplo">
@@ -580,6 +1331,101 @@ Sombra sin desenfoque y con expansión
 = un borde extra que no ocupa espacio.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;box-shadow: niveles de elevación&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .niveles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 24px;
+            padding: 24px;
+            border-radius: 8px;
+            background: #f1f5f9;
+        }
+
+        .nivel {
+            padding: 24px 12px;
+            border-radius: 12px;
+            background: #ffffff;
+            font-size: 0.9rem;
+            text-align: center;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+
+        .s1 {
+            box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+        }
+
+        .s2 {
+            box-shadow: 0 4px 8px rgb(0 0 0 / 0.1);
+        }
+
+        .s3 {
+            box-shadow: 0 10px 24px rgb(0 0 0 / 0.14);
+        }
+
+        .s4 {
+            box-shadow: 0 20px 48px rgb(0 0 0 / 0.22);
+        }
+
+        .s-color {
+            background: #4f46e5;
+            color: #ffffff;
+            box-shadow: 0 10px 24px rgb(79 70 229 / 0.5);
+        }
+
+        .s-interior {
+            background: #e2e8f0;
+            box-shadow: inset 0 3px 8px rgb(0 0 0 / 0.2);
+        }
+
+        .s-anillo {
+            box-shadow: 0 0 0 4px #a5b4fc, 0 0 0 8px #e0e7ff;
+        }
+
+        .s-hover {
+            box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+            cursor: pointer;
+        }
+
+        .s-hover:hover {
+            box-shadow: 0 20px 48px rgb(0 0 0 / 0.22);
+            transform: translateY(-6px);
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="niveles"&gt;
+        &lt;div class="nivel s1"&gt;Nivel 1&lt;br&gt;borde sutil&lt;/div&gt;
+        &lt;div class="nivel s2"&gt;Nivel 2&lt;br&gt;tarjeta&lt;/div&gt;
+        &lt;div class="nivel s3"&gt;Nivel 3&lt;br&gt;menú&lt;/div&gt;
+        &lt;div class="nivel s4"&gt;Nivel 4&lt;br&gt;ventana modal&lt;/div&gt;
+        &lt;div class="nivel s-color"&gt;Sombra de color&lt;/div&gt;
+        &lt;div class="nivel s-interior"&gt;Sombra interior&lt;/div&gt;
+        &lt;div class="nivel s-anillo"&gt;Anillos&lt;/div&gt;
+        &lt;div class="nivel s-hover"&gt;Pasa el mouse&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-outline" class="ejemplo">
@@ -621,6 +1467,64 @@ poner otro indicador: quien navega con
 teclado lo necesita.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;outline frente a border&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .campo {
+            display: block;
+            width: 100%;
+            max-width: 320px;
+            margin-bottom: 4px;
+            padding: 10px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .con-border:focus {
+            outline: none;
+            border-width: 5px;
+            border-color: #4f46e5;
+        }
+
+        .con-outline:focus {
+            outline: 3px solid #4f46e5;
+            outline-offset: 3px;
+        }
+
+        .debajo {
+            margin: 0 0 20px;
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;input class="campo con-border" type="text" placeholder="Foco con border de 5px" aria-label="Campo con border"&gt;
+    &lt;p class="debajo"&gt;Este texto salta cuando el campo de arriba recibe el foco.&lt;/p&gt;
+    &lt;input class="campo con-outline" type="text" placeholder="Foco con outline de 3px" aria-label="Campo con outline"&gt;
+    &lt;p class="debajo"&gt;Este texto se queda quieto.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-dimensiones" class="ejemplo">
@@ -666,6 +1570,93 @@ min-height  tarjetas, secciones de portada
 max-height  listas con scroll</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Dimensiones: aspect-ratio, max-width y min-height&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .formatos {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 12px;
+            align-items: start;
+            margin-bottom: 24px;
+        }
+
+        .miniatura {
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #0ea5e9, #6366f1);
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .r-16-9 {
+            aspect-ratio: 16 / 9;
+        }
+
+        .r-1-1 {
+            aspect-ratio: 1;
+        }
+
+        .r-4-5 {
+            aspect-ratio: 4 / 5;
+        }
+
+        .lectura {
+            max-width: 45ch;
+            margin-bottom: 24px;
+            padding: 12px;
+            border: 1px dashed #94a3b8;
+        }
+
+        .iguales {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+        }
+
+        .iguales div {
+            min-height: 120px;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #f8fafc;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="formatos"&gt;
+        &lt;div class="miniatura r-16-9"&gt;16 : 9&lt;/div&gt;
+        &lt;div class="miniatura r-1-1"&gt;1 : 1&lt;/div&gt;
+        &lt;div class="miniatura r-4-5"&gt;4 : 5&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;p class="lectura"&gt;Este párrafo nunca será más ancho que 45 caracteres, sin importar el tamaño de la pantalla. Achica y agranda la ventana para comprobarlo.&lt;/p&gt;
+    &lt;div class="iguales"&gt;
+        &lt;div&gt;Texto corto.&lt;/div&gt;
+        &lt;div&gt;Un texto un poco más largo que el anterior.&lt;/div&gt;
+        &lt;div&gt;Este texto es todavía más largo y aun así la tarjeta respeta la altura mínima de las demás.&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-object-fit" class="ejemplo">
@@ -707,6 +1698,81 @@ object-position elige qué parte se
 conserva al recortar.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;object-fit: una foto, cuatro marcos&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .marcos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+        }
+
+        figure {
+            margin: 0;
+            text-align: center;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: 160px;
+            border: 2px solid #4f46e5;
+            border-radius: 8px;
+            background: #e0e7ff;
+        }
+
+        .fill {
+            object-fit: fill;
+        }
+
+        .contain {
+            object-fit: contain;
+        }
+
+        .cover {
+            object-fit: cover;
+        }
+
+        .cover-arriba {
+            object-fit: cover;
+            object-position: top;
+        }
+
+        figcaption {
+            margin-top: 6px;
+            font-family: "Courier New", monospace;
+            font-size: 0.85rem;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="marcos"&gt;
+        &lt;figure&gt;&lt;img class="fill" src="assets/imgs/pic_trulli.jpg" alt="Trulli deformados"&gt;&lt;figcaption&gt;fill&lt;/figcaption&gt;&lt;/figure&gt;
+        &lt;figure&gt;&lt;img class="contain" src="assets/imgs/pic_trulli.jpg" alt="Trulli completos"&gt;&lt;figcaption&gt;contain&lt;/figcaption&gt;&lt;/figure&gt;
+        &lt;figure&gt;&lt;img class="cover" src="assets/imgs/pic_trulli.jpg" alt="Trulli recortados"&gt;&lt;figcaption&gt;cover&lt;/figcaption&gt;&lt;/figure&gt;
+        &lt;figure&gt;&lt;img class="cover-arriba" src="assets/imgs/pic_trulli.jpg" alt="Trulli recortados desde arriba"&gt;&lt;figcaption&gt;cover + top&lt;/figcaption&gt;&lt;/figure&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-overflow" class="ejemplo">
@@ -756,6 +1822,90 @@ recortar esquinas: ver la tarjeta de
 producto del ejemplo 4.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;overflow: cuando el contenido no cabe&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .modos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .modo {
+            height: 110px;
+            padding: 8px;
+            border: 2px solid #4f46e5;
+            border-radius: 6px;
+            background: #ffffff;
+            font-size: 0.85rem;
+        }
+
+        .visible {
+            overflow: visible;
+        }
+
+        .hidden {
+            overflow: hidden;
+        }
+
+        .scroll {
+            overflow: scroll;
+        }
+
+        .auto {
+            overflow: auto;
+        }
+
+        .terminos {
+            max-width: 520px;
+            height: 160px;
+            overflow-y: auto;
+            padding: 12px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: #f8fafc;
+            font-size: 0.9rem;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="modos"&gt;
+        &lt;div class="modo visible"&gt;&lt;strong&gt;visible&lt;/strong&gt;&lt;br&gt;El texto se sale de la caja y se dibuja encima de lo que haya debajo, como este párrafo largo que no cabe.&lt;/div&gt;
+        &lt;div class="modo hidden"&gt;&lt;strong&gt;hidden&lt;/strong&gt;&lt;br&gt;El texto que sobra se corta y desaparece. No hay forma de verlo, ni siquiera con scroll.&lt;/div&gt;
+        &lt;div class="modo scroll"&gt;&lt;strong&gt;scroll&lt;/strong&gt;&lt;br&gt;Siempre muestra barras de desplazamiento, aunque el contenido quepa. Aquí sí sobra texto.&lt;/div&gt;
+        &lt;div class="modo auto"&gt;&lt;strong&gt;auto&lt;/strong&gt;&lt;br&gt;Muestra la barra solo cuando hace falta. Es la opción más usada para cajas con scroll.&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="terminos"&gt;
+        &lt;h3&gt;Términos y condiciones&lt;/h3&gt;
+        &lt;p&gt;1. El acceso a la plataforma es personal e intransferible.&lt;/p&gt;
+        &lt;p&gt;2. El estudiante se compromete a entregar sus trabajos en las fechas indicadas.&lt;/p&gt;
+        &lt;p&gt;3. Los materiales del curso son para uso educativo y no pueden redistribuirse.&lt;/p&gt;
+        &lt;p&gt;4. Las calificaciones se publicarán en un plazo máximo de 10 días hábiles.&lt;/p&gt;
+        &lt;p&gt;5. Cualquier consulta debe hacerse por los canales oficiales del curso.&lt;/p&gt;
+        &lt;p&gt;6. La institución puede actualizar estos términos con aviso previo.&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-inline" class="ejemplo">
@@ -791,6 +1941,59 @@ Inline por defecto: span, a, strong, img
 Block por defecto:  div, p, h1, section</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;La caja de los elementos inline y block&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .demo {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .demo span {
+            margin: 8px;
+            padding: 12px;
+            border: 2px solid #4f46e5;
+            background: rgb(224 231 255 / 0.8);
+        }
+
+        .d-inline span {
+            display: inline;
+        }
+
+        .d-inline-block span {
+            display: inline-block;
+        }
+
+        .d-block span {
+            display: block;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;p class="demo d-inline"&gt;Texto antes &lt;span&gt;inline&lt;/span&gt; y texto después. El padding vertical se dibuja pero no empuja las líneas: se monta sobre el texto de arriba y de abajo.&lt;/p&gt;
+    &lt;p class="demo d-inline-block"&gt;Texto antes &lt;span&gt;inline-block&lt;/span&gt; y texto después. Respeta el padding y el margen en todas direcciones, pero sigue en la misma línea.&lt;/p&gt;
+    &lt;p class="demo d-block"&gt;Texto antes &lt;span&gt;block&lt;/span&gt; y texto después. Ocupa toda la fila y empuja lo demás a otra línea.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-timeline" class="ejemplo">
@@ -840,6 +2043,73 @@ la línea del borde:
 = 37.5px  hacia la izquierda</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Seguimiento de un pedido&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .linea {
+            margin: 0 0 0 12px;
+            padding: 0 0 0 28px;
+            border-left: 3px solid #c7d2fe;
+            list-style: none;
+        }
+
+        .linea li {
+            padding-bottom: 20px;
+        }
+
+        .linea li:last-child {
+            padding-bottom: 0;
+        }
+
+        .linea li::before {
+            content: "";
+            float: left;
+            width: 16px;
+            height: 16px;
+            margin: 4px 0 0 -37.5px;
+            border: 3px solid #4f46e5;
+            border-radius: 50%;
+            background: #ffffff;
+        }
+
+        .linea li.hecho::before {
+            background: #4f46e5;
+        }
+
+        .linea small {
+            display: block;
+            color: #64748b;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;ul class="linea"&gt;
+        &lt;li class="hecho"&gt;&lt;strong&gt;Pedido recibido&lt;/strong&gt;&lt;small&gt;Lunes 16 · 09:14&lt;/small&gt;&lt;/li&gt;
+        &lt;li class="hecho"&gt;&lt;strong&gt;Preparando el paquete&lt;/strong&gt;&lt;small&gt;Lunes 16 · 15:40&lt;/small&gt;&lt;/li&gt;
+        &lt;li class="hecho"&gt;&lt;strong&gt;En camino&lt;/strong&gt;&lt;small&gt;Martes 17 · 08:05&lt;/small&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;Entregado&lt;/strong&gt;&lt;small&gt;Estimado: miércoles 18&lt;/small&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-boleto" class="ejemplo">
@@ -895,6 +2165,89 @@ overflow       recorta la franja oscura
 box-shadow     despega el boleto del fondo</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Pase de abordar&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .boleto {
+            max-width: 520px;
+            margin: 0 auto;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: 0 10px 30px rgb(15 23 42 / 0.12);
+        }
+
+        .cabeza {
+            padding: 12px 20px;
+            background: #0f172a;
+            color: #ffffff;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+        }
+
+        .ruta {
+            padding: 24px 20px;
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-align: center;
+        }
+
+        .ruta span {
+            padding: 0 16px;
+            color: #4f46e5;
+        }
+
+        .datos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            padding: 16px 20px 20px;
+            border-top: 2px dashed #cbd5e1;
+            font-weight: 700;
+        }
+
+        .datos small {
+            display: block;
+            color: #64748b;
+            font-size: 0.7rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="boleto"&gt;
+        &lt;div class="cabeza"&gt;AEROLÍNEA WEB · PASE DE ABORDAR&lt;/div&gt;
+        &lt;div class="ruta"&gt;PTY&lt;span&gt;✈&lt;/span&gt;MAD&lt;/div&gt;
+        &lt;div class="datos"&gt;
+            &lt;div&gt;&lt;small&gt;Pasajero&lt;/small&gt;A. Pérez&lt;/div&gt;
+            &lt;div&gt;&lt;small&gt;Asiento&lt;/small&gt;14A&lt;/div&gt;
+            &lt;div&gt;&lt;small&gt;Puerta&lt;/small&gt;B12&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-login" class="ejemplo">
@@ -959,6 +2312,106 @@ Aquí:
  32px   borde de la tarjeta → contenido</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Tarjeta de inicio de sesión&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .login {
+            max-width: 380px;
+            margin: 0 auto;
+            padding: 32px;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: 0 20px 48px rgb(15 23 42 / 0.12);
+        }
+
+        .login h3 {
+            margin: 0 0 4px;
+            font-size: 1.5rem;
+        }
+
+        .sub {
+            margin: 0 0 24px;
+            color: #64748b;
+        }
+
+        .login label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .login input {
+            display: block;
+            width: 100%;
+            margin-bottom: 16px;
+            padding: 12px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        .login input:focus {
+            border-color: #4f46e5;
+            outline: 3px solid #c7d2fe;
+        }
+
+        .login button {
+            width: 100%;
+            margin-top: 8px;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: #4f46e5;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .pie {
+            margin: 24px 0 0;
+            padding-top: 16px;
+            border-top: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;form class="login" action="#" onsubmit="return false"&gt;
+        &lt;h3&gt;Bienvenido&lt;/h3&gt;
+        &lt;p class="sub"&gt;Ingresa a tu cuenta del curso&lt;/p&gt;
+        &lt;label for="l-correo"&gt;Correo&lt;/label&gt;
+        &lt;input type="email" id="l-correo" placeholder="nombre@correo.com" autocomplete="email"&gt;
+        &lt;label for="l-clave"&gt;Contraseña&lt;/label&gt;
+        &lt;input type="password" id="l-clave" placeholder="••••••••" autocomplete="current-password"&gt;
+        &lt;button type="submit"&gt;Entrar&lt;/button&gt;
+        &lt;p class="pie"&gt;¿No tienes cuenta? &lt;a href="#ej-login"&gt;Regístrate&lt;/a&gt;&lt;/p&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
     </main>
 

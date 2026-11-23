@@ -200,6 +200,119 @@ appearance: none    borra el dibujo nativo del botón
 resize: vertical    el textarea solo crece hacia abajo</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Reset de controles: antes y después&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .comparar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+
+        .panel {
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+        }
+
+        .panel h3 {
+            margin: 0 0 4px;
+            font-size: 1rem;
+        }
+
+        .panel label {
+            display: block;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        .despues {
+            border-color: #bfdbfe;
+            background: #f8fbff;
+        }
+
+        .despues input,
+        .despues select,
+        .despues textarea,
+        .despues button {
+            box-sizing: border-box;
+            width: 100%;
+            margin: 4px 0 0;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: #ffffff;
+            color: inherit;
+            font: inherit;
+        }
+
+        .despues textarea {
+            resize: vertical;
+        }
+
+        .despues button {
+            appearance: none;
+            margin-top: 14px;
+            border-color: #2563eb;
+            background: #2563eb;
+            color: #ffffff;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="comparar"&gt;
+        &lt;form class="panel" action="#" onsubmit="return false"&gt;
+            &lt;h3&gt;Antes: estilos del navegador&lt;/h3&gt;
+            &lt;label for="rs-antes-nombre"&gt;Nombre&lt;/label&gt;
+            &lt;input type="text" id="rs-antes-nombre" placeholder="Ana Ríos"&gt;
+            &lt;label for="rs-antes-ciudad"&gt;Ciudad&lt;/label&gt;
+            &lt;select id="rs-antes-ciudad"&gt;
+                &lt;option&gt;Lima&lt;/option&gt;
+                &lt;option&gt;Quito&lt;/option&gt;
+                &lt;option&gt;Bogotá&lt;/option&gt;
+            &lt;/select&gt;
+            &lt;label for="rs-antes-msg"&gt;Mensaje&lt;/label&gt;
+            &lt;textarea id="rs-antes-msg" rows="2"&gt;&lt;/textarea&gt;
+            &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+        &lt;/form&gt;
+        &lt;form class="panel despues" action="#" onsubmit="return false"&gt;
+            &lt;h3&gt;Después: con reset&lt;/h3&gt;
+            &lt;label for="rs-despues-nombre"&gt;Nombre&lt;/label&gt;
+            &lt;input type="text" id="rs-despues-nombre" placeholder="Ana Ríos"&gt;
+            &lt;label for="rs-despues-ciudad"&gt;Ciudad&lt;/label&gt;
+            &lt;select id="rs-despues-ciudad"&gt;
+                &lt;option&gt;Lima&lt;/option&gt;
+                &lt;option&gt;Quito&lt;/option&gt;
+                &lt;option&gt;Bogotá&lt;/option&gt;
+            &lt;/select&gt;
+            &lt;label for="rs-despues-msg"&gt;Mensaje&lt;/label&gt;
+            &lt;textarea id="rs-despues-msg" rows="2"&gt;&lt;/textarea&gt;
+            &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+        &lt;/form&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-campo" class="ejemplo">
@@ -286,6 +399,125 @@ input:disabled {
 }</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Un campo de texto completo y sus estados&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        form {
+            display: grid;
+            gap: 20px;
+            max-width: 440px;
+        }
+
+        .campo {
+            display: grid;
+            gap: 6px;
+        }
+
+        label {
+            color: #0f172a;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        label .marca {
+            color: #dc2626;
+        }
+
+        input {
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #0f172a;
+            font: inherit;
+            transition: border-color 0.15s, outline-color 0.15s;
+        }
+
+        input::placeholder {
+            color: #94a3b8;
+        }
+
+        input:hover {
+            border-color: #94a3b8;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+            outline: 3px solid #93c5fd;
+            outline-offset: 1px;
+        }
+
+        input[readonly] {
+            border-style: dashed;
+            background: #f8fafc;
+            color: #475569;
+        }
+
+        input:disabled {
+            border-color: #e2e8f0;
+            background: #f1f5f9;
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .campo:has(input:disabled) label {
+            color: #94a3b8;
+        }
+
+        .campo:focus-within label {
+            color: #2563eb;
+        }
+
+        .ayuda {
+            margin: 0;
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;form action="#" onsubmit="return false"&gt;
+        &lt;div class="campo"&gt;
+            &lt;label for="cp-nombre"&gt;Nombre completo &lt;span class="marca"&gt;*&lt;/span&gt;&lt;/label&gt;
+            &lt;input type="text" id="cp-nombre" placeholder="Ej.: Ana Ríos" autocomplete="name" required aria-describedby="cp-nombre-ayuda"&gt;
+            &lt;p class="ayuda" id="cp-nombre-ayuda"&gt;Tal como aparece en tu documento de identidad.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="campo"&gt;
+            &lt;label for="cp-correo"&gt;Correo electrónico&lt;/label&gt;
+            &lt;input type="email" id="cp-correo" placeholder="nombre@correo.com" autocomplete="email" aria-describedby="cp-correo-ayuda"&gt;
+            &lt;p class="ayuda" id="cp-correo-ayuda"&gt;Te enviaremos ahí la confirmación.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="campo"&gt;
+            &lt;label for="cp-usuario"&gt;Usuario (solo lectura)&lt;/label&gt;
+            &lt;input type="text" id="cp-usuario" value="ana.rios" readonly aria-describedby="cp-usuario-ayuda"&gt;
+            &lt;p class="ayuda" id="cp-usuario-ayuda"&gt;El usuario no se puede cambiar, pero sí copiar.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="campo"&gt;
+            &lt;label for="cp-cliente"&gt;Código de cliente (desactivado)&lt;/label&gt;
+            &lt;input type="text" id="cp-cliente" value="CL-004821" disabled&gt;
+        &lt;/div&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-flotante" class="ejemplo">
@@ -362,6 +594,126 @@ input:not(:placeholder-shown) + label {
                 </figure>
             </div>
             <p>El label sigue siendo un <code>&lt;label&gt;</code> real conectado con <code>for</code>: el lector de pantalla lo anuncia y al hacer clic sobre él se enfoca el campo. <code>pointer-events: none</code> deja que el clic pase al input que está debajo.</p>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Etiqueta flotante (floating label)&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .formularios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        form {
+            display: grid;
+            gap: 18px;
+        }
+
+        h3 {
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .flotante {
+            position: relative;
+        }
+
+        input {
+            width: 100%;
+            padding: 22px 14px 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background: #ffffff;
+            font: inherit;
+        }
+
+        label {
+            position: absolute;
+            top: 15px;
+            left: 14px;
+            color: #64748b;
+            pointer-events: none;
+            transform-origin: left top;
+            transition: transform 0.15s, color 0.15s;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+            outline: 3px solid #93c5fd;
+            outline-offset: 1px;
+        }
+
+        input:focus + label,
+        input:not(:placeholder-shown) + label {
+            transform: translateY(-10px) scale(0.75);
+        }
+
+        input:focus + label {
+            color: #2563eb;
+        }
+
+        .contorno input {
+            padding: 14px;
+        }
+
+        .contorno label {
+            top: 14px;
+            left: 10px;
+            padding: 0 4px;
+            background: #ffffff;
+        }
+
+        .contorno input:focus + label,
+        .contorno input:not(:placeholder-shown) + label {
+            transform: translateY(-23px) scale(0.8);
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="formularios"&gt;
+        &lt;form action="#" onsubmit="return false"&gt;
+            &lt;h3&gt;Estilo relleno&lt;/h3&gt;
+            &lt;div class="flotante"&gt;
+                &lt;input type="email" id="fl-correo" placeholder=" " autocomplete="email"&gt;
+                &lt;label for="fl-correo"&gt;Correo electrónico&lt;/label&gt;
+            &lt;/div&gt;
+            &lt;div class="flotante"&gt;
+                &lt;input type="tel" id="fl-telefono" placeholder=" " autocomplete="tel"&gt;
+                &lt;label for="fl-telefono"&gt;Teléfono&lt;/label&gt;
+            &lt;/div&gt;
+        &lt;/form&gt;
+        &lt;form class="contorno" action="#" onsubmit="return false"&gt;
+            &lt;h3&gt;Estilo contorno&lt;/h3&gt;
+            &lt;div class="flotante"&gt;
+                &lt;input type="text" id="fl-empresa" placeholder=" " autocomplete="organization"&gt;
+                &lt;label for="fl-empresa"&gt;Empresa&lt;/label&gt;
+            &lt;/div&gt;
+            &lt;div class="flotante"&gt;
+                &lt;input type="text" id="fl-cargo" placeholder=" " value="Diseñadora UX"&gt;
+                &lt;label for="fl-cargo"&gt;Cargo&lt;/label&gt;
+            &lt;/div&gt;
+        &lt;/form&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-iconos" class="ejemplo">
@@ -454,6 +806,182 @@ input:not(:placeholder-shown) + label {
                 </figure>
             </div>
             <p>Aquí sí se puede poner <code>outline: none</code> en el input, porque la caja que lo rodea muestra el anillo. El botón del ojo es solo visual: cambiar <code>type="password"</code> a <code>type="text"</code> requiere JavaScript.</p>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Campos con íconos, prefijos y botones dentro&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .oculto {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        .demos {
+            display: grid;
+            gap: 20px;
+            max-width: 480px;
+        }
+
+        .titulo {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .caja {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 4px 4px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background: #ffffff;
+        }
+
+        .caja:focus-within {
+            border-color: #2563eb;
+            outline: 3px solid #93c5fd;
+        }
+
+        .caja input {
+            flex: 1;
+            min-width: 0;
+            padding: 10px 0;
+            border: 0;
+            outline: none;
+            background: transparent;
+            font: inherit;
+        }
+
+        .icono {
+            color: #64748b;
+        }
+
+        .buscador {
+            border-radius: 999px;
+        }
+
+        .buscador button {
+            min-height: 40px;
+            padding: 0 18px;
+            border: 0;
+            border-radius: 999px;
+            background: #2563eb;
+            color: #ffffff;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .ver {
+            width: 40px;
+            height: 40px;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .ver:hover {
+            background: #eff6ff;
+        }
+
+        .prefijo,
+        .sufijo {
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .sufijo {
+            padding: 8px 12px;
+            border-left: 1px solid #e2e8f0;
+        }
+
+        .con-icono {
+            position: relative;
+        }
+
+        .con-icono .icono {
+            position: absolute;
+            top: 50%;
+            left: 14px;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        .con-icono input {
+            width: 100%;
+            padding: 12px 14px 12px 42px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font: inherit;
+        }
+
+        .con-icono input:focus {
+            border-color: #2563eb;
+            outline: 3px solid #93c5fd;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;form class="demos" action="#" onsubmit="return false"&gt;
+        &lt;div&gt;
+            &lt;label class="titulo" for="ico-buscar"&gt;Buscar en la tienda&lt;/label&gt;
+            &lt;div class="caja buscador"&gt;
+                &lt;span class="icono" aria-hidden="true"&gt;🔍&lt;/span&gt;
+                &lt;input type="search" id="ico-buscar" placeholder="Zapatillas, mochilas…"&gt;
+                &lt;button type="submit"&gt;Buscar&lt;/button&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+            &lt;label class="titulo" for="ico-clave"&gt;Contraseña&lt;/label&gt;
+            &lt;div class="caja"&gt;
+                &lt;span class="icono" aria-hidden="true"&gt;🔒&lt;/span&gt;
+                &lt;input type="password" id="ico-clave" value="secreto123" autocomplete="current-password"&gt;
+                &lt;button type="button" class="ver"&gt;&lt;span aria-hidden="true"&gt;👁&lt;/span&gt;&lt;span class="oculto"&gt;Mostrar contraseña&lt;/span&gt;&lt;/button&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+            &lt;label class="titulo" for="ico-monto"&gt;Monto a transferir&lt;/label&gt;
+            &lt;div class="caja"&gt;
+                &lt;span class="prefijo" aria-hidden="true"&gt;$&lt;/span&gt;
+                &lt;input type="number" id="ico-monto" placeholder="0.00" min="0" step="0.01" inputmode="decimal"&gt;
+                &lt;span class="sufijo"&gt;USD&lt;/span&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+            &lt;label class="titulo" for="ico-correo"&gt;Icono posicionado con absolute&lt;/label&gt;
+            &lt;div class="con-icono"&gt;
+                &lt;span class="icono" aria-hidden="true"&gt;✉&lt;/span&gt;
+                &lt;input type="email" id="ico-correo" placeholder="nombre@correo.com"&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-validacion" class="ejemplo">
@@ -538,6 +1066,154 @@ aria-describedby une el mensaje de error con el
 campo, así el lector de pantalla también lo lee.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Validación amable con :user-invalid&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .comparar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .comparar div {
+            display: grid;
+            gap: 6px;
+        }
+
+        form {
+            display: grid;
+            gap: 16px;
+            max-width: 440px;
+        }
+
+        .campo {
+            display: grid;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        input {
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font: inherit;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+            outline: 3px solid #93c5fd;
+            outline-offset: 1px;
+        }
+
+        .solo-invalid:invalid,
+        input:user-invalid {
+            border-color: #dc2626;
+            background: #fef2f2;
+        }
+
+        input:user-invalid:focus {
+            outline-color: #fca5a5;
+        }
+
+        input:user-valid {
+            border-color: #16a34a;
+        }
+
+        .campo:has(input:user-valid) label::after {
+            content: " ✓";
+            color: #16a34a;
+        }
+
+        .error {
+            display: none;
+            margin: 0;
+            color: #dc2626;
+            font-size: 0.85rem;
+        }
+
+        .campo:has(input:user-invalid) .error {
+            display: block;
+        }
+
+        button {
+            min-height: 44px;
+            border: 0;
+            border-radius: 8px;
+            background: #2563eb;
+            color: #ffffff;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        form:invalid button {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;form class="comparar" action="#" onsubmit="return false"&gt;
+        &lt;div&gt;
+            &lt;label for="vl-con-invalid"&gt;Con :invalid&lt;/label&gt;
+            &lt;input type="email" id="vl-con-invalid" class="solo-invalid" required&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+            &lt;label for="vl-con-user"&gt;Con :user-invalid&lt;/label&gt;
+            &lt;input type="email" id="vl-con-user" required&gt;
+        &lt;/div&gt;
+    &lt;/form&gt;
+    &lt;form action="#" onsubmit="return false"&gt;
+        &lt;div class="campo"&gt;
+            &lt;label for="vl-correo"&gt;Correo&lt;/label&gt;
+            &lt;input type="email" id="vl-correo" required autocomplete="email" aria-describedby="vl-correo-error"&gt;
+            &lt;p class="error" id="vl-correo-error"&gt;Escribe un correo válido, por ejemplo nombre@correo.com&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="campo"&gt;
+            &lt;label for="vl-clave"&gt;Contraseña&lt;/label&gt;
+            &lt;input type="password" id="vl-clave" required minlength="8" autocomplete="new-password" aria-describedby="vl-clave-error"&gt;
+            &lt;p class="error" id="vl-clave-error"&gt;Mínimo 8 caracteres.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="campo"&gt;
+            &lt;label for="vl-postal"&gt;Código postal&lt;/label&gt;
+            &lt;input type="text" id="vl-postal" required pattern="[0-9]{5}" inputmode="numeric" autocomplete="postal-code" aria-describedby="vl-postal-error"&gt;
+            &lt;p class="error" id="vl-postal-error"&gt;Son 5 números, sin letras ni espacios.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="campo"&gt;
+            &lt;label for="vl-edad"&gt;Edad&lt;/label&gt;
+            &lt;input type="number" id="vl-edad" required min="18" max="120" aria-describedby="vl-edad-error"&gt;
+            &lt;p class="error" id="vl-edad-error"&gt;Debes ser mayor de 18 años.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;button type="submit"&gt;Crear cuenta&lt;/button&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-accent" class="ejemplo">
@@ -613,6 +1289,116 @@ Si necesitas otra forma → appearance: none
 (los ejemplos 7, 8 y 9).</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;accent-color: la marca en una sola línea&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .paneles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 16px;
+        }
+
+        .panel {
+            display: grid;
+            gap: 8px;
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+        }
+
+        .panel h3 {
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .panel label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        input[type="range"],
+        progress {
+            width: 100%;
+        }
+
+        .azul {
+            accent-color: #2563eb;
+        }
+
+        .verde {
+            accent-color: #16a34a;
+        }
+
+        .oscuro {
+            border-color: #1e293b;
+            background: #0f172a;
+            color: #e2e8f0;
+            color-scheme: dark;
+            accent-color: #60a5fa;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;form class="paneles" action="#" onsubmit="return false"&gt;
+        &lt;div class="panel"&gt;
+            &lt;h3&gt;Por defecto&lt;/h3&gt;
+            &lt;label&gt;&lt;input type="checkbox" id="ac-def-check" checked&gt; Recordarme&lt;/label&gt;
+            &lt;label&gt;&lt;input type="radio" name="ac-def-radio" id="ac-def-radio" checked&gt; Envío normal&lt;/label&gt;
+            &lt;label for="ac-def-range"&gt;Volumen&lt;/label&gt;
+            &lt;input type="range" id="ac-def-range" value="60"&gt;
+            &lt;label for="ac-def-prog"&gt;Descarga&lt;/label&gt;
+            &lt;progress id="ac-def-prog" value="70" max="100"&gt;70%&lt;/progress&gt;
+        &lt;/div&gt;
+        &lt;div class="panel azul"&gt;
+            &lt;h3&gt;accent-color azul&lt;/h3&gt;
+            &lt;label&gt;&lt;input type="checkbox" id="ac-azul-check" checked&gt; Recordarme&lt;/label&gt;
+            &lt;label&gt;&lt;input type="radio" name="ac-azul-radio" id="ac-azul-radio" checked&gt; Envío normal&lt;/label&gt;
+            &lt;label for="ac-azul-range"&gt;Volumen&lt;/label&gt;
+            &lt;input type="range" id="ac-azul-range" value="60"&gt;
+            &lt;label for="ac-azul-prog"&gt;Descarga&lt;/label&gt;
+            &lt;progress id="ac-azul-prog" value="70" max="100"&gt;70%&lt;/progress&gt;
+        &lt;/div&gt;
+        &lt;div class="panel verde"&gt;
+            &lt;h3&gt;accent-color verde&lt;/h3&gt;
+            &lt;label&gt;&lt;input type="checkbox" id="ac-verde-check" checked&gt; Recordarme&lt;/label&gt;
+            &lt;label&gt;&lt;input type="radio" name="ac-verde-radio" id="ac-verde-radio" checked&gt; Envío normal&lt;/label&gt;
+            &lt;label for="ac-verde-range"&gt;Volumen&lt;/label&gt;
+            &lt;input type="range" id="ac-verde-range" value="60"&gt;
+            &lt;label for="ac-verde-prog"&gt;Descarga&lt;/label&gt;
+            &lt;progress id="ac-verde-prog" value="70" max="100"&gt;70%&lt;/progress&gt;
+        &lt;/div&gt;
+        &lt;div class="panel oscuro"&gt;
+            &lt;h3&gt;Modo oscuro&lt;/h3&gt;
+            &lt;label&gt;&lt;input type="checkbox" id="ac-osc-check" checked&gt; Recordarme&lt;/label&gt;
+            &lt;label&gt;&lt;input type="radio" name="ac-osc-radio" id="ac-osc-radio" checked&gt; Envío normal&lt;/label&gt;
+            &lt;label for="ac-osc-range"&gt;Volumen&lt;/label&gt;
+            &lt;input type="range" id="ac-osc-range" value="60"&gt;
+            &lt;label for="ac-osc-prog"&gt;Descarga&lt;/label&gt;
+            &lt;progress id="ac-osc-prog" value="70" max="100"&gt;70%&lt;/progress&gt;
+        &lt;/div&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-checkbox" class="ejemplo">
@@ -692,6 +1478,130 @@ Toda la fila es clicable y mide 44px de alto:
 fácil de tocar con el dedo.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Checkbox personalizado con appearance: none&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .lista {
+            display: grid;
+            max-width: 420px;
+            margin: 0;
+            padding: 8px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+        }
+
+        legend {
+            padding: 0 6px;
+            font-weight: 700;
+        }
+
+        .opcion {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 44px;
+            cursor: pointer;
+        }
+
+        .opcion + .opcion {
+            border-top: 1px solid #f1f5f9;
+        }
+
+        input[type="checkbox"] {
+            appearance: none;
+            display: grid;
+            flex: none;
+            place-content: center;
+            width: 22px;
+            height: 22px;
+            margin: 0;
+            border: 2px solid #94a3b8;
+            border-radius: 6px;
+            background: #ffffff;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+        }
+
+        input[type="checkbox"]::before {
+            content: "✓";
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            transform: scale(0);
+            transition: transform 0.15s;
+        }
+
+        input[type="checkbox"]:hover {
+            border-color: #2563eb;
+        }
+
+        input[type="checkbox"]:checked {
+            border-color: #2563eb;
+            background: #2563eb;
+        }
+
+        input[type="checkbox"]:checked::before {
+            transform: scale(1);
+        }
+
+        input[type="checkbox"]:focus-visible {
+            outline: 3px solid #93c5fd;
+            outline-offset: 2px;
+        }
+
+        input[type="checkbox"]:disabled {
+            border-color: #e2e8f0;
+            background: #f1f5f9;
+            cursor: not-allowed;
+        }
+
+        .opcion:has(:disabled) {
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .tarea:has(:checked) span {
+            color: #94a3b8;
+            text-decoration: line-through;
+        }
+
+        .redondo input[type="checkbox"] {
+            border-radius: 50%;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;form action="#" onsubmit="return false"&gt;
+        &lt;fieldset class="lista"&gt;
+            &lt;legend&gt;Lista de pendientes&lt;/legend&gt;
+            &lt;label class="opcion tarea"&gt;&lt;input type="checkbox" id="ck-leche" checked&gt; &lt;span&gt;Comprar leche y pan&lt;/span&gt;&lt;/label&gt;
+            &lt;label class="opcion tarea"&gt;&lt;input type="checkbox" id="ck-informe"&gt; &lt;span&gt;Enviar informe mensual&lt;/span&gt;&lt;/label&gt;
+            &lt;label class="opcion tarea"&gt;&lt;input type="checkbox" id="ck-dentista"&gt; &lt;span&gt;Pedir cita con el dentista&lt;/span&gt;&lt;/label&gt;
+            &lt;label class="opcion tarea redondo"&gt;&lt;input type="checkbox" id="ck-plantas"&gt; &lt;span&gt;Regar las plantas (versión redonda)&lt;/span&gt;&lt;/label&gt;
+            &lt;label class="opcion"&gt;&lt;input type="checkbox" id="ck-archivado" disabled&gt; &lt;span&gt;Tarea archivada (desactivada)&lt;/span&gt;&lt;/label&gt;
+        &lt;/fieldset&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-planes" class="ejemplo">
@@ -802,6 +1712,205 @@ body:has(#pl-anual:checked) .mensual { display: none; }</pre>
                 </figure>
             </div>
             <p>Ojo: los radios se esconden con <code>opacity: 0</code> y no con <code>display: none</code>. Así siguen recibiendo el foco y se pueden cambiar con las flechas del teclado.</p>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Planes: control segmentado y tarjetas seleccionables&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .oculto {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        .segmentado {
+            display: inline-flex;
+            margin: 0 0 20px;
+            padding: 4px;
+            border: 0;
+            border-radius: 999px;
+            background: #e2e8f0;
+        }
+
+        .segmentado input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .segmentado label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 40px;
+            padding: 0 20px;
+            border-radius: 999px;
+            color: #475569;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .segmentado input:checked + label {
+            background: #ffffff;
+            color: #2563eb;
+            box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+        }
+
+        .segmentado input:focus-visible + label {
+            outline: 3px solid #93c5fd;
+        }
+
+        .descuento {
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #dcfce7;
+            color: #15803d;
+            font-size: 0.75rem;
+        }
+
+        .planes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 16px;
+            margin: 0;
+            padding: 0;
+            border: 0;
+        }
+
+        .plan {
+            position: relative;
+            display: grid;
+            gap: 4px;
+            padding: 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            background: #ffffff;
+            cursor: pointer;
+            transition: border-color 0.15s, background 0.15s;
+        }
+
+        .plan:hover {
+            border-color: #93c5fd;
+        }
+
+        .plan:has(:checked) {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .plan:has(:focus-visible) {
+            outline: 3px solid #93c5fd;
+            outline-offset: 2px;
+        }
+
+        .plan input {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 20px;
+            height: 20px;
+            margin: 0;
+            accent-color: #2563eb;
+        }
+
+        .nombre {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .precio {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .precio small {
+            color: #64748b;
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+
+        .detalle {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .insignia {
+            justify-self: start;
+            padding: 2px 10px;
+            border-radius: 999px;
+            background: #2563eb;
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .anual {
+            display: none;
+        }
+
+        body:has(#pl-anual:checked) .anual {
+            display: inline;
+        }
+
+        body:has(#pl-anual:checked) .mensual {
+            display: none;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;form action="#" onsubmit="return false"&gt;
+        &lt;fieldset class="segmentado"&gt;
+            &lt;legend class="oculto"&gt;Frecuencia de pago&lt;/legend&gt;
+            &lt;input type="radio" name="pl-periodo" id="pl-mensual" checked&gt;
+            &lt;label for="pl-mensual"&gt;Mensual&lt;/label&gt;
+            &lt;input type="radio" name="pl-periodo" id="pl-anual"&gt;
+            &lt;label for="pl-anual"&gt;Anual &lt;span class="descuento"&gt;-20%&lt;/span&gt;&lt;/label&gt;
+        &lt;/fieldset&gt;
+        &lt;fieldset class="planes"&gt;
+            &lt;legend class="oculto"&gt;Elige tu plan&lt;/legend&gt;
+            &lt;label class="plan"&gt;
+                &lt;input type="radio" name="pl-plan" id="pl-basico"&gt;
+                &lt;span class="nombre"&gt;Básico&lt;/span&gt;
+                &lt;span class="precio"&gt;&lt;span class="mensual"&gt;$9&lt;/span&gt;&lt;span class="anual"&gt;$86&lt;/span&gt; &lt;small class="mensual"&gt;/mes&lt;/small&gt;&lt;small class="anual"&gt;/año&lt;/small&gt;&lt;/span&gt;
+                &lt;span class="detalle"&gt;1 usuario · 10 GB · soporte por correo&lt;/span&gt;
+            &lt;/label&gt;
+            &lt;label class="plan"&gt;
+                &lt;input type="radio" name="pl-plan" id="pl-pro" checked&gt;
+                &lt;span class="insignia"&gt;Recomendado&lt;/span&gt;
+                &lt;span class="nombre"&gt;Pro&lt;/span&gt;
+                &lt;span class="precio"&gt;&lt;span class="mensual"&gt;$19&lt;/span&gt;&lt;span class="anual"&gt;$182&lt;/span&gt; &lt;small class="mensual"&gt;/mes&lt;/small&gt;&lt;small class="anual"&gt;/año&lt;/small&gt;&lt;/span&gt;
+                &lt;span class="detalle"&gt;5 usuarios · 100 GB · soporte por chat&lt;/span&gt;
+            &lt;/label&gt;
+            &lt;label class="plan"&gt;
+                &lt;input type="radio" name="pl-plan" id="pl-empresa"&gt;
+                &lt;span class="nombre"&gt;Empresa&lt;/span&gt;
+                &lt;span class="precio"&gt;&lt;span class="mensual"&gt;$49&lt;/span&gt;&lt;span class="anual"&gt;$470&lt;/span&gt; &lt;small class="mensual"&gt;/mes&lt;/small&gt;&lt;small class="anual"&gt;/año&lt;/small&gt;&lt;/span&gt;
+                &lt;span class="detalle"&gt;Usuarios ilimitados · 1 TB · soporte 24/7&lt;/span&gt;
+            &lt;/label&gt;
+        &lt;/fieldset&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-switch" class="ejemplo">
@@ -894,6 +2003,143 @@ body:has(#pl-anual:checked) .mensual { display: none; }</pre>
                 </figure>
             </div>
             <p><code>role="switch"</code> hace que el lector de pantalla diga “interruptor, activado” en vez de “casilla, marcada”. La cuenta 48 − 22 − 3 − 3 = 20 da cuánto se mueve la bolita.</p>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Interruptores (switch) de configuración&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .panel {
+            max-width: 480px;
+            padding: 4px 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+        }
+
+        .ajuste {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 14px 0;
+            transition: opacity 0.2s;
+        }
+
+        .ajuste + .ajuste {
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .ajuste label {
+            display: grid;
+            cursor: pointer;
+        }
+
+        .ajuste label span {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        .interruptor {
+            appearance: none;
+            position: relative;
+            flex: none;
+            width: 48px;
+            height: 28px;
+            margin: 0;
+            border-radius: 999px;
+            background: #cbd5e1;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .interruptor::before {
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+            transition: transform 0.2s;
+        }
+
+        .interruptor:checked {
+            background: #2563eb;
+        }
+
+        .interruptor:checked::before {
+            transform: translateX(20px);
+        }
+
+        .interruptor:focus-visible {
+            outline: 3px solid #93c5fd;
+            outline-offset: 2px;
+        }
+
+        .interruptor:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .maestro {
+            font-weight: 600;
+        }
+
+        .panel:has(#sw-silencio:checked) .ajuste:not(.maestro) {
+            opacity: 0.4;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .interruptor,
+            .interruptor::before {
+                transition: none;
+            }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;form class="panel" action="#" onsubmit="return false"&gt;
+        &lt;div class="ajuste maestro"&gt;
+            &lt;label for="sw-silencio"&gt;No molestar&lt;span&gt;Silencia todo durante 8 horas&lt;/span&gt;&lt;/label&gt;
+            &lt;input type="checkbox" role="switch" class="interruptor" id="sw-silencio"&gt;
+        &lt;/div&gt;
+        &lt;div class="ajuste"&gt;
+            &lt;label for="sw-correo"&gt;&lt;strong&gt;Correos&lt;/strong&gt;&lt;span&gt;Resumen semanal de actividad&lt;/span&gt;&lt;/label&gt;
+            &lt;input type="checkbox" role="switch" class="interruptor" id="sw-correo" checked&gt;
+        &lt;/div&gt;
+        &lt;div class="ajuste"&gt;
+            &lt;label for="sw-push"&gt;&lt;strong&gt;Notificaciones push&lt;/strong&gt;&lt;span&gt;Mensajes nuevos y menciones&lt;/span&gt;&lt;/label&gt;
+            &lt;input type="checkbox" role="switch" class="interruptor" id="sw-push" checked&gt;
+        &lt;/div&gt;
+        &lt;div class="ajuste"&gt;
+            &lt;label for="sw-sms"&gt;&lt;strong&gt;SMS&lt;/strong&gt;&lt;span&gt;Solo alertas de seguridad&lt;/span&gt;&lt;/label&gt;
+            &lt;input type="checkbox" role="switch" class="interruptor" id="sw-sms"&gt;
+        &lt;/div&gt;
+        &lt;div class="ajuste"&gt;
+            &lt;label for="sw-ofertas"&gt;&lt;strong&gt;Ofertas&lt;/strong&gt;&lt;span&gt;Disponible solo en el plan Pro&lt;/span&gt;&lt;/label&gt;
+            &lt;input type="checkbox" role="switch" class="interruptor" id="sw-ofertas" disabled&gt;
+        &lt;/div&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-select" class="ejemplo">
@@ -996,6 +2242,135 @@ body:has(#pl-anual:checked) .mensual { display: none; }</pre>
     navegadores todavía no.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Select personalizado&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .campo {
+            display: grid;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        select {
+            appearance: none;
+            width: 100%;
+            padding: 10px 40px 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background-color: #ffffff;
+            color: #0f172a;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        select:hover {
+            border-color: #94a3b8;
+        }
+
+        select:focus-visible {
+            border-color: #2563eb;
+            outline: 3px solid #93c5fd;
+            outline-offset: 1px;
+        }
+
+        .selector {
+            position: relative;
+        }
+
+        .selector::after {
+            content: "▾";
+            position: absolute;
+            top: 50%;
+            right: 14px;
+            color: #2563eb;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        .con-svg {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232563eb' stroke-width='2'/%3E%3C/svg%3E");
+            background-position: right 14px center;
+            background-repeat: no-repeat;
+        }
+
+        .pastilla {
+            padding-left: 16px;
+            border: 0;
+            border-radius: 999px;
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            font-weight: 600;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;form action="#" onsubmit="return false"&gt;
+        &lt;div class="campo"&gt;
+            &lt;label for="sl-pais"&gt;País (flecha con ::after)&lt;/label&gt;
+            &lt;div class="selector"&gt;
+                &lt;select id="sl-pais" autocomplete="country-name"&gt;
+                    &lt;option&gt;Argentina&lt;/option&gt;
+                    &lt;option&gt;Chile&lt;/option&gt;
+                    &lt;option selected&gt;Colombia&lt;/option&gt;
+                    &lt;option&gt;México&lt;/option&gt;
+                    &lt;option&gt;Perú&lt;/option&gt;
+                &lt;/select&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="campo"&gt;
+            &lt;label for="sl-sucursal"&gt;Sucursal (flecha SVG)&lt;/label&gt;
+            &lt;select id="sl-sucursal" class="con-svg"&gt;
+                &lt;optgroup label="Zona norte"&gt;
+                    &lt;option&gt;Plaza Norte&lt;/option&gt;
+                    &lt;option&gt;Los Olivos&lt;/option&gt;
+                &lt;/optgroup&gt;
+                &lt;optgroup label="Zona sur"&gt;
+                    &lt;option&gt;Costa Azul&lt;/option&gt;
+                    &lt;option&gt;Villa Sol&lt;/option&gt;
+                &lt;/optgroup&gt;
+            &lt;/select&gt;
+        &lt;/div&gt;
+        &lt;div class="campo"&gt;
+            &lt;label for="sl-orden"&gt;Ordenar productos&lt;/label&gt;
+            &lt;select id="sl-orden" class="con-svg pastilla"&gt;
+                &lt;option&gt;Más vendidos&lt;/option&gt;
+                &lt;option&gt;Precio: menor a mayor&lt;/option&gt;
+                &lt;option&gt;Precio: mayor a menor&lt;/option&gt;
+                &lt;option&gt;Novedades&lt;/option&gt;
+            &lt;/select&gt;
+        &lt;/div&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-range" class="ejemplo">
@@ -1091,6 +2466,132 @@ Pintar la parte recorrida en Chrome necesita
 JavaScript (o accent-color, como en el ejemplo 6).</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Slider (range) personalizado&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        form {
+            display: grid;
+            gap: 24px;
+            max-width: 460px;
+        }
+
+        .campo label {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+        }
+
+        .fila {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .extremos {
+            display: flex;
+            justify-content: space-between;
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        input[type="range"] {
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            margin: 14px 0;
+            border-radius: 999px;
+            background: #dbeafe;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border: 4px solid #ffffff;
+            border-radius: 50%;
+            background: #2563eb;
+            box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            box-sizing: border-box;
+            width: 24px;
+            height: 24px;
+            border: 4px solid #ffffff;
+            border-radius: 50%;
+            background: #2563eb;
+            box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+        }
+
+        input[type="range"]::-moz-range-progress {
+            height: 8px;
+            border-radius: 999px;
+            background: #2563eb;
+        }
+
+        input[type="range"]:focus-visible {
+            outline: 3px solid #93c5fd;
+            outline-offset: 6px;
+        }
+
+        input[type="range"]:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        input[type="range"].grueso {
+            height: 14px;
+            background: linear-gradient(90deg, #22c55e, #eab308, #ef4444);
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;form action="#" onsubmit="return false"&gt;
+        &lt;div class="campo"&gt;
+            &lt;label for="rg-volumen"&gt;Volumen&lt;/label&gt;
+            &lt;div class="fila"&gt;
+                &lt;span aria-hidden="true"&gt;🔈&lt;/span&gt;
+                &lt;input type="range" id="rg-volumen" min="0" max="100" value="65"&gt;
+                &lt;span aria-hidden="true"&gt;🔊&lt;/span&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="campo"&gt;
+            &lt;label for="rg-precio"&gt;Precio máximo&lt;/label&gt;
+            &lt;input type="range" id="rg-precio" min="0" max="500" step="10" value="220"&gt;
+            &lt;div class="extremos"&gt;&lt;span&gt;$0&lt;/span&gt;&lt;span&gt;$250&lt;/span&gt;&lt;span&gt;$500&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="campo"&gt;
+            &lt;label for="rg-picante"&gt;Nivel de picante&lt;/label&gt;
+            &lt;input type="range" id="rg-picante" class="grueso" min="1" max="5" value="2"&gt;
+            &lt;div class="extremos"&gt;&lt;span&gt;Suave&lt;/span&gt;&lt;span&gt;Muy picante&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="campo"&gt;
+            &lt;label for="rg-brillo"&gt;Brillo (desactivado)&lt;/label&gt;
+            &lt;input type="range" id="rg-brillo" value="40" disabled&gt;
+        &lt;/div&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-archivo" class="ejemplo">
@@ -1172,6 +2673,144 @@ input[type="file"]:hover::file-selector-button {
                 </figure>
             </div>
             <p>El input es <code>required</code>: vacío es <code>:invalid</code> y con archivos pasa a <code>:valid</code>. Así la zona se pone verde sin JavaScript. Mostrar el nombre de cada archivo o resaltar la zona mientras se arrastra sí necesita JavaScript.</p>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Subir archivos: botón y zona de arrastre&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        form {
+            display: grid;
+            gap: 24px;
+            max-width: 520px;
+        }
+
+        .campo {
+            display: grid;
+            gap: 8px;
+        }
+
+        .campo label {
+            font-weight: 600;
+        }
+
+        input[type="file"] {
+            color: #475569;
+            font: inherit;
+        }
+
+        input[type="file"]::file-selector-button {
+            margin-right: 12px;
+            padding: 10px 18px;
+            border: 0;
+            border-radius: 8px;
+            background: #2563eb;
+            color: #ffffff;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        input[type="file"]:hover::file-selector-button {
+            background: #1d4ed8;
+        }
+
+        input[type="file"]:focus-visible {
+            outline: 3px solid #93c5fd;
+            outline-offset: 2px;
+        }
+
+        .zona {
+            position: relative;
+            display: grid;
+            justify-items: center;
+            gap: 4px;
+            padding: 32px 16px;
+            border: 2px dashed #93c5fd;
+            border-radius: 14px;
+            background: #f8fbff;
+            text-align: center;
+            transition: background 0.15s, border-color 0.15s;
+        }
+
+        .zona input {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .zona:hover {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .zona:has(input:focus-visible) {
+            outline: 3px solid #93c5fd;
+            outline-offset: 2px;
+        }
+
+        .zona .grande {
+            font-size: 2rem;
+        }
+
+        .zona .detalle {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        .listo {
+            display: none;
+            color: #15803d;
+            font-weight: 600;
+        }
+
+        .zona:has(input:valid) {
+            border-style: solid;
+            border-color: #16a34a;
+            background: #f0fdf4;
+        }
+
+        .zona:has(input:valid) .listo {
+            display: block;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;form action="#" onsubmit="return false"&gt;
+        &lt;div class="campo"&gt;
+            &lt;label for="ar-cv"&gt;Curriculum (PDF)&lt;/label&gt;
+            &lt;input type="file" id="ar-cv" accept=".pdf"&gt;
+        &lt;/div&gt;
+        &lt;div class="campo"&gt;
+            &lt;label for="ar-fotos"&gt;Fotos del producto&lt;/label&gt;
+            &lt;div class="zona"&gt;
+                &lt;span class="grande" aria-hidden="true"&gt;📷&lt;/span&gt;
+                &lt;strong&gt;Arrastra tus fotos aquí&lt;/strong&gt;
+                &lt;span class="detalle"&gt;o haz clic para elegirlas · JPG o PNG, hasta 5 MB&lt;/span&gt;
+                &lt;span class="listo"&gt;✓ Archivos seleccionados&lt;/span&gt;
+                &lt;input type="file" id="ar-fotos" accept="image/png, image/jpeg" multiple required&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-textarea" class="ejemplo">
@@ -1260,6 +2899,179 @@ maxlength="280"
     Un contador "37 / 280" en vivo necesita JavaScript.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Textarea que crece, cursor y selección&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        form {
+            display: grid;
+            gap: 24px;
+            max-width: 560px;
+        }
+
+        .comentario {
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        .comentario:focus-within {
+            border-color: #2563eb;
+            outline: 3px solid #93c5fd;
+        }
+
+        .comentario label {
+            display: block;
+            padding: 12px 14px 0;
+            font-weight: 600;
+        }
+
+        textarea {
+            display: block;
+            width: 100%;
+            min-height: 90px;
+            max-height: 260px;
+            padding: 8px 14px;
+            border: 0;
+            outline: none;
+            background: transparent;
+            font: inherit;
+            line-height: 1.5;
+            resize: vertical;
+            field-sizing: content;
+            caret-color: #2563eb;
+        }
+
+        textarea::placeholder {
+            color: #94a3b8;
+            font-style: italic;
+        }
+
+        textarea::selection {
+            background: #fde68a;
+            color: #0f172a;
+        }
+
+        .pie {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 8px 8px 8px 14px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .contador {
+            color: #94a3b8;
+            font-size: 0.8rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .comentario:focus-within .contador {
+            color: #2563eb;
+        }
+
+        .comentario:has(textarea:user-invalid) .contador {
+            color: #dc2626;
+        }
+
+        .pie button {
+            min-height: 40px;
+            padding: 0 18px;
+            border: 0;
+            border-radius: 8px;
+            background: #2563eb;
+            color: #ffffff;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .frase {
+            font-size: 1.15rem;
+            line-height: 2.2;
+        }
+
+        .frase input {
+            min-width: 4ch;
+            max-width: 100%;
+            padding: 0 6px;
+            border: 0;
+            border-bottom: 2px dashed #2563eb;
+            background: #eff6ff;
+            color: #1d4ed8;
+            font: inherit;
+            font-weight: 700;
+            field-sizing: content;
+            caret-color: #dc2626;
+        }
+
+        .frase input:focus {
+            border-bottom-style: solid;
+            outline: none;
+            background: #dbeafe;
+        }
+
+        .frase input::placeholder {
+            color: #93c5fd;
+            font-weight: 400;
+        }
+
+        .aviso {
+            display: none;
+            margin: 0;
+            padding: 10px 14px;
+            border-radius: 8px;
+            background: #fef3c7;
+            color: #92400e;
+            font-size: 0.9rem;
+        }
+
+        @supports not (field-sizing: content) {
+            .aviso {
+                display: block;
+            }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;form action="#" onsubmit="return false"&gt;
+        &lt;p class="aviso"&gt;Tu navegador todavía no soporta &lt;code&gt;field-sizing&lt;/code&gt;: los campos tienen tamaño fijo, pero el formulario funciona igual.&lt;/p&gt;
+        &lt;div class="comentario"&gt;
+            &lt;label for="tx-comentario"&gt;Deja tu comentario&lt;/label&gt;
+            &lt;textarea id="tx-comentario" rows="3" minlength="10" maxlength="280" placeholder="¿Qué te pareció la clase? Escribe al menos 10 caracteres…" aria-describedby="tx-contador"&gt;Me gustó mucho el ejemplo de los interruptores.&lt;/textarea&gt;
+            &lt;div class="pie"&gt;
+                &lt;span class="contador" id="tx-contador"&gt;Mínimo 10 · máximo 280 caracteres&lt;/span&gt;
+                &lt;button type="submit"&gt;Publicar&lt;/button&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;p class="frase"&gt;
+            &lt;label for="tx-nombre"&gt;Hola, me llamo&lt;/label&gt;
+            &lt;input type="text" id="tx-nombre" placeholder="tu nombre" autocomplete="given-name"&gt;
+            &lt;label for="tx-ciudad"&gt;y vivo en&lt;/label&gt;
+            &lt;input type="text" id="tx-ciudad" placeholder="tu ciudad" autocomplete="address-level2"&gt;.
+        &lt;/p&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-estrellas" class="ejemplo">
@@ -1349,6 +3161,169 @@ maxlength="280"
                 </figure>
             </div>
             <p>La línea de abajo es otra idea: un promedio de 4,2 se dibuja con un degradado cortado al 84% (4,2 ÷ 5) y recortado a la forma del texto.</p>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Calificación con estrellas, solo CSS&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .oculto {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        .tarjeta {
+            max-width: 420px;
+            margin: 0;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            text-align: center;
+        }
+
+        legend {
+            padding: 0 6px;
+            font-weight: 700;
+        }
+
+        .estrellas {
+            display: inline-flex;
+            flex-direction: row-reverse;
+            gap: 4px;
+        }
+
+        .estrellas input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .estrellas label {
+            color: #cbd5e1;
+            font-size: 2.4rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: color 0.1s, transform 0.1s;
+        }
+
+        .estrellas label::before {
+            content: "★";
+        }
+
+        .estrellas label:hover {
+            transform: scale(1.15);
+        }
+
+        .estrellas input:checked ~ label,
+        .estrellas label:hover,
+        .estrellas label:hover ~ label {
+            color: #f59e0b;
+        }
+
+        .estrellas input:focus-visible + label {
+            outline: 3px solid #93c5fd;
+            border-radius: 4px;
+        }
+
+        .mensaje {
+            min-height: 1.6em;
+            margin: 8px 0 0;
+            color: #64748b;
+        }
+
+        .mensaje span {
+            display: none;
+        }
+
+        .mensaje .m0 {
+            display: inline;
+        }
+
+        .tarjeta:has(.estrellas :checked) .m0 {
+            display: none;
+        }
+
+        .tarjeta:has(#est-1:checked) .m1,
+        .tarjeta:has(#est-2:checked) .m2,
+        .tarjeta:has(#est-3:checked) .m3,
+        .tarjeta:has(#est-4:checked) .m4,
+        .tarjeta:has(#est-5:checked) .m5 {
+            display: inline;
+        }
+
+        .producto {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .promedio {
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+        }
+
+        .promedio::before {
+            content: "★★★★★";
+            background: linear-gradient(90deg, #f59e0b 84%, #cbd5e1 84%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .producto span {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;form action="#" onsubmit="return false"&gt;
+        &lt;fieldset class="tarjeta"&gt;
+            &lt;legend&gt;¿Cómo calificas tu pedido?&lt;/legend&gt;
+            &lt;div class="estrellas"&gt;
+                &lt;input type="radio" name="est" id="est-5"&gt;&lt;label for="est-5"&gt;&lt;span class="oculto"&gt;5 estrellas&lt;/span&gt;&lt;/label&gt;
+                &lt;input type="radio" name="est" id="est-4"&gt;&lt;label for="est-4"&gt;&lt;span class="oculto"&gt;4 estrellas&lt;/span&gt;&lt;/label&gt;
+                &lt;input type="radio" name="est" id="est-3"&gt;&lt;label for="est-3"&gt;&lt;span class="oculto"&gt;3 estrellas&lt;/span&gt;&lt;/label&gt;
+                &lt;input type="radio" name="est" id="est-2"&gt;&lt;label for="est-2"&gt;&lt;span class="oculto"&gt;2 estrellas&lt;/span&gt;&lt;/label&gt;
+                &lt;input type="radio" name="est" id="est-1"&gt;&lt;label for="est-1"&gt;&lt;span class="oculto"&gt;1 estrella&lt;/span&gt;&lt;/label&gt;
+            &lt;/div&gt;
+            &lt;p class="mensaje"&gt;
+                &lt;span class="m0"&gt;Toca una estrella&lt;/span&gt;
+                &lt;span class="m1"&gt;Muy malo 😞&lt;/span&gt;
+                &lt;span class="m2"&gt;Malo 😕&lt;/span&gt;
+                &lt;span class="m3"&gt;Regular 😐&lt;/span&gt;
+                &lt;span class="m4"&gt;Bueno 🙂&lt;/span&gt;
+                &lt;span class="m5"&gt;¡Excelente! 🤩&lt;/span&gt;
+            &lt;/p&gt;
+        &lt;/fieldset&gt;
+        &lt;div class="producto"&gt;
+            &lt;span class="promedio" role="img" aria-label="4,2 de 5 estrellas"&gt;&lt;/span&gt;
+            &lt;strong&gt;4,2&lt;/strong&gt;
+            &lt;span&gt;(318 reseñas)&lt;/span&gt;
+        &lt;/div&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-login" class="ejemplo">
@@ -1463,6 +3438,280 @@ Bien puestos, el gestor de contraseñas del
 navegador y del celular funciona solo.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Ingreso y registro: una tarjeta pulida&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .oculto {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        .tarjeta {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 28px;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: 0 10px 30px rgb(15 23 42 / 0.08);
+        }
+
+        .marca {
+            margin: 0 0 16px;
+            color: #2563eb;
+            font-size: 1.3rem;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .pestanas {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            margin: 0 0 20px;
+            padding: 0;
+            border: 0;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .pestanas input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .pestanas label {
+            margin-bottom: -2px;
+            padding: 10px;
+            border-bottom: 2px solid transparent;
+            color: #64748b;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .pestanas input:checked + label {
+            border-bottom-color: #2563eb;
+            color: #2563eb;
+        }
+
+        .pestanas input:focus-visible + label {
+            outline: 3px solid #93c5fd;
+        }
+
+        .registro {
+            display: none;
+        }
+
+        body:has(#lg-registro:checked) .registro {
+            display: grid;
+        }
+
+        body:has(#lg-registro:checked) .ingreso {
+            display: none;
+        }
+
+        form {
+            display: grid;
+            gap: 14px;
+        }
+
+        h3 {
+            margin: 0;
+            font-size: 1.25rem;
+        }
+
+        .sub {
+            margin: -8px 0 4px;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .campo {
+            display: grid;
+            gap: 6px;
+        }
+
+        .campo label,
+        .fila-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .fila-label {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .fila-label a {
+            color: #2563eb;
+            font-weight: 400;
+            text-decoration: none;
+        }
+
+        input:not([type="checkbox"], [type="radio"]) {
+            min-height: 44px;
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font: inherit;
+        }
+
+        input:not([type="checkbox"], [type="radio"]):focus {
+            border-color: #2563eb;
+            outline: 3px solid #93c5fd;
+            outline-offset: 1px;
+        }
+
+        input:user-invalid {
+            border-color: #dc2626;
+        }
+
+        .recordar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            accent-color: #2563eb;
+        }
+
+        .recordar input {
+            width: 18px;
+            height: 18px;
+            margin: 0;
+        }
+
+        .boton {
+            min-height: 46px;
+            border: 0;
+            border-radius: 10px;
+            background: #2563eb;
+            color: #ffffff;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.05s;
+        }
+
+        .boton:hover {
+            background: #1d4ed8;
+        }
+
+        .boton:active {
+            transform: translateY(1px);
+        }
+
+        .boton:focus-visible {
+            outline: 3px solid #93c5fd;
+            outline-offset: 2px;
+        }
+
+        .boton.secundario {
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #0f172a;
+        }
+
+        .boton.secundario:hover {
+            background: #f8fafc;
+        }
+
+        .separador {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        .separador::before,
+        .separador::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #e2e8f0;
+        }
+
+        .legal {
+            margin: 0;
+            color: #64748b;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="tarjeta"&gt;
+        &lt;p class="marca"&gt;◆ Nubo&lt;/p&gt;
+        &lt;fieldset class="pestanas"&gt;
+            &lt;legend class="oculto"&gt;Elige una opción&lt;/legend&gt;
+            &lt;input type="radio" name="lg-modo" id="lg-ingresar" checked&gt;
+            &lt;label for="lg-ingresar"&gt;Ingresar&lt;/label&gt;
+            &lt;input type="radio" name="lg-modo" id="lg-registro"&gt;
+            &lt;label for="lg-registro"&gt;Crear cuenta&lt;/label&gt;
+        &lt;/fieldset&gt;
+        &lt;form class="ingreso" action="#" onsubmit="return false"&gt;
+            &lt;h3&gt;Bienvenido de nuevo&lt;/h3&gt;
+            &lt;p class="sub"&gt;Ingresa con tu correo y contraseña.&lt;/p&gt;
+            &lt;div class="campo"&gt;
+                &lt;label for="lg-correo"&gt;Correo&lt;/label&gt;
+                &lt;input type="email" id="lg-correo" autocomplete="email" required&gt;
+            &lt;/div&gt;
+            &lt;div class="campo"&gt;
+                &lt;div class="fila-label"&gt;
+                    &lt;label for="lg-clave"&gt;Contraseña&lt;/label&gt;
+                    &lt;a href="#ej-login"&gt;¿La olvidaste?&lt;/a&gt;
+                &lt;/div&gt;
+                &lt;input type="password" id="lg-clave" autocomplete="current-password" required&gt;
+            &lt;/div&gt;
+            &lt;label class="recordar"&gt;&lt;input type="checkbox" id="lg-recordar" checked&gt; Recordarme en este equipo&lt;/label&gt;
+            &lt;button type="submit" class="boton"&gt;Ingresar&lt;/button&gt;
+            &lt;div class="separador"&gt;o&lt;/div&gt;
+            &lt;button type="button" class="boton secundario"&gt;Recibir un enlace por correo&lt;/button&gt;
+        &lt;/form&gt;
+        &lt;form class="registro" action="#" onsubmit="return false"&gt;
+            &lt;h3&gt;Crea tu cuenta&lt;/h3&gt;
+            &lt;p class="sub"&gt;Gratis durante 14 días, sin tarjeta.&lt;/p&gt;
+            &lt;div class="campo"&gt;
+                &lt;label for="lg-nombre"&gt;Nombre&lt;/label&gt;
+                &lt;input type="text" id="lg-nombre" autocomplete="name" required&gt;
+            &lt;/div&gt;
+            &lt;div class="campo"&gt;
+                &lt;label for="lg-correo-nuevo"&gt;Correo&lt;/label&gt;
+                &lt;input type="email" id="lg-correo-nuevo" autocomplete="email" required&gt;
+            &lt;/div&gt;
+            &lt;div class="campo"&gt;
+                &lt;label for="lg-clave-nueva"&gt;Contraseña&lt;/label&gt;
+                &lt;input type="password" id="lg-clave-nueva" autocomplete="new-password" minlength="8" required&gt;
+            &lt;/div&gt;
+            &lt;label class="recordar"&gt;&lt;input type="checkbox" id="lg-terminos" required&gt; Acepto los términos y condiciones&lt;/label&gt;
+            &lt;button type="submit" class="boton"&gt;Crear cuenta&lt;/button&gt;
+            &lt;p class="legal"&gt;Nunca compartiremos tu correo.&lt;/p&gt;
+        &lt;/form&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-pago" class="ejemplo">
@@ -1580,6 +3829,290 @@ no se suma, puede llevar espacios y
 type="number" le pondría flechitas.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Checkout: pago con tarjeta&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .checkout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            align-items: start;
+        }
+
+        form {
+            display: grid;
+            gap: 16px;
+        }
+
+        .metodos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 0;
+            padding: 0;
+            border: 0;
+        }
+
+        .metodos legend {
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .metodo {
+            display: grid;
+            justify-items: center;
+            gap: 2px;
+            padding: 12px 6px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .metodo span {
+            font-size: 1.4rem;
+        }
+
+        .metodo input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .metodo:has(:checked) {
+            border-color: #2563eb;
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .metodo:has(:focus-visible) {
+            outline: 3px solid #93c5fd;
+        }
+
+        .campos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .campo {
+            display: grid;
+            gap: 6px;
+        }
+
+        .ancho {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .campos input,
+        .campos select {
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: #ffffff;
+            font: inherit;
+        }
+
+        .campos input:focus,
+        .campos select:focus {
+            border-color: #2563eb;
+            outline: 3px solid #93c5fd;
+            outline-offset: 1px;
+        }
+
+        .numero {
+            position: relative;
+        }
+
+        .numero input {
+            padding-right: 90px;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 1px;
+        }
+
+        .marcas {
+            position: absolute;
+            right: 10px;
+            bottom: 12px;
+            display: flex;
+            gap: 4px;
+            pointer-events: none;
+        }
+
+        .marcas span {
+            padding: 1px 5px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            color: #475569;
+            font-size: 0.65rem;
+            font-weight: 700;
+        }
+
+        .datos-transferencia {
+            display: none;
+            margin: 0;
+            padding: 14px;
+            border-radius: 10px;
+            background: #f8fafc;
+            font-size: 0.9rem;
+        }
+
+        body:has(#pg-transferencia:checked) .datos-transferencia {
+            display: block;
+        }
+
+        body:has(#pg-transferencia:checked) .datos-tarjeta {
+            display: none;
+        }
+
+        body:has(#pg-efectivo:checked) .datos-tarjeta {
+            display: none;
+        }
+
+        .datos-efectivo {
+            display: none;
+            margin: 0;
+            padding: 14px;
+            border-radius: 10px;
+            background: #f8fafc;
+            font-size: 0.9rem;
+        }
+
+        body:has(#pg-efectivo:checked) .datos-efectivo {
+            display: block;
+        }
+
+        .pagar {
+            min-height: 48px;
+            border: 0;
+            border-radius: 10px;
+            background: #2563eb;
+            color: #ffffff;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .pagar:hover {
+            background: #1d4ed8;
+        }
+
+        .seguro {
+            margin: 0;
+            color: #64748b;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        .resumen {
+            padding: 20px;
+            border-radius: 12px;
+            background: #f8fafc;
+        }
+
+        .resumen h3 {
+            margin: 0 0 12px;
+            font-size: 1rem;
+        }
+
+        .linea {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 0.9rem;
+        }
+
+        .total {
+            margin-top: 6px;
+            padding-top: 12px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="checkout"&gt;
+        &lt;form action="#" onsubmit="return false"&gt;
+            &lt;fieldset class="metodos"&gt;
+                &lt;legend&gt;Método de pago&lt;/legend&gt;
+                &lt;label class="metodo"&gt;&lt;input type="radio" name="pg-metodo" id="pg-tarjeta" checked&gt;&lt;span aria-hidden="true"&gt;💳&lt;/span&gt;Tarjeta&lt;/label&gt;
+                &lt;label class="metodo"&gt;&lt;input type="radio" name="pg-metodo" id="pg-transferencia"&gt;&lt;span aria-hidden="true"&gt;🏦&lt;/span&gt;Transferencia&lt;/label&gt;
+                &lt;label class="metodo"&gt;&lt;input type="radio" name="pg-metodo" id="pg-efectivo"&gt;&lt;span aria-hidden="true"&gt;💵&lt;/span&gt;Efectivo&lt;/label&gt;
+            &lt;/fieldset&gt;
+            &lt;div class="campos datos-tarjeta"&gt;
+                &lt;div class="campo ancho"&gt;
+                    &lt;label for="pg-titular"&gt;Nombre en la tarjeta&lt;/label&gt;
+                    &lt;input type="text" id="pg-titular" autocomplete="cc-name" placeholder="ANA RÍOS"&gt;
+                &lt;/div&gt;
+                &lt;div class="campo ancho numero"&gt;
+                    &lt;label for="pg-numero"&gt;Número de tarjeta&lt;/label&gt;
+                    &lt;input type="text" id="pg-numero" inputmode="numeric" autocomplete="cc-number" pattern="[0-9 ]{13,23}" placeholder="1234 5678 9012 3456"&gt;
+                    &lt;span class="marcas" aria-hidden="true"&gt;&lt;span&gt;VISA&lt;/span&gt;&lt;span&gt;MC&lt;/span&gt;&lt;/span&gt;
+                &lt;/div&gt;
+                &lt;div class="campo"&gt;
+                    &lt;label for="pg-vence"&gt;Vencimiento&lt;/label&gt;
+                    &lt;input type="text" id="pg-vence" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / AA"&gt;
+                &lt;/div&gt;
+                &lt;div class="campo"&gt;
+                    &lt;label for="pg-cvc"&gt;CVC&lt;/label&gt;
+                    &lt;input type="text" id="pg-cvc" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="123"&gt;
+                &lt;/div&gt;
+                &lt;div class="campo"&gt;
+                    &lt;label for="pg-pais"&gt;País&lt;/label&gt;
+                    &lt;select id="pg-pais" autocomplete="country-name"&gt;
+                        &lt;option&gt;Chile&lt;/option&gt;
+                        &lt;option&gt;Ecuador&lt;/option&gt;
+                        &lt;option&gt;Perú&lt;/option&gt;
+                    &lt;/select&gt;
+                &lt;/div&gt;
+                &lt;div class="campo"&gt;
+                    &lt;label for="pg-postal"&gt;Código postal&lt;/label&gt;
+                    &lt;input type="text" id="pg-postal" inputmode="numeric" autocomplete="postal-code"&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;p class="datos-transferencia"&gt;Al confirmar te mostraremos los datos de la cuenta bancaria de Tienda Lumo. Tu pedido se envía cuando recibamos la transferencia.&lt;/p&gt;
+            &lt;p class="datos-efectivo"&gt;Recibirás un código para pagar en cualquier agente o tienda de conveniencia. Tienes 48 horas.&lt;/p&gt;
+            &lt;button type="submit" class="pagar"&gt;Pagar $54,90&lt;/button&gt;
+            &lt;p class="seguro"&gt;🔒 Pago cifrado · Tus datos no se guardan&lt;/p&gt;
+        &lt;/form&gt;
+        &lt;aside class="resumen" aria-label="Resumen del pedido"&gt;
+            &lt;h3&gt;Tu pedido&lt;/h3&gt;
+            &lt;div class="linea"&gt;&lt;span&gt;Mochila urbana&lt;/span&gt;&lt;span&gt;$39,90&lt;/span&gt;&lt;/div&gt;
+            &lt;div class="linea"&gt;&lt;span&gt;Botella térmica&lt;/span&gt;&lt;span&gt;$10,00&lt;/span&gt;&lt;/div&gt;
+            &lt;div class="linea"&gt;&lt;span&gt;Envío&lt;/span&gt;&lt;span&gt;$5,00&lt;/span&gt;&lt;/div&gt;
+            &lt;div class="linea total"&gt;&lt;span&gt;Total&lt;/span&gt;&lt;span&gt;$54,90&lt;/span&gt;&lt;/div&gt;
+        &lt;/aside&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-pasos" class="ejemplo">
@@ -1718,6 +4251,305 @@ body:has(#ps-3:checked) .relleno { width: 100%; }
 }</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Encuesta paso a paso con indicador&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .tarjeta {
+            max-width: 560px;
+            padding: 24px;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+        }
+
+        .control-paso {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .indicador {
+            display: flex;
+            justify-content: space-between;
+            margin: 0 0 8px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .indicador label {
+            display: grid;
+            justify-items: center;
+            gap: 4px;
+            color: #94a3b8;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .num {
+            position: relative;
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            border: 2px solid #cbd5e1;
+            border-radius: 50%;
+            background: #ffffff;
+        }
+
+        body:has(#ps-1:checked) .ind-1 label,
+        body:has(#ps-2:checked) .ind-2 label,
+        body:has(#ps-3:checked) .ind-3 label {
+            color: #2563eb;
+        }
+
+        body:has(#ps-1:checked) .ind-1 .num,
+        body:has(#ps-2:checked) .ind-2 .num,
+        body:has(#ps-3:checked) .ind-3 .num {
+            border-color: #2563eb;
+            background: #2563eb;
+            color: #ffffff;
+        }
+
+        body:has(#ps-2:checked) .ind-1 .num,
+        body:has(#ps-3:checked) .ind-1 .num,
+        body:has(#ps-3:checked) .ind-2 .num {
+            border-color: #16a34a;
+            background: #dcfce7;
+            color: transparent;
+        }
+
+        body:has(#ps-2:checked) .ind-1 .num::before,
+        body:has(#ps-3:checked) .ind-1 .num::before,
+        body:has(#ps-3:checked) .ind-2 .num::before {
+            content: "✓";
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            color: #16a34a;
+        }
+
+        .barra {
+            height: 6px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: #e2e8f0;
+        }
+
+        .relleno {
+            width: 33%;
+            height: 100%;
+            border-radius: 999px;
+            background: #2563eb;
+            transition: width 0.3s;
+        }
+
+        body:has(#ps-2:checked) .relleno {
+            width: 66%;
+        }
+
+        body:has(#ps-3:checked) .relleno {
+            width: 100%;
+        }
+
+        .paso {
+            display: none;
+            margin: 0;
+            padding: 0;
+            border: 0;
+        }
+
+        body:has(#ps-1:checked) .paso-1,
+        body:has(#ps-2:checked) .paso-2,
+        body:has(#ps-3:checked) .paso-3 {
+            display: grid;
+            gap: 14px;
+        }
+
+        legend {
+            margin-bottom: 4px;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .campo {
+            display: grid;
+            gap: 6px;
+        }
+
+        .campo label,
+        .pregunta {
+            margin: 0;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .campo input,
+        .campo textarea {
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font: inherit;
+        }
+
+        .campo input:focus,
+        .campo textarea:focus {
+            border-color: #2563eb;
+            outline: 3px solid #93c5fd;
+        }
+
+        .escala {
+            display: grid;
+            grid-template-columns: repeat(11, 1fr);
+            gap: 4px;
+        }
+
+        .escala input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .escala label {
+            display: grid;
+            place-items: center;
+            min-height: 44px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .escala label:hover {
+            border-color: #2563eb;
+        }
+
+        .escala input:checked + label {
+            border-color: #2563eb;
+            background: #2563eb;
+            color: #ffffff;
+        }
+
+        .escala input:focus-visible + label {
+            outline: 3px solid #93c5fd;
+        }
+
+        .extremos {
+            display: flex;
+            justify-content: space-between;
+            color: #64748b;
+            font-size: 0.8rem;
+        }
+
+        .acciones {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .boton {
+            display: inline-grid;
+            place-items: center;
+            min-height: 44px;
+            padding: 0 18px;
+            border: 1px solid #2563eb;
+            border-radius: 8px;
+            background: #2563eb;
+            color: #ffffff;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .boton.atras {
+            background: #ffffff;
+            color: #2563eb;
+        }
+
+        .acciones .boton:only-child {
+            margin-left: auto;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;form class="tarjeta" action="#" onsubmit="return false"&gt;
+        &lt;input type="radio" name="ps-paso" id="ps-1" class="control-paso" checked&gt;
+        &lt;input type="radio" name="ps-paso" id="ps-2" class="control-paso"&gt;
+        &lt;input type="radio" name="ps-paso" id="ps-3" class="control-paso"&gt;
+        &lt;ol class="indicador"&gt;
+            &lt;li class="ind-1"&gt;&lt;label for="ps-1"&gt;&lt;span class="num"&gt;1&lt;/span&gt;Tus datos&lt;/label&gt;&lt;/li&gt;
+            &lt;li class="ind-2"&gt;&lt;label for="ps-2"&gt;&lt;span class="num"&gt;2&lt;/span&gt;Experiencia&lt;/label&gt;&lt;/li&gt;
+            &lt;li class="ind-3"&gt;&lt;label for="ps-3"&gt;&lt;span class="num"&gt;3&lt;/span&gt;Comentarios&lt;/label&gt;&lt;/li&gt;
+        &lt;/ol&gt;
+        &lt;div class="barra"&gt;&lt;div class="relleno"&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;fieldset class="paso paso-1"&gt;
+            &lt;legend&gt;Cuéntanos quién eres&lt;/legend&gt;
+            &lt;div class="campo"&gt;
+                &lt;label for="ps-nombre"&gt;Nombre&lt;/label&gt;
+                &lt;input type="text" id="ps-nombre" autocomplete="given-name"&gt;
+            &lt;/div&gt;
+            &lt;div class="campo"&gt;
+                &lt;label for="ps-correo"&gt;Correo (opcional)&lt;/label&gt;
+                &lt;input type="email" id="ps-correo" autocomplete="email"&gt;
+            &lt;/div&gt;
+            &lt;div class="acciones"&gt;
+                &lt;label for="ps-2" class="boton"&gt;Siguiente →&lt;/label&gt;
+            &lt;/div&gt;
+        &lt;/fieldset&gt;
+        &lt;fieldset class="paso paso-2"&gt;
+            &lt;legend&gt;Tu experiencia&lt;/legend&gt;
+            &lt;p class="pregunta"&gt;Del 0 al 10, ¿qué tan probable es que nos recomiendes?&lt;/p&gt;
+            &lt;div class="escala"&gt;
+                &lt;input type="radio" name="ps-nps" id="ps-nps-0"&gt;&lt;label for="ps-nps-0"&gt;0&lt;/label&gt;
+                &lt;input type="radio" name="ps-nps" id="ps-nps-1"&gt;&lt;label for="ps-nps-1"&gt;1&lt;/label&gt;
+                &lt;input type="radio" name="ps-nps" id="ps-nps-2"&gt;&lt;label for="ps-nps-2"&gt;2&lt;/label&gt;
+                &lt;input type="radio" name="ps-nps" id="ps-nps-3"&gt;&lt;label for="ps-nps-3"&gt;3&lt;/label&gt;
+                &lt;input type="radio" name="ps-nps" id="ps-nps-4"&gt;&lt;label for="ps-nps-4"&gt;4&lt;/label&gt;
+                &lt;input type="radio" name="ps-nps" id="ps-nps-5"&gt;&lt;label for="ps-nps-5"&gt;5&lt;/label&gt;
+                &lt;input type="radio" name="ps-nps" id="ps-nps-6"&gt;&lt;label for="ps-nps-6"&gt;6&lt;/label&gt;
+                &lt;input type="radio" name="ps-nps" id="ps-nps-7"&gt;&lt;label for="ps-nps-7"&gt;7&lt;/label&gt;
+                &lt;input type="radio" name="ps-nps" id="ps-nps-8"&gt;&lt;label for="ps-nps-8"&gt;8&lt;/label&gt;
+                &lt;input type="radio" name="ps-nps" id="ps-nps-9"&gt;&lt;label for="ps-nps-9"&gt;9&lt;/label&gt;
+                &lt;input type="radio" name="ps-nps" id="ps-nps-10"&gt;&lt;label for="ps-nps-10"&gt;10&lt;/label&gt;
+            &lt;/div&gt;
+            &lt;div class="extremos"&gt;&lt;span&gt;Nada probable&lt;/span&gt;&lt;span&gt;Muy probable&lt;/span&gt;&lt;/div&gt;
+            &lt;div class="acciones"&gt;
+                &lt;label for="ps-1" class="boton atras"&gt;← Atrás&lt;/label&gt;
+                &lt;label for="ps-3" class="boton"&gt;Siguiente →&lt;/label&gt;
+            &lt;/div&gt;
+        &lt;/fieldset&gt;
+        &lt;fieldset class="paso paso-3"&gt;
+            &lt;legend&gt;¿Algo más que quieras decirnos?&lt;/legend&gt;
+            &lt;div class="campo"&gt;
+                &lt;label for="ps-comentario"&gt;Comentario&lt;/label&gt;
+                &lt;textarea id="ps-comentario" rows="3"&gt;&lt;/textarea&gt;
+            &lt;/div&gt;
+            &lt;div class="acciones"&gt;
+                &lt;label for="ps-2" class="boton atras"&gt;← Atrás&lt;/label&gt;
+                &lt;button type="submit" class="boton"&gt;Enviar encuesta&lt;/button&gt;
+            &lt;/div&gt;
+        &lt;/fieldset&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-otp" class="ejemplo">
@@ -1808,13 +4640,184 @@ form:not(:has(input:placeholder-shown)) .verificar {
                 </figure>
             </div>
             <p><code>autocomplete="one-time-code"</code> hace que el celular ofrezca pegar el código del SMS. Pasar solo a la siguiente caja al escribir un dígito necesita JavaScript; por eso muchos sitios usan un único input con <code>letter-spacing</code> grande.</p>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Código de verificación (OTP)&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .oculto {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        .tarjeta {
+            max-width: 420px;
+            margin: 0 auto;
+            padding: 28px;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .tarjeta h3 {
+            margin: 0;
+        }
+
+        .sub {
+            margin: 4px 0 20px;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        fieldset {
+            margin: 0;
+            padding: 0;
+            border: 0;
+        }
+
+        .digitos {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .digitos input {
+            width: 48px;
+            height: 58px;
+            padding: 0;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #0f172a;
+            font: inherit;
+            font-size: 1.6rem;
+            font-weight: 700;
+            text-align: center;
+            caret-color: #2563eb;
+            transition: border-color 0.15s, transform 0.15s;
+        }
+
+        .digitos input:nth-of-type(3) {
+            margin-right: 12px;
+        }
+
+        .digitos input::placeholder {
+            color: #cbd5e1;
+        }
+
+        .digitos input:focus {
+            border-color: #2563eb;
+            outline: 3px solid #93c5fd;
+            transform: translateY(-2px);
+        }
+
+        .digitos input:not(:placeholder-shown) {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .digitos input:user-invalid {
+            border-color: #dc2626;
+            background: #fef2f2;
+        }
+
+        .verificar {
+            width: 100%;
+            min-height: 46px;
+            margin-top: 20px;
+            border: 0;
+            border-radius: 10px;
+            background: #cbd5e1;
+            color: #ffffff;
+            font: inherit;
+            font-weight: 700;
+            cursor: not-allowed;
+        }
+
+        form:not(:has(input:placeholder-shown)) .verificar {
+            background: #2563eb;
+            cursor: pointer;
+        }
+
+        .reenviar {
+            margin: 14px 0 0;
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        .reenviar a {
+            color: #2563eb;
+        }
+
+        @media (max-width: 420px) {
+            .digitos {
+                gap: 4px;
+            }
+
+            .digitos input {
+                width: 40px;
+                height: 50px;
+            }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="tarjeta"&gt;
+        &lt;h3&gt;Verifica tu teléfono&lt;/h3&gt;
+        &lt;p class="sub"&gt;Enviamos un código de 6 dígitos al +56 9 •••• 4821&lt;/p&gt;
+        &lt;form action="#" onsubmit="return false"&gt;
+            &lt;fieldset&gt;
+                &lt;legend class="oculto"&gt;Código de verificación&lt;/legend&gt;
+                &lt;div class="digitos"&gt;
+                    &lt;label for="otp-1" class="oculto"&gt;Dígito 1&lt;/label&gt;
+                    &lt;input type="text" id="otp-1" inputmode="numeric" pattern="[0-9]" maxlength="1" placeholder="·" autocomplete="one-time-code"&gt;
+                    &lt;label for="otp-2" class="oculto"&gt;Dígito 2&lt;/label&gt;
+                    &lt;input type="text" id="otp-2" inputmode="numeric" pattern="[0-9]" maxlength="1" placeholder="·"&gt;
+                    &lt;label for="otp-3" class="oculto"&gt;Dígito 3&lt;/label&gt;
+                    &lt;input type="text" id="otp-3" inputmode="numeric" pattern="[0-9]" maxlength="1" placeholder="·"&gt;
+                    &lt;label for="otp-4" class="oculto"&gt;Dígito 4&lt;/label&gt;
+                    &lt;input type="text" id="otp-4" inputmode="numeric" pattern="[0-9]" maxlength="1" placeholder="·"&gt;
+                    &lt;label for="otp-5" class="oculto"&gt;Dígito 5&lt;/label&gt;
+                    &lt;input type="text" id="otp-5" inputmode="numeric" pattern="[0-9]" maxlength="1" placeholder="·"&gt;
+                    &lt;label for="otp-6" class="oculto"&gt;Dígito 6&lt;/label&gt;
+                    &lt;input type="text" id="otp-6" inputmode="numeric" pattern="[0-9]" maxlength="1" placeholder="·"&gt;
+                &lt;/div&gt;
+            &lt;/fieldset&gt;
+            &lt;button type="submit" class="verificar"&gt;Verificar&lt;/button&gt;
+        &lt;/form&gt;
+        &lt;p class="reenviar"&gt;¿No te llegó? &lt;a href="#ej-otp"&gt;Reenviar código&lt;/a&gt; en 0:45&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
     </main>
 
     <footer class="leccion-pie">
         <nav aria-label="Navegación de prácticas">
             <a href="16-css-variables-temas.html">Anterior: variables y temas</a> |
-            <a href="index.html">Índice</a>
+            <a href="index.html">Índice</a> |
+            <a href="18-js-variables-tipos.html">Siguiente: JavaScript, variables y tipos</a>
         </nav>
     </footer>
 </body>

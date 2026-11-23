@@ -120,6 +120,101 @@ Sin esta línea ninguna media query
 funciona bien en un celular.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;La etiqueta meta viewport&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .telefonos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 32px;
+        }
+
+        figure {
+            margin: 0;
+            text-align: center;
+        }
+
+        .telefono {
+            width: 200px;
+            height: 360px;
+            overflow: hidden;
+            border: 8px solid #0f172a;
+            border-radius: 28px;
+            background: #ffffff;
+            text-align: left;
+        }
+
+        .pagina-mini {
+            padding: 16px;
+            font-size: 16px;
+        }
+
+        .pagina-mini h4 {
+            margin: 0 0 8px;
+            color: #ea580c;
+            font-size: 26px;
+        }
+
+        .pagina-mini button {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            background: #ea580c;
+            color: #ffffff;
+            font-size: 16px;
+        }
+
+        .sin-viewport .pagina-mini {
+            width: 980px;
+            transform: scale(0.188);
+            transform-origin: top left;
+        }
+
+        figcaption {
+            margin-top: 8px;
+            font-family: "Courier New", monospace;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="telefonos"&gt;
+        &lt;figure&gt;
+            &lt;div class="telefono sin-viewport"&gt;
+                &lt;div class="pagina-mini"&gt;&lt;h4&gt;Panadería Sol&lt;/h4&gt;&lt;p&gt;Pan recién horneado todos los días desde las 6:00.&lt;/p&gt;&lt;button type="button"&gt;Hacer pedido&lt;/button&gt;&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;figcaption&gt;Sin meta viewport&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        &lt;figure&gt;
+            &lt;div class="telefono con-viewport"&gt;
+                &lt;div class="pagina-mini"&gt;&lt;h4&gt;Panadería Sol&lt;/h4&gt;&lt;p&gt;Pan recién horneado todos los días desde las 6:00.&lt;/p&gt;&lt;button type="button"&gt;Hacer pedido&lt;/button&gt;&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;figcaption&gt;Con meta viewport&lt;/figcaption&gt;
+        &lt;/figure&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-indicador" class="ejemplo">
@@ -168,6 +263,79 @@ Por eso, con min-width, los puntos de
 quiebre se escriben de menor a mayor.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;¿Qué tamaño de pantalla tienes ahora?&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .indicador {
+            padding: 24px;
+            border-radius: 12px;
+            background: #dc2626;
+            color: #ffffff;
+            font-size: 1.3rem;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .indicador::after {
+            content: "📱 Móvil: menos de 600px";
+        }
+
+        @media (min-width: 600px) {
+            .indicador {
+                background: #f59e0b;
+                color: #1f2937;
+            }
+
+            .indicador::after {
+                content: "📟 Tablet: de 600px a 899px";
+            }
+        }
+
+        @media (min-width: 900px) {
+            .indicador {
+                background: #16a34a;
+                color: #ffffff;
+            }
+
+            .indicador::after {
+                content: "💻 Escritorio: de 900px a 1199px";
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .indicador {
+                background: #4f46e5;
+            }
+
+            .indicador::after {
+                content: "🖥️ Pantalla grande: 1200px o más";
+            }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="indicador" role="status"&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-mobile-first" class="ejemplo">
@@ -227,6 +395,68 @@ Funciona igual, pero el celular descarga
 y procesa reglas que luego deshace.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Mobile first: 1, 2 y 3 columnas&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .tarjetas {
+            display: grid;
+            gap: 12px;
+        }
+
+        .tarjeta {
+            padding: 16px;
+            border: 1px solid #fed7aa;
+            border-radius: 10px;
+            background: #fff7ed;
+        }
+
+        .tarjeta h3 {
+            margin: 0 0 4px;
+        }
+
+        @media (min-width: 600px) {
+            .tarjetas {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 900px) {
+            .tarjetas {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="tarjetas"&gt;
+        &lt;div class="tarjeta"&gt;&lt;h3&gt;Envío gratis&lt;/h3&gt;&lt;p&gt;En compras mayores a $50.&lt;/p&gt;&lt;/div&gt;
+        &lt;div class="tarjeta"&gt;&lt;h3&gt;Pago seguro&lt;/h3&gt;&lt;p&gt;Tarjeta, transferencia o efectivo.&lt;/p&gt;&lt;/div&gt;
+        &lt;div class="tarjeta"&gt;&lt;h3&gt;Devoluciones&lt;/h3&gt;&lt;p&gt;30 días para cambiar de opinión.&lt;/p&gt;&lt;/div&gt;
+        &lt;div class="tarjeta"&gt;&lt;h3&gt;Soporte&lt;/h3&gt;&lt;p&gt;Chat disponible todos los días.&lt;/p&gt;&lt;/div&gt;
+        &lt;div class="tarjeta"&gt;&lt;h3&gt;Garantía&lt;/h3&gt;&lt;p&gt;Un año en todos los productos.&lt;/p&gt;&lt;/div&gt;
+        &lt;div class="tarjeta"&gt;&lt;h3&gt;Puntos&lt;/h3&gt;&lt;p&gt;Acumula en cada compra.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-menu" class="ejemplo">
@@ -284,6 +514,107 @@ y procesa reglas que luego deshace.</pre>
                 </figure>
             </div>
             <p>Abrir el menú con una casilla oculta es un truco de CSS. En la lección 23 lo haremos con JavaScript, que es la forma habitual.</p>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Menú hamburguesa que se vuelve horizontal&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .barra {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            border-radius: 12px;
+            background: #0f172a;
+            color: #ffffff;
+        }
+
+        .logo {
+            font-weight: 800;
+        }
+
+        #menu-toggle {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .hamburguesa {
+            font-size: 1.6rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .enlaces {
+            display: none;
+            flex-basis: 100%;
+            margin: 12px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .enlaces a {
+            display: block;
+            padding: 10px 0;
+            border-top: 1px solid #1e293b;
+            color: #e2e8f0;
+            text-decoration: none;
+        }
+
+        #menu-toggle:checked ~ .enlaces {
+            display: block;
+        }
+
+        @media (min-width: 768px) {
+            .hamburguesa {
+                display: none;
+            }
+
+            #menu-toggle ~ .enlaces {
+                display: flex;
+                flex-basis: auto;
+                gap: 20px;
+                margin: 0;
+            }
+
+            .enlaces a {
+                padding: 0;
+                border: none;
+            }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;nav class="barra" aria-label="Menú adaptable"&gt;
+        &lt;span class="logo"&gt;🍕 Pizzería Roma&lt;/span&gt;
+        &lt;input type="checkbox" id="menu-toggle"&gt;
+        &lt;label for="menu-toggle" class="hamburguesa" aria-label="Abrir menú"&gt;☰&lt;/label&gt;
+        &lt;ul class="enlaces"&gt;
+            &lt;li&gt;&lt;a href="#ej-menu"&gt;Menú&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#ej-menu"&gt;Promociones&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#ej-menu"&gt;Sucursales&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#ej-menu"&gt;Pedir en línea&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/nav&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-container" class="ejemplo">
@@ -343,6 +674,129 @@ al elemento en contenedor que se puede
 consultar por su ancho.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Container queries: la tarjeta mira su caja, no la pantalla&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .redimensionable {
+            container-type: inline-size;
+            width: 100%;
+            min-width: 220px;
+            max-width: 100%;
+            padding: 12px;
+            overflow: auto;
+            border: 2px dashed #fdba74;
+            border-radius: 10px;
+            background: #fffbf5;
+            resize: horizontal;
+        }
+
+        .pista {
+            margin: 0 0 8px;
+            color: #9a3412;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .producto {
+            display: grid;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        .producto img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 3;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .producto h3 {
+            margin: 0;
+        }
+
+        .producto p {
+            margin: 4px 0;
+            color: #64748b;
+        }
+
+        .precio {
+            color: #ea580c;
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        .producto button {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 8px;
+            background: #ea580c;
+            color: #ffffff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        @container (min-width: 480px) {
+            .producto {
+                grid-template-columns: 200px 1fr;
+            }
+
+            .producto button {
+                grid-column: 2;
+                justify-self: start;
+            }
+        }
+
+        @container (min-width: 720px) {
+            .producto {
+                grid-template-columns: 260px 1fr auto;
+            }
+
+            .producto button {
+                grid-column: auto;
+            }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="redimensionable"&gt;
+        &lt;p class="pista"&gt;↘ Arrastra la esquina inferior derecha&lt;/p&gt;
+        &lt;article class="producto"&gt;
+            &lt;img src="assets/imgs/pic_trulli.jpg" alt="Casas trulli"&gt;
+            &lt;div class="info"&gt;
+                &lt;h3&gt;Tour por Alberobello&lt;/h3&gt;
+                &lt;p&gt;Recorrido guiado de 4 horas con almuerzo típico.&lt;/p&gt;
+                &lt;span class="precio"&gt;$120&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;button type="button"&gt;Reservar&lt;/button&gt;
+        &lt;/article&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-fluida" class="ejemplo">
@@ -386,6 +840,76 @@ h1 {
 }</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Tipografía fluida con clamp()&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .redimensionable {
+            container-type: inline-size;
+            width: 100%;
+            min-width: 220px;
+            max-width: 100%;
+            padding: 12px;
+            overflow: auto;
+            border: 2px dashed #fdba74;
+            border-radius: 10px;
+            background: #fffbf5;
+            resize: horizontal;
+        }
+
+        .pista {
+            margin: 0 0 8px;
+            color: #9a3412;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .titulo {
+            margin: 0;
+            font-size: clamp(1.4rem, 8cqi, 3.5rem);
+            line-height: 1.1;
+        }
+
+        .subtitulo {
+            margin: 8px 0 0;
+            color: #64748b;
+            font-size: clamp(0.9rem, 3cqi, 1.3rem);
+        }
+
+        .fijo {
+            margin: 24px 0 0;
+            font-size: 2.5rem;
+            line-height: 1.1;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="redimensionable"&gt;
+        &lt;p class="pista"&gt;↘ Arrastra la esquina&lt;/p&gt;
+        &lt;h3 class="titulo"&gt;Vacaciones de verano&lt;/h3&gt;
+        &lt;p class="subtitulo"&gt;Hasta 40 % de descuento en paquetes seleccionados&lt;/p&gt;
+        &lt;p class="fijo"&gt;Tamaño fijo de 2.5rem&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-imagenes" class="ejemplo">
@@ -429,6 +953,71 @@ Para enviar archivos distintos según la
 pantalla: srcset y &lt;picture&gt; (lección 07).</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Imágenes que no se salen&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .redimensionable {
+            container-type: inline-size;
+            width: 100%;
+            min-width: 220px;
+            max-width: 100%;
+            padding: 12px;
+            overflow: auto;
+            border: 2px dashed #fdba74;
+            border-radius: 10px;
+            background: #fffbf5;
+            resize: horizontal;
+        }
+
+        .pista {
+            margin: 0 0 8px;
+            color: #9a3412;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .fija {
+            display: block;
+            width: 500px;
+            margin-bottom: 12px;
+            border: 3px solid #dc2626;
+        }
+
+        .fluida {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border: 3px solid #16a34a;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="redimensionable"&gt;
+        &lt;p class="pista"&gt;↘ Arrastra la esquina&lt;/p&gt;
+        &lt;img class="fija" src="assets/imgs/pic_trulli.jpg" alt="Trulli con ancho fijo" width="500" height="333"&gt;
+        &lt;img class="fluida" src="assets/imgs/pic_trulli.jpg" alt="Trulli con ancho fluido" width="500" height="333"&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-tabla" class="ejemplo">
@@ -498,6 +1087,125 @@ pantalla: srcset y &lt;picture&gt; (lección 07).</pre>
                 </figure>
             </div>
             <p><code>attr(data-label)</code> lee el atributo del HTML y lo muestra como texto: así cada dato conserva su nombre aunque el encabezado esté oculto.</p>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Dos soluciones para tablas en celular&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .redimensionable {
+            container-type: inline-size;
+            width: 100%;
+            min-width: 220px;
+            max-width: 100%;
+            padding: 12px;
+            overflow: auto;
+            border: 2px dashed #fdba74;
+            border-radius: 10px;
+            background: #fffbf5;
+            resize: horizontal;
+        }
+
+        .pista {
+            margin: 0 0 8px;
+            color: #9a3412;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        thead th {
+            background: #fff7ed;
+        }
+
+        .scroll-x {
+            margin-bottom: 20px;
+            overflow-x: auto;
+        }
+
+        .scroll-x table {
+            min-width: 560px;
+        }
+
+        @container (max-width: 520px) {
+            .tarjetas-tabla thead {
+                display: none;
+            }
+
+            .tarjetas-tabla tr {
+                display: block;
+                margin-bottom: 10px;
+                padding: 6px 12px;
+                border: 1px solid #e2e8f0;
+                border-radius: 8px;
+                background: #ffffff;
+            }
+
+            .tarjetas-tabla td {
+                display: flex;
+                justify-content: space-between;
+                gap: 12px;
+                padding: 4px 0;
+                border: none;
+            }
+
+            .tarjetas-tabla td::before {
+                content: attr(data-label);
+                color: #64748b;
+                font-weight: 700;
+            }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="redimensionable"&gt;
+        &lt;p class="pista"&gt;↘ Arrastra la esquina&lt;/p&gt;
+        &lt;div class="scroll-x"&gt;
+            &lt;table&gt;
+                &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Pedido&lt;/th&gt;&lt;th&gt;Cliente&lt;/th&gt;&lt;th&gt;Fecha&lt;/th&gt;&lt;th&gt;Total&lt;/th&gt;&lt;th&gt;Estado&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+                &lt;tbody&gt;
+                    &lt;tr&gt;&lt;td&gt;#1042&lt;/td&gt;&lt;td&gt;Ana Pérez&lt;/td&gt;&lt;td&gt;12/11/2026&lt;/td&gt;&lt;td&gt;$58.60&lt;/td&gt;&lt;td&gt;Entregado&lt;/td&gt;&lt;/tr&gt;
+                    &lt;tr&gt;&lt;td&gt;#1043&lt;/td&gt;&lt;td&gt;Bruno Díaz&lt;/td&gt;&lt;td&gt;14/11/2026&lt;/td&gt;&lt;td&gt;$120.00&lt;/td&gt;&lt;td&gt;Enviado&lt;/td&gt;&lt;/tr&gt;
+                &lt;/tbody&gt;
+            &lt;/table&gt;
+        &lt;/div&gt;
+        &lt;table class="tarjetas-tabla"&gt;
+            &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Pedido&lt;/th&gt;&lt;th&gt;Cliente&lt;/th&gt;&lt;th&gt;Fecha&lt;/th&gt;&lt;th&gt;Total&lt;/th&gt;&lt;th&gt;Estado&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+            &lt;tbody&gt;
+                &lt;tr&gt;&lt;td data-label="Pedido"&gt;#1042&lt;/td&gt;&lt;td data-label="Cliente"&gt;Ana Pérez&lt;/td&gt;&lt;td data-label="Fecha"&gt;12/11/2026&lt;/td&gt;&lt;td data-label="Total"&gt;$58.60&lt;/td&gt;&lt;td data-label="Estado"&gt;Entregado&lt;/td&gt;&lt;/tr&gt;
+                &lt;tr&gt;&lt;td data-label="Pedido"&gt;#1043&lt;/td&gt;&lt;td data-label="Cliente"&gt;Bruno Díaz&lt;/td&gt;&lt;td data-label="Fecha"&gt;14/11/2026&lt;/td&gt;&lt;td data-label="Total"&gt;$120.00&lt;/td&gt;&lt;td data-label="Estado"&gt;Enviado&lt;/td&gt;&lt;/tr&gt;
+            &lt;/tbody&gt;
+        &lt;/table&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-prioridad" class="ejemplo">
@@ -543,6 +1251,97 @@ en el celular ves quién escribe y el
 asunto; el resto aparece al abrir.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Ocultar columnas menos importantes&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .redimensionable {
+            container-type: inline-size;
+            width: 100%;
+            min-width: 220px;
+            max-width: 100%;
+            padding: 12px;
+            overflow: auto;
+            border: 2px dashed #fdba74;
+            border-radius: 10px;
+            background: #fffbf5;
+            resize: horizontal;
+        }
+
+        .pista {
+            margin: 0 0 8px;
+            color: #9a3412;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+        }
+
+        th,
+        td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .asunto {
+            white-space: normal;
+        }
+
+        thead th {
+            background: #fff7ed;
+        }
+
+        @container (max-width: 640px) {
+            .p3 {
+                display: none;
+            }
+        }
+
+        @container (max-width: 440px) {
+            .p2 {
+                display: none;
+            }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="redimensionable"&gt;
+        &lt;p class="pista"&gt;↘ Arrastra la esquina&lt;/p&gt;
+        &lt;table&gt;
+            &lt;thead&gt;&lt;tr&gt;&lt;th&gt;De&lt;/th&gt;&lt;th&gt;Asunto&lt;/th&gt;&lt;th class="p2"&gt;Fecha&lt;/th&gt;&lt;th class="p3"&gt;Tamaño&lt;/th&gt;&lt;th class="p3"&gt;Etiqueta&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+            &lt;tbody&gt;
+                &lt;tr&gt;&lt;td&gt;Banco&lt;/td&gt;&lt;td class="asunto"&gt;Estado de cuenta&lt;/td&gt;&lt;td class="p2"&gt;18 nov&lt;/td&gt;&lt;td class="p3"&gt;240 KB&lt;/td&gt;&lt;td class="p3"&gt;Finanzas&lt;/td&gt;&lt;/tr&gt;
+                &lt;tr&gt;&lt;td&gt;Profesor&lt;/td&gt;&lt;td class="asunto"&gt;Entrega del proyecto&lt;/td&gt;&lt;td class="p2"&gt;17 nov&lt;/td&gt;&lt;td class="p3"&gt;12 KB&lt;/td&gt;&lt;td class="p3"&gt;Curso&lt;/td&gt;&lt;/tr&gt;
+                &lt;tr&gt;&lt;td&gt;Tienda&lt;/td&gt;&lt;td class="asunto"&gt;Tu pedido fue enviado&lt;/td&gt;&lt;td class="p2"&gt;15 nov&lt;/td&gt;&lt;td class="p3"&gt;80 KB&lt;/td&gt;&lt;td class="p3"&gt;Compras&lt;/td&gt;&lt;/tr&gt;
+            &lt;/tbody&gt;
+        &lt;/table&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-layout" class="ejemplo">
@@ -603,6 +1402,112 @@ asunto; el resto aparece al abrir.</pre>
 └──────┘</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Estructura de página en tres tamaños&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .redimensionable {
+            container-type: inline-size;
+            width: 100%;
+            min-width: 220px;
+            max-width: 100%;
+            padding: 12px;
+            overflow: auto;
+            border: 2px dashed #fdba74;
+            border-radius: 10px;
+            background: #fffbf5;
+            resize: horizontal;
+        }
+
+        .pista {
+            margin: 0 0 8px;
+            color: #9a3412;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .layout {
+            display: grid;
+            gap: 10px;
+        }
+
+        .layout &gt; div {
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .l-cabecera {
+            background: #0f172a;
+            color: #ffffff;
+        }
+
+        .l-menu {
+            background: #fed7aa;
+        }
+
+        .l-contenido {
+            min-height: 140px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+        }
+
+        .l-lateral {
+            background: #e0e7ff;
+        }
+
+        @container (min-width: 560px) {
+            .layout {
+                grid-template-columns: 160px 1fr;
+            }
+
+            .l-cabecera,
+            .l-lateral {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @container (min-width: 820px) {
+            .layout {
+                grid-template-columns: 160px 1fr 180px;
+            }
+
+            .l-lateral {
+                grid-column: auto;
+            }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="redimensionable"&gt;
+        &lt;p class="pista"&gt;↘ Arrastra la esquina&lt;/p&gt;
+        &lt;div class="layout"&gt;
+            &lt;div class="l-cabecera"&gt;Cabecera&lt;/div&gt;
+            &lt;div class="l-menu"&gt;Menú&lt;/div&gt;
+            &lt;div class="l-contenido"&gt;Contenido principal&lt;/div&gt;
+            &lt;div class="l-lateral"&gt;Lateral&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-unidades" class="ejemplo">
@@ -644,6 +1549,78 @@ Portada a pantalla completa en celular:
 .portada { min-height: 100svh; }</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Unidades relativas a la pantalla&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .barra-u {
+            margin-bottom: 8px;
+            padding: 8px 10px;
+            overflow: hidden;
+            border-radius: 6px;
+            background: #ea580c;
+            color: #ffffff;
+            font-family: "Courier New", monospace;
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+
+        .w-50p {
+            width: 50%;
+        }
+
+        .w-50vw {
+            width: 50vw;
+            max-width: 100%;
+        }
+
+        .w-20rem {
+            width: 20rem;
+            max-width: 100%;
+        }
+
+        .w-40ch {
+            width: 40ch;
+            max-width: 100%;
+        }
+
+        .alto-vh {
+            display: grid;
+            place-items: center;
+            height: 25vh;
+            border-radius: 8px;
+            background: #fff7ed;
+            border: 2px dashed #fdba74;
+            font-family: "Courier New", monospace;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="barra-u w-50p"&gt;width: 50%&lt;/div&gt;
+    &lt;div class="barra-u w-50vw"&gt;width: 50vw&lt;/div&gt;
+    &lt;div class="barra-u w-20rem"&gt;width: 20rem&lt;/div&gt;
+    &lt;div class="barra-u w-40ch"&gt;width: 40ch&lt;/div&gt;
+    &lt;div class="alto-vh"&gt;height: 25vh (un cuarto del alto de la ventana)&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-tema" class="ejemplo">
@@ -681,6 +1658,81 @@ tema completo de la página con unas
 pocas líneas.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Modo oscuro automático&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .tarjeta-tema {
+            padding: 24px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background: #ffffff;
+            color: #0f172a;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .tarjeta-tema h3 {
+            margin-top: 0;
+        }
+
+        .tarjeta-tema .modo {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: #fef3c7;
+            color: #92400e;
+            font-weight: 700;
+        }
+
+        .modo::after {
+            content: "☀️ Tu sistema está en modo claro";
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .tarjeta-tema {
+                border-color: #334155;
+                background: #0f172a;
+                color: #e2e8f0;
+            }
+
+            .tarjeta-tema .modo {
+                background: #1e293b;
+                color: #c7d2fe;
+            }
+
+            .modo::after {
+                content: "🌙 Tu sistema está en modo oscuro";
+            }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="tarjeta-tema"&gt;
+        &lt;h3&gt;Configuración de la cuenta&lt;/h3&gt;
+        &lt;p&gt;Esta tarjeta cambia sus colores según la preferencia del sistema, sin ningún botón.&lt;/p&gt;
+        &lt;span class="modo"&gt;&lt;/span&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-movimiento" class="ejemplo">
@@ -716,6 +1768,69 @@ iPhone    Accesibilidad → Movimiento
 Las animaciones se ven en la lección 15.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Respetar a quien prefiere menos movimiento&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        @keyframes ej-rebote {
+            to {
+                transform: translateX(220px);
+            }
+        }
+
+        .pista-animacion {
+            overflow: hidden;
+            padding: 12px;
+            border-radius: 10px;
+            background: #fff7ed;
+        }
+
+        .pelota {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #ea580c;
+            animation: ej-rebote 1s ease-in-out infinite alternate;
+        }
+
+        .estado::after {
+            content: "▶ Animación activa";
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .pelota {
+                animation: none;
+            }
+
+            .estado::after {
+                content: "⏸ Movimiento reducido: la animación está desactivada";
+            }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="pista-animacion"&gt;&lt;div class="pelota"&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;p class="estado"&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-puntero" class="ejemplo">
@@ -757,6 +1872,89 @@ pointer: coarse   dedo: botones de al
                   menos 44 × 44 px</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Mouse o pantalla táctil, vertical u horizontal&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .boton-h {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            background: #e2e8f0;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .chip {
+            display: inline-block;
+            margin: 0 8px 8px 0;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: #fff7ed;
+            color: #9a3412;
+            font-weight: 700;
+        }
+
+        .dispositivo::after {
+            content: "Dispositivo sin hover";
+        }
+
+        .orientacion::after {
+            content: "📱 Orientación vertical (portrait)";
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .boton-h:hover {
+                background: #ea580c;
+                color: #ffffff;
+            }
+
+            .dispositivo::after {
+                content: "🖱️ Mouse o trackpad: hay hover";
+            }
+        }
+
+        @media (pointer: coarse) {
+            .boton-h {
+                padding: 16px 26px;
+            }
+
+            .dispositivo::after {
+                content: "👆 Pantalla táctil: botones más grandes";
+            }
+        }
+
+        @media (orientation: landscape) {
+            .orientacion::after {
+                content: "🖥️ Orientación horizontal (landscape)";
+            }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;p&gt;&lt;span class="chip dispositivo"&gt;&lt;/span&gt;&lt;span class="chip orientacion"&gt;&lt;/span&gt;&lt;/p&gt;
+    &lt;button type="button" class="boton-h"&gt;Pasa el mouse o toca aquí&lt;/button&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-intrinseco" class="ejemplo">
@@ -812,6 +2010,102 @@ media queries; agrégalas solo cuando
 el diseño realmente cambie.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Responsive sin una sola media query&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .redimensionable {
+            container-type: inline-size;
+            width: 100%;
+            min-width: 220px;
+            max-width: 100%;
+            padding: 12px;
+            overflow: auto;
+            border: 2px dashed #fdba74;
+            border-radius: 10px;
+            background: #fffbf5;
+            resize: horizontal;
+        }
+
+        .pista {
+            margin: 0 0 8px;
+            color: #9a3412;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .tarjetas-i {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+            gap: 12px;
+        }
+
+        .tarjetas-i div {
+            padding: 16px;
+            border: 1px solid #fed7aa;
+            border-radius: 10px;
+            background: #fff7ed;
+        }
+
+        .botones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .botones button {
+            flex: 1 1 140px;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            background: #ea580c;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .caja-min {
+            width: min(100%, 400px);
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #ffedd5;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="redimensionable"&gt;
+        &lt;p class="pista"&gt;↘ Arrastra la esquina&lt;/p&gt;
+        &lt;div class="tarjetas-i"&gt;
+            &lt;div&gt;Diseño&lt;/div&gt;&lt;div&gt;Desarrollo&lt;/div&gt;&lt;div&gt;Marketing&lt;/div&gt;&lt;div&gt;Soporte&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="botones"&gt;
+            &lt;button type="button"&gt;Aceptar&lt;/button&gt;
+            &lt;button type="button"&gt;Rechazar&lt;/button&gt;
+            &lt;button type="button"&gt;Más tarde&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class="caja-min"&gt;width: min(100%, 400px): mide 400px, salvo que no quepa.&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-form" class="ejemplo">
@@ -854,6 +2148,110 @@ el diseño realmente cambie.</pre>
 }</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Formulario de envío: una o dos columnas&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .redimensionable {
+            container-type: inline-size;
+            width: 100%;
+            min-width: 220px;
+            max-width: 100%;
+            padding: 12px;
+            overflow: auto;
+            border: 2px dashed #fdba74;
+            border-radius: 10px;
+            background: #fffbf5;
+            resize: horizontal;
+        }
+
+        .pista {
+            margin: 0 0 8px;
+            color: #9a3412;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .form {
+            display: grid;
+            gap: 12px;
+        }
+
+        .form label {
+            display: grid;
+            gap: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .form input,
+        .form select {
+            min-width: 0;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font: inherit;
+        }
+
+        .form button {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #ea580c;
+            color: #ffffff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        @container (min-width: 520px) {
+            .form {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .form .ancho {
+                grid-column: 1 / -1;
+            }
+
+            .form button {
+                grid-column: 2;
+                justify-self: end;
+                padding: 12px 28px;
+            }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="redimensionable"&gt;
+        &lt;p class="pista"&gt;↘ Arrastra la esquina&lt;/p&gt;
+        &lt;form class="form" action="#" onsubmit="return false"&gt;
+            &lt;label&gt;Nombre&lt;input type="text" autocomplete="given-name"&gt;&lt;/label&gt;
+            &lt;label&gt;Apellido&lt;input type="text" autocomplete="family-name"&gt;&lt;/label&gt;
+            &lt;label class="ancho"&gt;Dirección&lt;input type="text" autocomplete="street-address"&gt;&lt;/label&gt;
+            &lt;label&gt;Ciudad&lt;input type="text" autocomplete="address-level2"&gt;&lt;/label&gt;
+            &lt;label&gt;País&lt;select autocomplete="country-name"&gt;&lt;option&gt;Panamá&lt;/option&gt;&lt;option&gt;México&lt;/option&gt;&lt;option&gt;Colombia&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+            &lt;button type="submit"&gt;Continuar&lt;/button&gt;
+        &lt;/form&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-video" class="ejemplo">
@@ -883,6 +2281,71 @@ el diseño realmente cambie.</pre>
 }</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Video incrustado que se adapta&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .redimensionable {
+            container-type: inline-size;
+            width: 100%;
+            min-width: 220px;
+            max-width: 100%;
+            padding: 12px;
+            overflow: auto;
+            border: 2px dashed #fdba74;
+            border-radius: 10px;
+            background: #fffbf5;
+            resize: horizontal;
+        }
+
+        .pista {
+            margin: 0 0 8px;
+            color: #9a3412;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .video {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+        }
+
+        .video iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            border-radius: 12px;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="redimensionable"&gt;
+        &lt;p class="pista"&gt;↘ Arrastra la esquina&lt;/p&gt;
+        &lt;div class="video"&gt;
+            &lt;iframe src="https://www.youtube.com/embed/5bExPGw9yKw" title="Video de YouTube" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen&gt;&lt;/iframe&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-imprimir" class="ejemplo">
@@ -935,6 +2398,58 @@ Quitar      fondos oscuros que gastan tinta
 boletos y certificados.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Estilos para imprimir&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+
+        .solo-impresion {
+            display: none;
+        }
+
+        .aviso-impresion {
+            padding: 16px;
+            border-left: 6px solid #ea580c;
+            border-radius: 8px;
+            background: #fff7ed;
+        }
+
+        @media print {
+            .no-imprimir {
+                display: none;
+            }
+
+            .solo-impresion {
+                display: block;
+            }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="aviso-impresion"&gt;
+        &lt;p class="no-imprimir"&gt;👀 Este párrafo se ve en pantalla, pero &lt;strong&gt;no&lt;/strong&gt; sale en papel.&lt;/p&gt;
+        &lt;p class="solo-impresion"&gt;🖨️ Este párrafo &lt;strong&gt;solo&lt;/strong&gt; aparece al imprimir.&lt;/p&gt;
+        &lt;p&gt;Este enlace muestra su dirección al imprimir: &lt;a href="https://developer.mozilla.org/es/docs/Web/CSS/@media"&gt;MDN: @media&lt;/a&gt;&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
     </main>
 

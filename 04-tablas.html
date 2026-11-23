@@ -144,6 +144,54 @@ Lo que no puede ir es texto suelto
 directamente dentro de &lt;table&gt; o &lt;tr&gt;.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Tabla básica: agenda de contactos&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;table&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Nombre&lt;/th&gt;
+            &lt;th&gt;Correo&lt;/th&gt;
+            &lt;th&gt;Teléfono&lt;/th&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Ana Torres&lt;/td&gt;
+            &lt;td&gt;&lt;a href="mailto:ana.torres@example.com"&gt;ana.torres@example.com&lt;/a&gt;&lt;/td&gt;
+            &lt;td&gt;&lt;a href="tel:+525555550111"&gt;555 555 0111&lt;/a&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Jorge Medina&lt;/td&gt;
+            &lt;td&gt;&lt;a href="mailto:jorge.medina@example.com"&gt;jorge.medina@example.com&lt;/a&gt;&lt;/td&gt;
+            &lt;td&gt;&lt;a href="tel:+525555550122"&gt;555 555 0122&lt;/a&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Lucía Prado&lt;/td&gt;
+            &lt;td&gt;&lt;a href="mailto:lucia.prado@example.com"&gt;lucia.prado@example.com&lt;/a&gt;&lt;/td&gt;
+            &lt;td&gt;&lt;a href="tel:+525555550133"&gt;555 555 0133&lt;/a&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-caption" class="ejemplo">
@@ -226,6 +274,64 @@ directamente dentro de &lt;table&gt; o &lt;tr&gt;.</pre>
   grupo: thead { ... } tfoot { ... }</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;caption, thead, tbody y tfoot: horario de clases&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;table&gt;
+        &lt;caption&gt;Horario de ejemplo&lt;/caption&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th scope="col"&gt;Día&lt;/th&gt;
+                &lt;th scope="col"&gt;Tema&lt;/th&gt;
+                &lt;th scope="col"&gt;Duración&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;
+                &lt;th scope="row"&gt;Lunes&lt;/th&gt;
+                &lt;td&gt;Estructura HTML&lt;/td&gt;
+                &lt;td&gt;45 minutos&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;th scope="row"&gt;Miércoles&lt;/th&gt;
+                &lt;td&gt;Enlaces y listas&lt;/td&gt;
+                &lt;td&gt;30 minutos&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;th scope="row"&gt;Viernes&lt;/th&gt;
+                &lt;td colspan="2"&gt;Práctica de repaso&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/tbody&gt;
+        &lt;tfoot&gt;
+            &lt;tr&gt;
+                &lt;th scope="row"&gt;Total&lt;/th&gt;
+                &lt;td colspan="2"&gt;Tres sesiones&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/tfoot&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-factura" class="ejemplo">
@@ -324,6 +430,77 @@ hueco; si suma más, la tabla se
 desalinea.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Factura de una tienda de informática&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;table&gt;
+        &lt;caption&gt;Factura n.º F-2026-0158 · TecnoEjemplo S.L.&lt;/caption&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th scope="col"&gt;Producto&lt;/th&gt;
+                &lt;th scope="col"&gt;Cantidad&lt;/th&gt;
+                &lt;th scope="col"&gt;Precio unitario&lt;/th&gt;
+                &lt;th scope="col"&gt;Importe&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;
+                &lt;td&gt;Teclado mecánico&lt;/td&gt;
+                &lt;td&gt;1&lt;/td&gt;
+                &lt;td&gt;45,00 €&lt;/td&gt;
+                &lt;td&gt;45,00 €&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;Ratón inalámbrico&lt;/td&gt;
+                &lt;td&gt;2&lt;/td&gt;
+                &lt;td&gt;15,50 €&lt;/td&gt;
+                &lt;td&gt;31,00 €&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;Monitor de 24 pulgadas&lt;/td&gt;
+                &lt;td&gt;1&lt;/td&gt;
+                &lt;td&gt;189,90 €&lt;/td&gt;
+                &lt;td&gt;189,90 €&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/tbody&gt;
+        &lt;tfoot&gt;
+            &lt;tr&gt;
+                &lt;th scope="row" colspan="3"&gt;Subtotal&lt;/th&gt;
+                &lt;td&gt;265,90 €&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;th scope="row" colspan="3"&gt;IVA (21 %)&lt;/th&gt;
+                &lt;td&gt;55,84 €&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;th scope="row" colspan="3"&gt;Total a pagar&lt;/th&gt;
+                &lt;td&gt;&lt;strong&gt;321,74 €&lt;/strong&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/tfoot&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-scope" class="ejemplo">
@@ -406,6 +583,74 @@ colgroup  encabeza un grupo de columnas
 rowgroup  encabeza un grupo de filas</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Encabezados de fila y de columna: clima por ciudad&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;table&gt;
+        &lt;caption&gt;Temperatura media mensual (°C)&lt;/caption&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th scope="col"&gt;Ciudad&lt;/th&gt;
+                &lt;th scope="col"&gt;Enero&lt;/th&gt;
+                &lt;th scope="col"&gt;Abril&lt;/th&gt;
+                &lt;th scope="col"&gt;Julio&lt;/th&gt;
+                &lt;th scope="col"&gt;Octubre&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;
+                &lt;th scope="row"&gt;Madrid&lt;/th&gt;
+                &lt;td&gt;6&lt;/td&gt;
+                &lt;td&gt;13&lt;/td&gt;
+                &lt;td&gt;26&lt;/td&gt;
+                &lt;td&gt;16&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;th scope="row"&gt;Ciudad de México&lt;/th&gt;
+                &lt;td&gt;14&lt;/td&gt;
+                &lt;td&gt;19&lt;/td&gt;
+                &lt;td&gt;18&lt;/td&gt;
+                &lt;td&gt;17&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;th scope="row"&gt;Buenos Aires&lt;/th&gt;
+                &lt;td&gt;25&lt;/td&gt;
+                &lt;td&gt;18&lt;/td&gt;
+                &lt;td&gt;11&lt;/td&gt;
+                &lt;td&gt;17&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;th scope="row"&gt;Montevideo&lt;/th&gt;
+                &lt;td&gt;23&lt;/td&gt;
+                &lt;td&gt;17&lt;/td&gt;
+                &lt;td&gt;11&lt;/td&gt;
+                &lt;td&gt;15&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-horario" class="ejemplo">
@@ -495,6 +740,79 @@ por el rowspan de arriba: la fila de
 las 09:00 solo escribe 3 td.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;colspan y rowspan: horario escolar&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;table&gt;
+        &lt;caption&gt;Horario de 2.º B&lt;/caption&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th scope="col"&gt;Hora&lt;/th&gt;
+                &lt;th scope="col"&gt;Lunes&lt;/th&gt;
+                &lt;th scope="col"&gt;Martes&lt;/th&gt;
+                &lt;th scope="col"&gt;Miércoles&lt;/th&gt;
+                &lt;th scope="col"&gt;Jueves&lt;/th&gt;
+                &lt;th scope="col"&gt;Viernes&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;
+                &lt;th scope="row"&gt;08:00&lt;/th&gt;
+                &lt;td rowspan="2"&gt;Matemáticas&lt;/td&gt;
+                &lt;td&gt;Lengua&lt;/td&gt;
+                &lt;td rowspan="2"&gt;Matemáticas&lt;/td&gt;
+                &lt;td&gt;Inglés&lt;/td&gt;
+                &lt;td&gt;Historia&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;th scope="row"&gt;09:00&lt;/th&gt;
+                &lt;td&gt;Ciencias&lt;/td&gt;
+                &lt;td&gt;Lengua&lt;/td&gt;
+                &lt;td&gt;Música&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;th scope="row"&gt;10:00&lt;/th&gt;
+                &lt;td colspan="5"&gt;Recreo&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;th scope="row"&gt;10:30&lt;/th&gt;
+                &lt;td&gt;Inglés&lt;/td&gt;
+                &lt;td&gt;Matemáticas&lt;/td&gt;
+                &lt;td rowspan="2"&gt;Arte&lt;/td&gt;
+                &lt;td&gt;Ciencias&lt;/td&gt;
+                &lt;td rowspan="2"&gt;Educación física&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;th scope="row"&gt;11:30&lt;/th&gt;
+                &lt;td&gt;Historia&lt;/td&gt;
+                &lt;td&gt;Inglés&lt;/td&gt;
+                &lt;td&gt;Lengua&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-liga" class="ejemplo">
@@ -566,6 +884,59 @@ Fila 1: 6 th  (3+2 columnas agrupadas)
 Fila 2: 5 th  (las demás ya están ocupadas)</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Encabezado de dos niveles: tabla de posiciones de una liga&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;table&gt;
+        &lt;caption&gt;Liga Regional de Fútbol · Jornada 10&lt;/caption&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th scope="col" rowspan="2"&gt;Pos.&lt;/th&gt;
+                &lt;th scope="col" rowspan="2"&gt;Equipo&lt;/th&gt;
+                &lt;th scope="col" rowspan="2"&gt;&lt;abbr title="Partidos jugados"&gt;PJ&lt;/abbr&gt;&lt;/th&gt;
+                &lt;th scope="colgroup" colspan="3"&gt;Resultados&lt;/th&gt;
+                &lt;th scope="colgroup" colspan="2"&gt;Goles&lt;/th&gt;
+                &lt;th scope="col" rowspan="2"&gt;&lt;abbr title="Puntos"&gt;Pts&lt;/abbr&gt;&lt;/th&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;th scope="col"&gt;&lt;abbr title="Ganados"&gt;G&lt;/abbr&gt;&lt;/th&gt;
+                &lt;th scope="col"&gt;&lt;abbr title="Empatados"&gt;E&lt;/abbr&gt;&lt;/th&gt;
+                &lt;th scope="col"&gt;&lt;abbr title="Perdidos"&gt;P&lt;/abbr&gt;&lt;/th&gt;
+                &lt;th scope="col"&gt;&lt;abbr title="Goles a favor"&gt;GF&lt;/abbr&gt;&lt;/th&gt;
+                &lt;th scope="col"&gt;&lt;abbr title="Goles en contra"&gt;GC&lt;/abbr&gt;&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;th scope="row"&gt;Atlético Ríoverde&lt;/th&gt;&lt;td&gt;10&lt;/td&gt;&lt;td&gt;8&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;22&lt;/td&gt;&lt;td&gt;7&lt;/td&gt;&lt;td&gt;25&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;th scope="row"&gt;Deportivo Sierra&lt;/th&gt;&lt;td&gt;10&lt;/td&gt;&lt;td&gt;7&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;19&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;td&gt;23&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;th scope="row"&gt;Unión Costa&lt;/th&gt;&lt;td&gt;10&lt;/td&gt;&lt;td&gt;5&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;15&lt;/td&gt;&lt;td&gt;11&lt;/td&gt;&lt;td&gt;18&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;4&lt;/td&gt;&lt;th scope="row"&gt;Real Valle&lt;/th&gt;&lt;td&gt;10&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;5&lt;/td&gt;&lt;td&gt;10&lt;/td&gt;&lt;td&gt;16&lt;/td&gt;&lt;td&gt;11&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;5&lt;/td&gt;&lt;th scope="row"&gt;Club Llanura&lt;/th&gt;&lt;td&gt;10&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;8&lt;/td&gt;&lt;td&gt;6&lt;/td&gt;&lt;td&gt;25&lt;/td&gt;&lt;td&gt;4&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-colgroup" class="ejemplo">
@@ -637,6 +1008,58 @@ Orden dentro de table:
 caption → colgroup → thead → tbody → tfoot</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;colgroup y col: presupuesto familiar&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;table&gt;
+        &lt;caption&gt;Presupuesto del primer trimestre&lt;/caption&gt;
+        &lt;colgroup&gt;
+            &lt;col&gt;
+            &lt;col span="3"&gt;
+            &lt;col&gt;
+        &lt;/colgroup&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th scope="col"&gt;Concepto&lt;/th&gt;
+                &lt;th scope="col"&gt;Enero&lt;/th&gt;
+                &lt;th scope="col"&gt;Febrero&lt;/th&gt;
+                &lt;th scope="col"&gt;Marzo&lt;/th&gt;
+                &lt;th scope="col"&gt;Total&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Alquiler&lt;/th&gt;&lt;td&gt;650&lt;/td&gt;&lt;td&gt;650&lt;/td&gt;&lt;td&gt;650&lt;/td&gt;&lt;td&gt;1950&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Supermercado&lt;/th&gt;&lt;td&gt;320&lt;/td&gt;&lt;td&gt;290&lt;/td&gt;&lt;td&gt;340&lt;/td&gt;&lt;td&gt;950&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Luz y agua&lt;/th&gt;&lt;td&gt;85&lt;/td&gt;&lt;td&gt;92&lt;/td&gt;&lt;td&gt;78&lt;/td&gt;&lt;td&gt;255&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Transporte&lt;/th&gt;&lt;td&gt;60&lt;/td&gt;&lt;td&gt;60&lt;/td&gt;&lt;td&gt;60&lt;/td&gt;&lt;td&gt;180&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tbody&gt;
+        &lt;tfoot&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Total&lt;/th&gt;&lt;td&gt;1115&lt;/td&gt;&lt;td&gt;1092&lt;/td&gt;&lt;td&gt;1128&lt;/td&gt;&lt;td&gt;3335&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tfoot&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-planes" class="ejemplo">
@@ -707,6 +1130,59 @@ escribirla para que las columnas
 no se desplacen.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Comparativa de planes de una aplicación&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;table&gt;
+        &lt;caption&gt;Planes de NubeEjemplo&lt;/caption&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;th scope="col"&gt;Básico&lt;/th&gt;
+                &lt;th scope="col"&gt;Pro&lt;/th&gt;
+                &lt;th scope="col"&gt;Empresa&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Precio al mes&lt;/th&gt;&lt;td&gt;Gratis&lt;/td&gt;&lt;td&gt;9 €&lt;/td&gt;&lt;td&gt;29 €&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Usuarios&lt;/th&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;5&lt;/td&gt;&lt;td&gt;Ilimitados&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Almacenamiento&lt;/th&gt;&lt;td&gt;5 GB&lt;/td&gt;&lt;td&gt;100 GB&lt;/td&gt;&lt;td&gt;1 TB&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Copias de seguridad&lt;/th&gt;&lt;td&gt;✗ No&lt;/td&gt;&lt;td&gt;✓ Sí&lt;/td&gt;&lt;td&gt;✓ Sí&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Dominio propio&lt;/th&gt;&lt;td&gt;✗ No&lt;/td&gt;&lt;td&gt;✓ Sí&lt;/td&gt;&lt;td&gt;✓ Sí&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Soporte 24 h&lt;/th&gt;&lt;td&gt;✗ No&lt;/td&gt;&lt;td&gt;✗ No&lt;/td&gt;&lt;td&gt;✓ Sí&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tbody&gt;
+        &lt;tfoot&gt;
+            &lt;tr&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;a href="#ej-planes"&gt;Empezar gratis&lt;/a&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;a href="#ej-planes"&gt;Probar 30 días&lt;/a&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;a href="mailto:ventas@example.com"&gt;Contactar con ventas&lt;/a&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/tfoot&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-calendario" class="ejemplo">
@@ -768,6 +1244,54 @@ no se desplacen.</pre>
 30 └──── colspan=6 ───┘</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Calendario mensual&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;table&gt;
+        &lt;caption&gt;Noviembre 2026&lt;/caption&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th scope="col"&gt;&lt;abbr title="Lunes"&gt;L&lt;/abbr&gt;&lt;/th&gt;
+                &lt;th scope="col"&gt;&lt;abbr title="Martes"&gt;M&lt;/abbr&gt;&lt;/th&gt;
+                &lt;th scope="col"&gt;&lt;abbr title="Miércoles"&gt;X&lt;/abbr&gt;&lt;/th&gt;
+                &lt;th scope="col"&gt;&lt;abbr title="Jueves"&gt;J&lt;/abbr&gt;&lt;/th&gt;
+                &lt;th scope="col"&gt;&lt;abbr title="Viernes"&gt;V&lt;/abbr&gt;&lt;/th&gt;
+                &lt;th scope="col"&gt;&lt;abbr title="Sábado"&gt;S&lt;/abbr&gt;&lt;/th&gt;
+                &lt;th scope="col"&gt;&lt;abbr title="Domingo"&gt;D&lt;/abbr&gt;&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;&lt;td colspan="6"&gt;&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;4&lt;/td&gt;&lt;td&gt;5&lt;/td&gt;&lt;td&gt;6&lt;/td&gt;&lt;td&gt;7&lt;/td&gt;&lt;td&gt;8&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;9&lt;/td&gt;&lt;td&gt;10&lt;/td&gt;&lt;td&gt;11&lt;/td&gt;&lt;td&gt;12&lt;/td&gt;&lt;td&gt;13&lt;/td&gt;&lt;td&gt;14&lt;/td&gt;&lt;td&gt;15&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;16&lt;/td&gt;&lt;td&gt;17&lt;/td&gt;&lt;td&gt;18&lt;/td&gt;&lt;td&gt;&lt;strong&gt;19&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;20&lt;/td&gt;&lt;td&gt;21&lt;/td&gt;&lt;td&gt;22&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;23&lt;/td&gt;&lt;td&gt;24&lt;/td&gt;&lt;td&gt;25&lt;/td&gt;&lt;td&gt;26&lt;/td&gt;&lt;td&gt;27&lt;/td&gt;&lt;td&gt;28&lt;/td&gt;&lt;td&gt;29&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;30&lt;/td&gt;&lt;td colspan="6"&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-transporte" class="ejemplo">
@@ -827,6 +1351,54 @@ no se desplacen.</pre>
 &lt;/table&gt;</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Horario de autobús&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;table&gt;
+        &lt;caption&gt;Línea 12 · Centro → Universidad · Días laborables&lt;/caption&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th scope="col"&gt;Parada&lt;/th&gt;
+                &lt;th scope="col"&gt;Salida 1&lt;/th&gt;
+                &lt;th scope="col"&gt;Salida 2&lt;/th&gt;
+                &lt;th scope="col"&gt;Exprés&lt;/th&gt;
+                &lt;th scope="col"&gt;Salida 3&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Plaza Mayor&lt;/th&gt;&lt;td&gt;07:00&lt;/td&gt;&lt;td&gt;07:30&lt;/td&gt;&lt;td&gt;07:45&lt;/td&gt;&lt;td&gt;08:00&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Mercado Central&lt;/th&gt;&lt;td&gt;07:06&lt;/td&gt;&lt;td&gt;07:36&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;08:06&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Hospital&lt;/th&gt;&lt;td&gt;07:12&lt;/td&gt;&lt;td&gt;07:42&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;08:12&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Estación de tren&lt;/th&gt;&lt;td&gt;07:20&lt;/td&gt;&lt;td&gt;07:50&lt;/td&gt;&lt;td&gt;07:58&lt;/td&gt;&lt;td&gt;08:20&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Universidad&lt;/th&gt;&lt;td&gt;07:30&lt;/td&gt;&lt;td&gt;08:00&lt;/td&gt;&lt;td&gt;08:06&lt;/td&gt;&lt;td&gt;08:30&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tbody&gt;
+        &lt;tfoot&gt;
+            &lt;tr&gt;&lt;td colspan="5"&gt;— El servicio no se detiene en esa parada.&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tfoot&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-boleta" class="ejemplo">
@@ -886,6 +1458,57 @@ no se desplacen.</pre>
 &lt;/table&gt;</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Boleta de calificaciones&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;table&gt;
+        &lt;caption&gt;
+            &lt;strong&gt;Boleta de calificaciones · Curso 2026&lt;/strong&gt;&lt;br&gt;
+            Alumna: Sofía Ramírez · Grupo: 2.º B
+        &lt;/caption&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th scope="col"&gt;Asignatura&lt;/th&gt;
+                &lt;th scope="col"&gt;1.er trimestre&lt;/th&gt;
+                &lt;th scope="col"&gt;2.º trimestre&lt;/th&gt;
+                &lt;th scope="col"&gt;3.er trimestre&lt;/th&gt;
+                &lt;th scope="col"&gt;Nota final&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Matemáticas&lt;/th&gt;&lt;td&gt;7&lt;/td&gt;&lt;td&gt;8&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;td&gt;8,0&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Lengua&lt;/th&gt;&lt;td&gt;9&lt;/td&gt;&lt;td&gt;8&lt;/td&gt;&lt;td&gt;8&lt;/td&gt;&lt;td&gt;8,3&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Ciencias&lt;/th&gt;&lt;td&gt;6&lt;/td&gt;&lt;td&gt;7&lt;/td&gt;&lt;td&gt;8&lt;/td&gt;&lt;td&gt;7,0&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Historia&lt;/th&gt;&lt;td&gt;8&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;td&gt;8,7&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Inglés&lt;/th&gt;&lt;td&gt;9&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;td&gt;10&lt;/td&gt;&lt;td&gt;9,3&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tbody&gt;
+        &lt;tfoot&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Promedio&lt;/th&gt;&lt;td&gt;7,8&lt;/td&gt;&lt;td&gt;8,2&lt;/td&gt;&lt;td&gt;8,8&lt;/td&gt;&lt;td&gt;&lt;strong&gt;8,3&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tfoot&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-nutricional" class="ejemplo">
@@ -941,6 +1564,55 @@ no se desplacen.</pre>
 &lt;/table&gt;</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Tabla nutricional de un alimento&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;table&gt;
+        &lt;caption&gt;Información nutricional · Cereal de avena crujiente&lt;/caption&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;th scope="col"&gt;Por 100 g&lt;/th&gt;
+                &lt;th scope="col"&gt;Por ración (30 g)&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Valor energético&lt;/th&gt;&lt;td&gt;380 kcal&lt;/td&gt;&lt;td&gt;114 kcal&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Grasas&lt;/th&gt;&lt;td&gt;2,5 g&lt;/td&gt;&lt;td&gt;0,8 g&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;de las cuales saturadas&lt;/th&gt;&lt;td&gt;0,5 g&lt;/td&gt;&lt;td&gt;0,2 g&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Hidratos de carbono&lt;/th&gt;&lt;td&gt;80 g&lt;/td&gt;&lt;td&gt;24 g&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;de los cuales azúcares&lt;/th&gt;&lt;td&gt;12 g&lt;/td&gt;&lt;td&gt;3,6 g&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Fibra alimentaria&lt;/th&gt;&lt;td&gt;6 g&lt;/td&gt;&lt;td&gt;1,8 g&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Proteínas&lt;/th&gt;&lt;td&gt;8 g&lt;/td&gt;&lt;td&gt;2,4 g&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Sal&lt;/th&gt;&lt;td&gt;0,9 g&lt;/td&gt;&lt;td&gt;0,27 g&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tbody&gt;
+        &lt;tfoot&gt;
+            &lt;tr&gt;&lt;td colspan="3"&gt;&lt;small&gt;Envase de 500 g · aprox. 16 raciones&lt;/small&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tfoot&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-abbr" class="ejemplo">
@@ -987,6 +1659,52 @@ no se desplacen.</pre>
 &lt;/tbody&gt;</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Abreviaturas en los encabezados: estadísticas de baloncesto&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;table&gt;
+        &lt;caption&gt;Halcones del Norte · Partido del 14 de noviembre&lt;/caption&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th scope="col"&gt;Jugador&lt;/th&gt;
+                &lt;th scope="col"&gt;&lt;abbr title="Minutos jugados"&gt;MIN&lt;/abbr&gt;&lt;/th&gt;
+                &lt;th scope="col"&gt;&lt;abbr title="Puntos"&gt;PTS&lt;/abbr&gt;&lt;/th&gt;
+                &lt;th scope="col"&gt;&lt;abbr title="Rebotes"&gt;REB&lt;/abbr&gt;&lt;/th&gt;
+                &lt;th scope="col"&gt;&lt;abbr title="Asistencias"&gt;AST&lt;/abbr&gt;&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Marco Díaz&lt;/th&gt;&lt;td&gt;32&lt;/td&gt;&lt;td&gt;18&lt;/td&gt;&lt;td&gt;5&lt;/td&gt;&lt;td&gt;7&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Iván Soto&lt;/th&gt;&lt;td&gt;35&lt;/td&gt;&lt;td&gt;24&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Pablo Ruiz&lt;/th&gt;&lt;td&gt;28&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;td&gt;11&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tbody&gt;
+        &lt;tfoot&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;Total&lt;/th&gt;&lt;td&gt;95&lt;/td&gt;&lt;td&gt;51&lt;/td&gt;&lt;td&gt;25&lt;/td&gt;&lt;td&gt;10&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tfoot&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-tallas" class="ejemplo">
@@ -1034,6 +1752,51 @@ no se desplacen.</pre>
 &lt;/table&gt;</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Guía de tallas de una tienda de ropa&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;table&gt;
+        &lt;caption&gt;Guía de tallas · Camisetas (medidas en cm)&lt;/caption&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th scope="col"&gt;Talla&lt;/th&gt;
+                &lt;th scope="col"&gt;Pecho&lt;/th&gt;
+                &lt;th scope="col"&gt;Cintura&lt;/th&gt;
+                &lt;th scope="col"&gt;Equivalencia europea&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;XS&lt;/th&gt;&lt;td&gt;82–86&lt;/td&gt;&lt;td&gt;66–70&lt;/td&gt;&lt;td&gt;34&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;S&lt;/th&gt;&lt;td&gt;87–91&lt;/td&gt;&lt;td&gt;71–75&lt;/td&gt;&lt;td&gt;36&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;M&lt;/th&gt;&lt;td&gt;92–97&lt;/td&gt;&lt;td&gt;76–81&lt;/td&gt;&lt;td&gt;38&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;L&lt;/th&gt;&lt;td&gt;98–104&lt;/td&gt;&lt;td&gt;82–88&lt;/td&gt;&lt;td&gt;40&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;XL&lt;/th&gt;&lt;td&gt;105–111&lt;/td&gt;&lt;td&gt;89–95&lt;/td&gt;&lt;td&gt;42&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+    &lt;p&gt;¿Dudas con tu talla? &lt;a href="https://wa.me/525555550144" target="_blank" rel="noopener noreferrer"&gt;Pregúntanos por WhatsApp&lt;/a&gt;.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-accesible" class="ejemplo">
@@ -1125,6 +1888,72 @@ Una tabla puede tener varios tbody
 para separar grupos de filas.</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Tabla compleja accesible con headers e id: ventas por región&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;table&gt;
+        &lt;caption&gt;Ventas por sucursal (en euros)&lt;/caption&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th id="v-suc"&gt;Sucursal&lt;/th&gt;
+                &lt;th id="v-t1"&gt;1.er trimestre&lt;/th&gt;
+                &lt;th id="v-t2"&gt;2.º trimestre&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;
+                &lt;th id="v-norte" colspan="3"&gt;Región Norte&lt;/th&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;th id="v-cumbres" headers="v-norte v-suc"&gt;Sucursal Cumbres&lt;/th&gt;
+                &lt;td headers="v-norte v-cumbres v-t1"&gt;12 400&lt;/td&gt;
+                &lt;td headers="v-norte v-cumbres v-t2"&gt;13 100&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;th id="v-valle" headers="v-norte v-suc"&gt;Sucursal Valle&lt;/th&gt;
+                &lt;td headers="v-norte v-valle v-t1"&gt;9 850&lt;/td&gt;
+                &lt;td headers="v-norte v-valle v-t2"&gt;10 200&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/tbody&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;
+                &lt;th id="v-sur" colspan="3"&gt;Región Sur&lt;/th&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;th id="v-puerto" headers="v-sur v-suc"&gt;Sucursal Puerto&lt;/th&gt;
+                &lt;td headers="v-sur v-puerto v-t1"&gt;15 300&lt;/td&gt;
+                &lt;td headers="v-sur v-puerto v-t2"&gt;14 750&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;th id="v-bahia" headers="v-sur v-suc"&gt;Sucursal Bahía&lt;/th&gt;
+                &lt;td headers="v-sur v-bahia v-t1"&gt;8 600&lt;/td&gt;
+                &lt;td headers="v-sur v-bahia v-t2"&gt;9 900&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
 
         <section id="ej-maquetacion" class="ejemplo">
@@ -1198,6 +2027,58 @@ se comparan entre sí?
   No → nav, main, article, section...</pre>
                 </figure>
             </div>
+            <details class="codigo-completo">
+                <summary>Ver ejemplo completo</summary>
+                <p>Copia este código en un archivo nuevo <code>.html</code> y ábrelo en el navegador: se verá igual que el resultado de arriba.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Datos tabulares sí, maquetación no&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;p&gt;&lt;strong&gt;Mal:&lt;/strong&gt; una tabla usada para colocar el menú a la izquierda del contenido.&lt;/p&gt;
+    &lt;table&gt;
+        &lt;tr&gt;
+            &lt;td&gt;
+                &lt;a href="#ej-maquetacion"&gt;Inicio&lt;/a&gt;&lt;br&gt;
+                &lt;a href="#ej-maquetacion"&gt;Blog&lt;/a&gt;&lt;br&gt;
+                &lt;a href="#ej-maquetacion"&gt;Contacto&lt;/a&gt;
+            &lt;/td&gt;
+            &lt;td&gt;
+                &lt;h3&gt;Bienvenidos a mi blog&lt;/h3&gt;
+                &lt;p&gt;Aquí comparto recetas, viajes y fotografías.&lt;/p&gt;
+            &lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/table&gt;
+    &lt;p&gt;&lt;strong&gt;Bien:&lt;/strong&gt; etiquetas que describen qué es cada parte; la posición se decide con CSS.&lt;/p&gt;
+    &lt;nav aria-label="Menú del blog de ejemplo"&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href="#ej-maquetacion"&gt;Inicio&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#ej-maquetacion"&gt;Blog&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#ej-maquetacion"&gt;Contacto&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/nav&gt;
+    &lt;article&gt;
+        &lt;h3&gt;Bienvenidos a mi blog&lt;/h3&gt;
+        &lt;p&gt;Aquí comparto recetas, viajes y fotografías.&lt;/p&gt;
+    &lt;/article&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </details>
         </section>
     </main>
 
